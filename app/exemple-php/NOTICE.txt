@@ -1,0 +1,37 @@
+LE PHARE DES BRUMES — EXEMPLE PEDAGOGIQUE
+
+1. Double-cliquez lancer.cmd.
+2. Ouvrez http://127.0.0.1:8127 dans votre navigateur.
+3. Explorez la cabane pour obtenir la cle, puis rallumez le phare.
+4. Recommencez et allez au port pour decouvrir l'autre fin.
+5. Sauvegardez, fermez puis rouvrez avec le MEME navigateur : la partie est conservee.
+6. Ctrl+C dans la fenetre du serveur pour l'arreter.
+
+Le moteur PHP est fourni dans la livraison. Si l'exemple est copie depuis le logiciel,
+le moteur est egalement copie dans runtime. La premiere ouverture peut demander
+l'autorisation Windows de lancer une application non signee.
+
+Organisation :
+  histoire.json : contenu commun (ne change pas pendant une partie)
+  game.php : validation, transitions et stockage verrouille
+  public/ : seule racine exposee par le serveur local
+  data/ : cree au premier lancement, sauvegardes et sessions PRIVEES
+
+Deux fenetres privees independantes ou deux navigateurs ont des parties distinctes.
+Deux onglets ordinaires du meme navigateur partagent la session.
+Les cookies sont locaux, prevus pour 30 jours ; effacer les cookies coupe le lien
+avec la partie. Ce prototype n'est pas un systeme de comptes ni une sauvegarde
+transportable entre appareils. Gardez une copie des fichiers data si necessaire.
+Une copie .bak conserve la sauvegarde precedente. Un JSON corrompu est signale ;
+il n'est pas remis a zero silencieusement.
+
+Pour personnaliser : changer d'abord les textes, puis ajouter scenes et choix.
+Chaque destination doit exister. Les objets ajoutes/requis figurent dans objets.
+Le serveur verifie les choix depuis la scene actuelle et refuse les valeurs libres.
+Les actions utilisent POST et un jeton de session. Les textes affiches sont echappes.
+
+Le serveur integre PHP sert aux essais locaux. Un hebergement reel demande une
+configuration serveur, HTTPS, des sessions et sauvegardes configurees par l'administrateur.
+
+TESTS A REPETER : les deux fins, reprise de la scene et de la cle, nouveau depart,
+deux joueurs isoles, requete invalide, ecran 360/768/1280, clavier, archive extraite.

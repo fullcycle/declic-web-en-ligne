@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Découvrir les partials et un routeur PHP</title>
+<style>body{font:18px/1.75 system-ui,sans-serif;max-width:950px;margin:30px auto;padding:25px;color:#202338}h1,h2{line-height:1.3}code{background:#eaf0ff;padding:2px 5px;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border:1px solid #c8d1df;text-align:left;padding:10px;vertical-align:top}th{background:#edf3fb}li{margin:10px 0}</style>
+<h1>Une histoire, plusieurs pages, des morceaux réutilisables.</h1>
+<p>Ce prolongement est une autre façon d’organiser ton jeu après le premier modèle. Tu peux choisir tes noms, ton découpage et tes fonctions. Cette organisation est un exemple à comprendre, pas une structure imposée à tous les projets.</p>
+<h2>Essayer la variante</h2>
+<ol><li>Lance le rendu de ton projet. Dans « Page à afficher », écris <code>/routeur.php</code>.</li><li>L’accueil contient des liens et un formulaire de pseudo. Commencer ouvre la première scène.</li><li>Choisis un chemin, puis actualise la page : le choix n’est pas rejoué.</li><li>Teste une autre page avec <code>/routeur.php?page=arrivee</code>, puis une page inconnue avec <code>?page=introuvable</code>.</li></ol>
+<h2>Qui fait quoi ?</h2>
+<table><thead><tr><th>Fichier</th><th>Rôle</th></tr></thead><tbody>
+<tr><td><code>public/routeur.php</code></td><td>Lit le nom de page puis appelle la fonction correspondante du contrôleur dans un switch.</td></tr>
+<tr><td><code>controleur-routeur.php</code></td><td>Ses fonctions reçoivent les actions, demandent les données au modèle, puis affichent les vues avec header et footer.</td></tr>
+<tr><td><code>modele-routeur.php</code></td><td>Lit le contenu JSON et applique les règles de la partie : commencer, retrouver la scène, appliquer un choix, recommencer.</td></tr>
+<tr><td><code>public/partials/header.php</code><br><code>public/partials/footer.php</code></td><td>Les morceaux communs : début et fin du HTML. Modifier le même en-tête agit sur toutes les pages de cette variante.</td></tr>
+<tr><td><code>public/partials/accueil.php</code><br><code>public/partials/arrivee.php</code></td><td>Présentent l’accueil et le formulaire. Le traitement POST reste avant le HTML dans le routeur.</td></tr>
+<tr><td><code>public/partials/scene.php</code></td><td>Affiche le contenu d’une scène, ses choix et l’état du joueur, quelle que soit la scène.</td></tr>
+<tr><td><code>public/partials/scenes/S1.php</code></td><td>Exemple de vue spécifique à une scène connue. Elle réutilise d’abord la vue commune avec <code>include</code>. Les autres scènes utilisent la vue commune.</td></tr>
+<tr><td><code>public/partials/inconnue.php</code></td><td>Affiche une page introuvable. Le routeur envoie aussi le code HTTP 404.</td></tr>
+<tr><td><code>histoire.json</code></td><td>Le contenu de l’histoire. Il reste commun au jeu principal et à cette variante.</td></tr>
+</tbody></table>
+<h2>Suivre un formulaire du début à la fin</h2>
+<p>Les <strong>paramètres d’URL</strong>, ou <em>query parameters</em>, se placent après <code>?</code> : dans <code>routeur.php?page=jeu&amp;scene=S2</code>, <code>page</code> vaut jeu et <code>scene</code> vaut S2. Le signe <code>&amp;</code> sépare les paramètres. PHP les retrouve dans <code>$_GET</code>.</p>
+<p><code>$_GET['page'] ?? 'accueil'</code> lit le nom de la page, ou prend accueil si ce paramètre manque. Dans cet exemple, le routeur utilise <code>page</code>. La scène jouée vient de la session : ajouter <code>&amp;scene=S2</code> ne permet donc pas de changer la partie. Un paramètre a un effet seulement si ton programme le lit.</p>
+<p>Le <code>switch</code> appelle une <strong>fonction du contrôleur</strong> : <code>afficherAccueil()</code>, <code>gererArrivee()</code> ou <code>afficherJeu()</code>. Il ne choisit pas directement un fichier HTML. La fonction appelée prépare les données puis inclut les morceaux de page adaptés.</p>
+<p>Le formulaire transmet son pseudo dans <code>$_POST</code>, séparément des paramètres de l’URL. Le contrôleur demande au modèle de commencer la partie ; le modèle conserve le pseudo dans <code>$_SESSION['pseudo']</code>, puis initialise la scène et l’inventaire. <code>session_start()</code> se trouve avant toute sortie HTML.</p>
+<p>Après un choix accepté, <code>header('Location: routeur.php?page=jeu')</code> demande au navigateur de faire une nouvelle lecture GET. <code>exit</code> arrête le traitement de la requête POST. C’est ce qui évite qu’une actualisation répète la dernière action.</p>
+<h2>Une première séparation modèle, vue, contrôleur</h2>
+<p><strong>Modèle :</strong> les données et les règles du jeu. <strong>Contrôleur :</strong> la fonction qui traite une demande et prépare la réponse. <strong>Vue :</strong> le HTML qui présente les données au joueur. On abrège ces trois rôles par <strong>MVC</strong>. Ici, ce sont simplement des fichiers et des fonctions PHP lisibles ; aucun framework n’est nécessaire.</p>
+<p>Pour suivre un clic : <code>routeur.php</code> appelle <code>afficherJeu()</code> ; le contrôleur appelle <code>avancerPartieRouteur()</code> dans le modèle ; le modèle actualise la session ; le contrôleur redirige, puis affiche la scène avec les vues.</p>
+<h2>Comprendre include, require et les chemins</h2>
+<p>Un <strong>partial</strong> est simplement un morceau de page PHP réutilisable. <code>include</code> insère son contenu à l’endroit choisi. <code>require</code> charge ici le contrôleur et le modèle : PHP s’arrête si un de ces fichiers manque.</p>
+<p>Depuis les scripts de public, <code>../histoire.json</code> remonte d’un dossier. <code>partials/header.php</code> vise le sous-dossier partials. Même depuis la vue spécifique S1, l’inclusion commune conserve ce chemin dans le contexte du routeur. Le serveur fourni sert public ; sur un autre environnement, vérifie ton dossier de départ.</p>
+<p>Un fichier de scène spécifique est utilisé seulement si l’identifiant existe dans l’histoire, respecte une forme simple et correspond à un fichier présent. Les scènes sans fichier spécifique restent jouables grâce à la vue commune.</p>
+<h2>Ce qui est conservé</h2>
+<p>Cette variante découvre la <strong>session</strong> et la composition des pages. Elle n’écrit pas de fichier de sauvegarde JSON et ne modifie pas la sauvegarde du jeu principal. La reprise dépend de la session conservée par ce navigateur. Le modèle <code>public/index.php</code> reste la référence pour apprendre la persistance dans un fichier JSON.</p>
+<p>Teste les deux variantes séparément et explique la différence entre le JSON qui décrit l’histoire et les données qui conservent une partie. La navigation, les noms de fichiers et le découpage peuvent évoluer avec ton projet.</p>
+</html>

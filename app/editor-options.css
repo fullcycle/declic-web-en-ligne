@@ -1,0 +1,18 @@
+#editorOptionsPanel { position:fixed; right:18px; top:82px; width:min(370px,calc(100vw - 32px)); max-height:calc(100vh - 105px); overflow:auto; z-index:120; padding:20px; border:2px solid #3155d9; border-radius:16px; background:#f7f5ee; color:#202338; box-shadow:0 12px 40px #20233833; font-size:15px; line-height:1.6; }
+#editorOptionsPanel[hidden] { display:none; }
+.editor-options-head { display:flex; align-items:start; gap:12px; background:transparent; padding:0; }
+.editor-options-head h2 { flex:1; margin:0; font-size:23px; line-height:1.3; }
+.editor-options-head button { flex:none; padding:7px 10px; }
+.editor-options-definition { background:#eaf0ff; padding:12px; border-left:4px solid #3155d9; }
+.editor-option-card { display:flex; align-items:start; gap:11px; padding:13px; margin:12px 0; border:1px solid #ccd4e4; border-radius:10px; background:white; cursor:pointer; }
+.editor-option-card input { flex:none; width:19px; height:19px; margin:3px 0 0; accent-color:#3155d9; }
+.editor-option-card span { min-width:0; }
+.editor-option-card strong { display:block; color:#233b91; }
+.editor-option-card small { display:block; margin-top:5px; font-weight:400; font-size:14px; line-height:1.55; color:#30384a; }
+.editor-option-live { border-left:4px solid #287654; }
+.editor-option-live strong { color:#19583e; }
+.editor-option-focus { margin-top:16px; padding:13px; background:#fff0c2; border-radius:10px; }
+.editor-option-focus h3 { margin:0; font-size:17px; }
+.editor-option-focus button { margin:4px 0; width:100%; text-align:left; }
+.editor-option-explanation summary { font-weight:600; cursor:pointer; }
+#editorOptionsFeedback { margin-bottom:0; color:#30384a; }

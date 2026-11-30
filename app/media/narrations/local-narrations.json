@@ -1,0 +1,718 @@
+{
+  "intro": {
+    "src": "media/narrations/kokoro-intro.mp3",
+    "start": 0,
+    "end": 64.769297,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 3.862,
+        "slide": "intro-1",
+        "text": "Cette année, tu inventeras une aventure dont le lecteur choisit la suite."
+      },
+      {
+        "start": 3.862,
+        "end": 8.163333333333334,
+        "slide": "intro-2",
+        "text": "Ton cahier des charges précisera le jeu, son public et les résultats attendus."
+      },
+      {
+        "start": 8.163333333333334,
+        "end": 12.674666666666667,
+        "slide": "intro-3",
+        "text": "Pas d’idée ? Commence par un personnage, un but et un obstacle intéressant."
+      },
+      {
+        "start": 12.674666666666667,
+        "end": 16.464,
+        "slide": "intro-4",
+        "text": "Tu écriras son histoire et les changements provoqués par ses décisions."
+      },
+      {
+        "start": 16.464,
+        "end": 20.60333333333333,
+        "slide": "intro-5",
+        "text": "Le logigramme dessinera les chemins, comme une carte pour guider ton lecteur."
+      },
+      {
+        "start": 20.60333333333333,
+        "end": 24.166666666666664,
+        "slide": "intro-6",
+        "text": "Le format jé son rangera les scènes et leurs choix pour le programme."
+      },
+      {
+        "start": 24.166666666666664,
+        "end": 29.09795833333333,
+        "slide": "intro-7",
+        "text": "H T M L structurera les écrans, puis C S S organisera leur présentation."
+      },
+      {
+        "start": 29.09795833333333,
+        "end": 33.52595833333333,
+        "slide": "intro-8",
+        "text": "JavaScript reliera les actions du lecteur aux changements visibles dans la page."
+      },
+      {
+        "start": 33.52595833333333,
+        "end": 37.730624999999996,
+        "slide": "intro-9",
+        "text": "P H P recevra les demandes côté serveur et préparera les réponses."
+      },
+      {
+        "start": 37.730624999999996,
+        "end": 42.340624999999996,
+        "slide": "intro-10",
+        "text": "La sauvegarde permettra de retrouver la scène et les objets après fermeture."
+      },
+      {
+        "start": 42.340624999999996,
+        "end": 46.76995833333333,
+        "slide": "intro-11",
+        "text": "Tu regrouperas ensuite les traitements et les affichages pour éviter les répétitions."
+      },
+      {
+        "start": 46.76995833333333,
+        "end": 51.53795833333333,
+        "slide": "intro-12",
+        "text": "Un petit atelier de tâches fera découvrir ajouter, lire, modifier et supprimer."
+      },
+      {
+        "start": 51.53795833333333,
+        "end": 55.709958333333326,
+        "slide": "intro-13",
+        "text": "S Q L restera un prolongement, choisi quand le premier projet fonctionne."
+      },
+      {
+        "start": 55.709958333333326,
+        "end": 60.33129166666666,
+        "slide": "intro-14",
+        "text": "Tu montreras des chemins jouables, une lecture agréable et une véritable reprise."
+      },
+      {
+        "start": 60.33129166666666,
+        "end": 64.769297,
+        "slide": "intro-15",
+        "text": "Enfin, tu emporteras ton projet complet et prépareras la remise au professeur."
+      }
+    ],
+    "voice": "Kokoro Siwis",
+    "locale": "fr-FR",
+    "provider": "Kokoro local",
+    "timingMethod": "measured-segment-files"
+  },
+  "L26": {
+    "src": "media/narrations/kokoro-L26.mp3",
+    "start": 0,
+    "end": 36.520249,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.349333333333333,
+        "slide": "L26-1",
+        "text": "Une demande indique ce que la personne souhaite faire. Le programme choisit alors une action, puis prépare la réponse correspondante."
+      },
+      {
+        "start": 7.349333333333333,
+        "end": 15.415333333333333,
+        "slide": "L26-2",
+        "text": "Pense à un menu : choisir ajouter et choisir modifier ne demandent pas le même travail, même si les actions utilisent certaines données communes."
+      },
+      {
+        "start": 15.415333333333333,
+        "end": 23.066,
+        "slide": "L26-3",
+        "text": "Les informations placées dans l’adresse aident à choisir le traitement. Une fonction peut ensuite regrouper les instructions de cette action."
+      },
+      {
+        "start": 23.066,
+        "end": 30.460666666666665,
+        "slide": "L26-4",
+        "text": "Suis une demande de la page jusqu’à son résultat. Donne un nom clair au traitement, puis repère les étapes que tu voudrais réutiliser."
+      },
+      {
+        "start": 30.460666666666665,
+        "end": 36.520249,
+        "slide": "L26-5",
+        "text": "Garde une petite organisation lisible. Le but est de savoir où une action commence et ce qu’elle produit."
+      }
+    ],
+    "voice": "Kokoro Siwis",
+    "locale": "fr-FR",
+    "provider": "Kokoro local",
+    "timingMethod": "measured-segment-files"
+  },
+  "L27": {
+    "src": "media/narrations/kokoro-L27.mp3",
+    "start": 0,
+    "end": 38.401293,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.128625,
+        "slide": "L27-1",
+        "text": "Quand le projet grandit, séparer les rôles aide à se retrouver. Le modèle manipule les données ; la vue montre les informations."
+      },
+      {
+        "start": 7.128625,
+        "end": 14.651291666666667,
+        "slide": "L27-2",
+        "text": "Le contrôleur relie la demande aux bons traitements. Le routeur choisit l’action, comme un accueil qui dirige chaque personne vers le bon guichet."
+      },
+      {
+        "start": 14.651291666666667,
+        "end": 22.269291666666668,
+        "slide": "L27-3",
+        "text": "Un en-tête répété peut devenir une partie d’affichage commune. Tu modifies alors un seul endroit au lieu de corriger plusieurs copies."
+      },
+      {
+        "start": 22.269291666666668,
+        "end": 31.135958333333335,
+        "slide": "L27-4",
+        "text": "Compare d’abord les scripts directs avec leur version regroupée. Retrouve une lecture de données, une décision et un morceau d’affichage dans chaque organisation."
+      },
+      {
+        "start": 31.135958333333335,
+        "end": 38.401293,
+        "slide": "L27-5",
+        "text": "Explique pourquoi les fichiers ont changé de place. Une organisation réussie aide à comprendre le programme sans changer ses actions."
+      }
+    ],
+    "voice": "Kokoro Siwis",
+    "locale": "fr-FR",
+    "provider": "Kokoro local",
+    "timingMethod": "measured-segment-files"
+  },
+  "L28": {
+    "src": "media/narrations/kokoro-L28.mp3",
+    "start": 0,
+    "end": 37.549932,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.447333333333333,
+        "slide": "L28-1",
+        "text": "Une table range des données en lignes et en colonnes. Dans notre atelier, chaque ligne représente une tâche avec son titre et son état."
+      },
+      {
+        "start": 7.447333333333333,
+        "end": 14.765291666666666,
+        "slide": "L28-2",
+        "text": "Tu retrouves les mêmes gestes qu’avec le fichier de données : ajouter, lire, modifier et supprimer, chacun avec une intention précise."
+      },
+      {
+        "start": 14.765291666666666,
+        "end": 22.75325,
+        "slide": "L28-3",
+        "text": "Le numéro automatique distingue les tâches. Une modification doit viser la bonne ligne, même si plusieurs titres se ressemblent dans la liste."
+      },
+      {
+        "start": 22.75325,
+        "end": 30.422583333333336,
+        "slide": "L28-4",
+        "text": "Crée quelques tâches et change seulement celle que tu as choisie. Observe les lignes pour comprendre ce que chaque requête a réellement modifié."
+      },
+      {
+        "start": 30.422583333333336,
+        "end": 37.549932,
+        "slide": "L28-5",
+        "text": "S Q L reste facultatif. Vérifie ces quatre gestes avec le professeur avant d’imaginer des données plus nombreuses."
+      }
+    ],
+    "voice": "Kokoro Siwis",
+    "locale": "fr-FR",
+    "provider": "Kokoro local",
+    "timingMethod": "measured-segment-files"
+  },
+  "L29": {
+    "src": "media/narrations/kokoro-L29.mp3",
+    "start": 0,
+    "end": 36.26263,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.222666666666667,
+        "slide": "L29-1",
+        "text": "P H P peut demander à une base de lire ou de modifier des données. La page conserve les mêmes actions pour son utilisateur."
+      },
+      {
+        "start": 7.222666666666667,
+        "end": 15.011333333333333,
+        "slide": "L29-2",
+        "text": "Imagine changer le rangement derrière un guichet : la personne ajoute toujours une tâche, même si le traitement utilise maintenant une table."
+      },
+      {
+        "start": 15.011333333333333,
+        "end": 22.831333333333333,
+        "slide": "L29-3",
+        "text": "La connexion ouvre le dialogue avec la base. La requête décrit le travail, puis les valeurs transmises précisent la tâche concernée."
+      },
+      {
+        "start": 22.831333333333333,
+        "end": 29.381333333333334,
+        "slide": "L29-4",
+        "text": "Refais les quatre gestes avec S Q L. Les résultats doivent correspondre, mais les deux listes restent indépendantes."
+      },
+      {
+        "start": 29.381333333333334,
+        "end": 36.26263,
+        "slide": "L29-5",
+        "text": "Vérifie qu’une modification touche la tâche prévue. Relie le bouton, la demande, la requête et le résultat visible."
+      }
+    ],
+    "voice": "Kokoro Siwis",
+    "locale": "fr-FR",
+    "provider": "Kokoro local",
+    "timingMethod": "measured-segment-files"
+  },
+  "L30": {
+    "src": "media/narrations/kokoro-L30.mp3",
+    "start": 0,
+    "end": 37.443333,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 6.9126666666666665,
+        "slide": "L30-1",
+        "text": "Tester, c’est préparer une situation, suivre des actions et comparer le résultat à ce que tu avais prévu pour ce parcours."
+      },
+      {
+        "start": 6.9126666666666665,
+        "end": 14.774000000000001,
+        "slide": "L30-2",
+        "text": "Imagine une recette pour ton camarade : elle indique le départ, les actions et le résultat attendu, sans explication supplémentaire."
+      },
+      {
+        "start": 14.774000000000001,
+        "end": 22.945333333333334,
+        "slide": "L30-3",
+        "text": "Un test peut suivre une fin, une reprise ou une nouvelle partie. D’autres contrôlent un petit écran, une saisie absente ou un choix impossible."
+      },
+      {
+        "start": 22.945333333333334,
+        "end": 30.540666666666667,
+        "slide": "L30-4",
+        "text": "Écris tes propres parcours et fais-les rejouer. Note ce qui a été obtenu, même lorsque le résultat diffère de ton intention de départ."
+      },
+      {
+        "start": 30.540666666666667,
+        "end": 37.443333,
+        "slide": "L30-5",
+        "text": "Après une correction, rejoue le test et les chemins liés. Une preuve précise aide davantage qu’une simple impression générale."
+      }
+    ],
+    "voice": "Kokoro Siwis",
+    "locale": "fr-FR",
+    "provider": "Kokoro local",
+    "timingMethod": "measured-segment-files"
+  },
+  "L31": {
+    "src": "media/narrations/kokoro-L31.mp3",
+    "start": 0,
+    "end": 36.934014,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 5.91,
+        "slide": "L31-1",
+        "text": "Pour corriger un problème, apprends à le reproduire. Décris ce que tu attendais et ce que tu observes."
+      },
+      {
+        "start": 5.91,
+        "end": 14.71,
+        "slide": "L31-2",
+        "text": "Pense à une enquête : rassemble les indices avant de déplacer les pièces. La première erreur explique parfois plusieurs symptômes qui apparaissent ensuite."
+      },
+      {
+        "start": 14.71,
+        "end": 21.186,
+        "slide": "L31-3",
+        "text": "Un bouton peut agir sans produire le bon résultat. Observe donc les données et les règles, pas seulement la console."
+      },
+      {
+        "start": 21.186,
+        "end": 28.804000000000002,
+        "slide": "L31-4",
+        "text": "Change une cause à la fois, puis rejoue les mêmes actions. Garde une copie qui fonctionne avant une transformation importante de ton projet."
+      },
+      {
+        "start": 28.804000000000002,
+        "end": 36.934014,
+        "slide": "L31-5",
+        "text": "Conserve la correction et sa preuve. Tu pourras expliquer ce que tu as compris et montrer pourquoi le nouveau comportement répond mieux au besoin."
+      }
+    ],
+    "voice": "Kokoro Siwis",
+    "locale": "fr-FR",
+    "provider": "Kokoro local",
+    "timingMethod": "measured-segment-files"
+  },
+  "L32": {
+    "src": "media/narrations/kokoro-L32.mp3",
+    "start": 0,
+    "end": 37.309342,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 6.562666666666667,
+        "slide": "L32-1",
+        "text": "Images, sons et vidéos servent ton récit. Leur taille, leur origine et leur utilité font partie des choix du projet."
+      },
+      {
+        "start": 6.562666666666667,
+        "end": 14.489333333333335,
+        "slide": "L32-2",
+        "text": "Pense à un sac de voyage : emporter des fichiers énormes ou inutiles rend le trajet plus lourd, sans forcément améliorer ce que l’on découvre."
+      },
+      {
+        "start": 14.489333333333335,
+        "end": 22.906666666666666,
+        "slide": "L32-3",
+        "text": "Une ressource trouvée sur internet n’est pas automatiquement réutilisable. Garde son auteur, sa source et les conditions qui autorisent son emploi."
+      },
+      {
+        "start": 22.906666666666666,
+        "end": 30.864666666666665,
+        "slide": "L32-4",
+        "text": "Allège les médias selon leur usage et vérifie leurs chemins après déplacement. Remplace une ressource dont tu ne peux pas expliquer l’origine."
+      },
+      {
+        "start": 30.864666666666665,
+        "end": 37.309342,
+        "slide": "L32-5",
+        "text": "Complète la notice et les crédits. Ton camarade doit pouvoir lancer le jeu et comprendre son contenu sans ton aide."
+      }
+    ],
+    "voice": "Kokoro Siwis",
+    "locale": "fr-FR",
+    "provider": "Kokoro local",
+    "timingMethod": "measured-segment-files"
+  },
+  "L33": {
+    "src": "media/narrations/kokoro-L33.mp3",
+    "start": 0,
+    "end": 37.468662,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.17,
+        "slide": "L33-1",
+        "text": "La remise rassemble les documents et le site pour que le professeur puisse comprendre ton travail sans chercher des fichiers manquants."
+      },
+      {
+        "start": 7.17,
+        "end": 13.902000000000001,
+        "slide": "L33-2",
+        "text": "Pense à un colis complet : le contenu, son organisation et sa notice comptent autant que le nom écrit sur l’emballage."
+      },
+      {
+        "start": 13.902000000000001,
+        "end": 22.574,
+        "slide": "L33-3",
+        "text": "La sauvegarde complète permet de reprendre ton travail. La remise rassemble les livrables ; le dossier pédagogique seul transporte moins de choses."
+      },
+      {
+        "start": 22.574,
+        "end": 29.243333333333336,
+        "slide": "L33-4",
+        "text": "Extrais ton archive et fais suivre sa notice par un camarade. Vérifie les médias, les données et la vidéo demandée."
+      },
+      {
+        "start": 29.243333333333336,
+        "end": 37.468662,
+        "slide": "L33-5",
+        "text": "Dépose ensuite le bon fichier dans le devoir courant sur Teams. Les attentes et les échéances sont celles données pour cette nouvelle remise."
+      }
+    ],
+    "voice": "Kokoro Siwis",
+    "locale": "fr-FR",
+    "provider": "Kokoro local",
+    "timingMethod": "measured-segment-files"
+  },
+  "L34": {
+    "src": "media/narrations/kokoro-L34.mp3",
+    "start": 0,
+    "end": 36.942585,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.252625,
+        "slide": "L34-1",
+        "text": "Présenter ton projet, c’est expliquer tes décisions et leurs résultats à une personne qui découvre l’aventure que tu as construite."
+      },
+      {
+        "start": 7.252625,
+        "end": 15.285958333333333,
+        "slide": "L34-2",
+        "text": "Garde un fil clair : le besoin, un parcours jouable, l’organisation du programme, une difficulté résolue et les preuves que tu as préparées."
+      },
+      {
+        "start": 15.285958333333333,
+        "end": 23.17725,
+        "slide": "L34-3",
+        "text": "Choisis une scène et suis son trajet jusqu’à la sauvegarde. Tu peux ainsi relier ton histoire, tes données, les actions et l’affichage obtenu."
+      },
+      {
+        "start": 23.17725,
+        "end": 29.718583333333335,
+        "slide": "L34-4",
+        "text": "Explique avec tes propres mots. Montre un résultat observé plutôt que de réciter des fichiers ou des lignes de code."
+      },
+      {
+        "start": 29.718583333333335,
+        "end": 36.942585,
+        "slide": "L34-5",
+        "text": "Présente aussi les limites et une amélioration possible. Comprendre ce qui fonctionne et ce qui manque montre ton chemin parcouru."
+      }
+    ],
+    "voice": "Kokoro Siwis",
+    "locale": "fr-FR",
+    "provider": "Kokoro local",
+    "timingMethod": "measured-segment-files"
+  },
+  "W01": {
+    "src": "media/narrations/kokoro-W01.mp3",
+    "start": 0,
+    "end": 38.379252,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.633958333333333,
+        "slide": "W01-1",
+        "text": "Quand l’idée ne vient pas, inutile d’attendre l’histoire parfaite. Un personnage, un but et un obstacle donnent déjà un point de départ."
+      },
+      {
+        "start": 7.633958333333333,
+        "end": 16.255916666666668,
+        "slide": "W01-2",
+        "text": "Choisis un univers qui t’intrigue et rassemble plusieurs possibilités. Une amorce est une invitation à inventer, pas une histoire que tu dois recopier."
+      },
+      {
+        "start": 16.255916666666668,
+        "end": 23.63791666666667,
+        "slide": "W01-3",
+        "text": "Une gardienne veut sauver le port, mais la lumière manque. Ce qui devient intéressant, c’est la décision qu’elle doit prendre pour avancer."
+      },
+      {
+        "start": 23.63791666666667,
+        "end": 30.304583333333337,
+        "slide": "W01-4",
+        "text": "Garde l’idée qui donne envie de connaître la suite. Transforme ses détails pour qu’elle ressemble vraiment à ton aventure."
+      },
+      {
+        "start": 30.304583333333337,
+        "end": 38.379252,
+        "slide": "W01-5",
+        "text": "Explique pourquoi ton personnage agit maintenant. Emporte cette première étape avec les questions que tu souhaites encore explorer pour la suite."
+      }
+    ],
+    "voice": "Kokoro Siwis",
+    "locale": "fr-FR",
+    "provider": "Kokoro local",
+    "timingMethod": "measured-segment-files"
+  },
+  "W02": {
+    "src": "media/narrations/kokoro-W02.mp3",
+    "start": 0,
+    "end": 33.649955,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 6.422,
+        "slide": "W02-1",
+        "text": "Le carnet accueille ton histoire en construction. Raconte, essaie une autre version et garde des notes pour y revenir."
+      },
+      {
+        "start": 6.422,
+        "end": 12.687333333333333,
+        "slide": "W02-2",
+        "text": "Comme dans un atelier d’auteur, récit, images et annotations trouvent leur place avant de devenir des éléments du jeu."
+      },
+      {
+        "start": 12.687333333333333,
+        "end": 19.577291666666667,
+        "slide": "W02-3",
+        "text": "Une image précise l’ambiance ; une note rappelle une décision à revoir. Le joueur ne verra pas forcément tout ce travail."
+      },
+      {
+        "start": 19.577291666666667,
+        "end": 26.064625,
+        "slide": "W02-4",
+        "text": "Écris une ouverture et une décision. Relis leur enchaînement et utilise la mise en forme pour clarifier ton récit."
+      },
+      {
+        "start": 26.064625,
+        "end": 33.649955,
+        "slide": "W02-5",
+        "text": "Reporte le texte voulu dans ton scénario. En exportant le carnet, vérifie que ses illustrations et tes notes restent présentes."
+      }
+    ],
+    "voice": "Kokoro Siwis",
+    "locale": "fr-FR",
+    "provider": "Kokoro local",
+    "timingMethod": "measured-segment-files"
+  },
+  "W03": {
+    "src": "media/narrations/kokoro-W03.mp3",
+    "start": 0,
+    "end": 35.823333,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.158666666666667,
+        "slide": "W03-1",
+        "text": "Ton récit raconte ce que le lecteur vit. Le logigramme montre comment il passe d’une situation à une autre selon ses décisions."
+      },
+      {
+        "start": 7.158666666666667,
+        "end": 14.926,
+        "slide": "W03-2",
+        "text": "Relis ton texte comme une carte en préparation : repère les moments importants, les bifurcations et les endroits où une fin devient possible."
+      },
+      {
+        "start": 14.926,
+        "end": 22.104666666666667,
+        "slide": "W03-3",
+        "text": "Une porte fermée crée une situation. Chercher la clé ou demander de l’aide crée une décision avec deux destinations à prévoir."
+      },
+      {
+        "start": 22.104666666666667,
+        "end": 28.346,
+        "slide": "W03-4",
+        "text": "Donne un identifiant aux scènes et nomme les choix. Dessine les liens puis joue les chemins pour vérifier leur cohérence."
+      },
+      {
+        "start": 28.346,
+        "end": 35.823333,
+        "slide": "W03-5",
+        "text": "Compare carte et récit avec un camarade : chaque flèche raconte un choix prévu, et chaque décision importante retrouve sa place."
+      }
+    ],
+    "voice": "Kokoro Siwis",
+    "locale": "fr-FR",
+    "provider": "Kokoro local",
+    "timingMethod": "measured-segment-files"
+  },
+  "W04": {
+    "src": "media/narrations/kokoro-W04.mp3",
+    "start": 0,
+    "end": 35.281338,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 5.8373333333333335,
+        "slide": "W04-1",
+        "text": "Le format jé son range les scènes de ta carte dans un document que le programme peut lire et utiliser."
+      },
+      {
+        "start": 5.8373333333333335,
+        "end": 13.293333333333333,
+        "slide": "W04-2",
+        "text": "Imagine classer tes fiches narratives : chacune garde son texte et ses destinations, avec le même identifiant que sur la carte."
+      },
+      {
+        "start": 13.293333333333333,
+        "end": 21.328,
+        "slide": "W04-3",
+        "text": "Une flèche vers une scène doit retrouver exactement son nom dans les données. Une petite différence suffit à empêcher le programme de la retrouver."
+      },
+      {
+        "start": 21.328,
+        "end": 28.04,
+        "slide": "W04-4",
+        "text": "Ouvre les fichiers préparés depuis ton scénario. Compare une scène avec le dessin, puis change son texte et teste le jeu."
+      },
+      {
+        "start": 28.04,
+        "end": 35.281338,
+        "slide": "W04-5",
+        "text": "Après chaque changement volontaire, actualise tes documents. La carte, les données et le récit doivent expliquer la même aventure."
+      }
+    ],
+    "voice": "Kokoro Siwis",
+    "locale": "fr-FR",
+    "provider": "Kokoro local",
+    "timingMethod": "measured-segment-files"
+  },
+  "W05": {
+    "src": "media/narrations/kokoro-W05.mp3",
+    "start": 0,
+    "end": 36.536009,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.020666666666667,
+        "slide": "W05-1",
+        "text": "Quand le premier projet fonctionne, découvre une autre façon de ranger les données. S Q L reste un prolongement choisi ensemble."
+      },
+      {
+        "start": 7.020666666666667,
+        "end": 13.849333333333334,
+        "slide": "W05-2",
+        "text": "Commence avec une petite liste de tâches : ajouter, lire, modifier et supprimer gardent le même sens dans les deux versions."
+      },
+      {
+        "start": 13.849333333333334,
+        "end": 20.287333333333333,
+        "slide": "W05-3",
+        "text": "Dans la base, chaque tâche occupe une ligne avec un numéro. La requête retrouve celle qui correspond à ton action."
+      },
+      {
+        "start": 20.287333333333333,
+        "end": 28.448666666666668,
+        "slide": "W05-4",
+        "text": "Refais les quatre gestes et compare les résultats. Changer de mode conserve deux listes indépendantes, sans transfert automatique des tâches."
+      },
+      {
+        "start": 28.448666666666668,
+        "end": 36.536009,
+        "slide": "W05-5",
+        "text": "Explique le trajet du bouton jusqu’à la donnée modifiée. Réfléchis ensuite aux besoins de ton histoire, en gardant une solution compréhensible."
+      }
+    ],
+    "voice": "Kokoro Siwis",
+    "locale": "fr-FR",
+    "provider": "Kokoro local",
+    "timingMethod": "measured-segment-files"
+  },
+  "W06": {
+    "src": "media/narrations/kokoro-W06.mp3",
+    "start": 0,
+    "end": 39.304671,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.010666666666666,
+        "slide": "W06-1",
+        "text": "Préparer une remise, c’est rendre ton travail compréhensible pour quelqu’un qui découvre les décisions prises pendant la création."
+      },
+      {
+        "start": 7.010666666666666,
+        "end": 16.048,
+        "slide": "W06-2",
+        "text": "Relis le devoir courant et rassemble les résultats attendus. Une étape intermédiaire peut encore contenir des questions, à condition de les expliquer clairement."
+      },
+      {
+        "start": 16.048,
+        "end": 22.854,
+        "slide": "W06-3",
+        "text": "Scénario, arcs et carte doivent correspondre à la version présentée. Les tests montrent ce que tu as essayé et corrigé."
+      },
+      {
+        "start": 22.854,
+        "end": 31.720666666666666,
+        "slide": "W06-4",
+        "text": "Crée l’archive demandée, extrais-la et ouvre son document de départ. Un camarade doit pouvoir retrouver les éléments importants avec les indications fournies."
+      },
+      {
+        "start": 31.720666666666666,
+        "end": 39.304671,
+        "slide": "W06-5",
+        "text": "Dépose le bon fichier sur Teams et garde une sauvegarde complète, pour reprendre les fichiers et les données sur un autre poste."
+      }
+    ],
+    "voice": "Kokoro Siwis",
+    "locale": "fr-FR",
+    "provider": "Kokoro local",
+    "timingMethod": "measured-segment-files"
+  }
+}

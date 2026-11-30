@@ -1,0 +1,23 @@
+.glossary-plus .glossary-search { display:flex; flex-wrap:wrap; align-items:end; gap:12px; margin:20px 0 12px; }
+.glossary-plus .glossary-search label { flex:1; min-width:190px; margin:0; }
+.glossary-plus .glossary-search input,.glossary-plus .glossary-search select { margin-bottom:0; }
+.glossary-plus #glossaryResultCount { color:#434b61; font-size:14px; }
+.glossary-plus .lexicon-grid article[data-glossary-category] { background:var(--glossary-bg,#edf2ff); border:1px solid #c6cfdf; border-left:6px solid var(--glossary-color,#3155b7); }
+.glossary-plus .lexicon-grid article h3 { margin:6px 0 12px; color:#202338; line-height:1.5; }
+.glossary-plus .lexicon-grid article .glossary-family { font-size:13px; color:var(--glossary-color,#3155b7); font-weight:700; }
+.glossary-number { display:inline-block; padding:2px 7px; border:1px solid currentColor; border-radius:5px; color:var(--glossary-color,#3155b7); font-size:14px; vertical-align:1px; }
+.glossary-plus .lexicon-grid details { margin-top:14px; padding:0; border:0; background:transparent; }
+.glossary-plus .lexicon-grid details summary { font-size:14px; cursor:pointer; font-weight:650; }
+.glossary-plus .lexicon-grid details p { margin:10px 0 0; color:#30384a; font-size:15px; overflow-wrap:anywhere; }
+.glossary-plus .glossary-empty { grid-column:1 / -1; padding:20px; background:#fff2df; border-left:4px solid #89500f; }
+[data-glossary-category="projet"] { --glossary-color:#3155b7; --glossary-bg:#edf2ff; }
+[data-glossary-category="web"] { --glossary-color:#205e83; --glossary-bg:#e9f5fc; }
+[data-glossary-category="programmation"] { --glossary-color:#70429a; --glossary-bg:#f3edfb; }
+[data-glossary-category="donnees"] { --glossary-color:#1b6c4d; --glossary-bg:#e8f6ee; }
+[data-glossary-category="outils"] { --glossary-color:#89500f; --glossary-bg:#fff2df; }
+[data-glossary-category="verification"] { --glossary-color:#973854; --glossary-bg:#fceef3; }
+#content .definition-panel[data-glossary-category] { background:var(--glossary-bg); border-left-color:var(--glossary-color); }
+.glossary-reference { display:inline-block; font:inherit; font-weight:750; line-height:1.3; color:#2445a5; background:#edf2ff; border:1px solid #8faae2; border-radius:5px; padding:1px 6px; margin:0 2px 0 0; cursor:pointer; }
+.glossary-reference:hover { background:#dce7ff; text-decoration:underline; }
+.glossary-reference:focus-visible { outline:3px solid #89500f; outline-offset:3px; }
+@media (max-width:650px) { .glossary-plus .glossary-search label { min-width:100%; } }

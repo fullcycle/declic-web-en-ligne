@@ -1,0 +1,1 @@
+const id=new URLSearchParams(location.search).get('project');async function update(){try{const r=await desktop.ideLogs(id);document.querySelector('#logs').textContent=r.ok?r.value:r.error;}catch(e){document.querySelector('#logs').textContent=e.message;}}update();setInterval(update,1000);

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "titre": "Le phare des brumes",
+  "depart": "S1",
+  "objets": ["cle"],
+  "scenes": {
+    "S1": {"titre":"La tempête approche", "texte":"Mira doit rallumer le phare avant la nuit. Une vieille cabane se trouve sur le chemin du port.", "fin":false, "choix":{
+      "cabane":{"label":"Explorer la cabane", "destination":"S2", "ajout":"cle"},
+      "port":{"label":"Prévenir les habitants au port", "destination":"F2"}
+    }},
+    "S2": {"titre":"La clé du phare", "texte":"Dans la cabane, tu as trouvé une clé. La porte du phare est devant toi. La tempête se rapproche.", "fin":false, "choix":{
+      "phare":{"label":"Monter et rallumer le phare", "destination":"F1", "besoin":"cle"},
+      "retour":{"label":"Rejoindre les habitants au port", "destination":"F2"}
+    }},
+    "F1": {"titre":"Une lumière dans la nuit", "texte":"La clé ouvre la porte. Tu rallumes la lampe et les bateaux retrouvent le chemin du port. Ton choix d’explorer la cabane a permis ce sauvetage.", "fin":true, "choix":{}},
+    "F2": {"titre":"Le port en alerte", "texte":"Tu préviens les habitants. Ils se mettent à l’abri, mais le phare reste éteint et les bateaux attendent au large. C’est une autre issue de ton aventure.", "fin":true, "choix":{}}
+  }
+}

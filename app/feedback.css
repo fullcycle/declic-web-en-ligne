@@ -1,0 +1,3 @@
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--feedback-duration:250ms}#toast{padding-right:64px}.success-sketch{position:absolute;right:9px;top:9px;width:48px;height:38px;pointer-events:none}.success-sketch svg{width:100%;height:100%}#effectsButton{font-size:12px;background:#fffdf5;border-color:#d3c391}#effectsButton[aria-pressed=false]{background:#edf2ff;border-color:#9fb2e8}@media(prefers-reduced-motion:reduce){.success-sketch{display:none}}body[data-area=guided]{--area-accent:#117767}
+
+#toast{pointer-events:none}

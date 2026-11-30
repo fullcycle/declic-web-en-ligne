@@ -1,0 +1,65 @@
+Narrations françaises produites localement avec Kokoro
+=====================================================
+
+Fichiers concernés : Sources/media/narrations/kokoro-*.mp3.
+Voix : ff_siwis ; langue de phonémisation : fr-fr.
+Ces fichiers sont une synthèse vocale de textes pédagogiques de Déclic Web.
+Ils ne sont pas des enregistrements d’une personne présentant ce cours.
+
+Le générateur, les bibliothèques Python et les modèles restent dans un dossier
+temporaire de préparation. Ils ne nécessitent aucune installation sur les postes
+des élèves. Les fichiers MP3 générés s’écoutent hors ligne.
+
+Modèle Kokoro-82M v1.0
+----------------------
+Poids publiés sous licence Apache License 2.0.
+Modèle et documentation : https://huggingface.co/hexgrad/Kokoro-82M
+Projet : https://github.com/hexgrad/kokoro
+Licence : https://www.apache.org/licenses/LICENSE-2.0
+Export ONNX : https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1
+
+Fichiers officiels employés :
+- kokoro-v1.0.onnx
+  SHA-256 beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a
+- voices-v1.0.bin
+  SHA-256 bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d
+
+Attribution SIWIS
+----------------
+La documentation Kokoro indique que la voix française ff_siwis est associée à
+des données SIWIS, également utilisées dans l’entraînement du modèle.
+Yamagishi, Junichi ; Honnet, Pierre-Edouard ; Garner, Philip ; Lazaridis, Alexandros
+(2017). The SIWIS French Speech Synthesis Database, 2016 [dataset].
+University of Edinburgh, School of Informatics, Centre for Speech Technology Research.
+https://doi.org/10.7488/ds/1705
+https://datashare.ed.ac.uk/handle/10283/2353
+Licence des données mentionnée par Kokoro : Creative Commons Attribution 4.0.
+https://creativecommons.org/licenses/by/4.0/
+Les narrations ont été synthétisées, segmentées, normalisées et encodées en MP3.
+Aucune approbation de Déclic Web par ces auteurs n’est sous-entendue.
+
+Moteur kokoro-onnx 0.6.1 — MIT
+------------------------------
+https://github.com/thewh1teagle/kokoro-onnx
+
+MIT License
+
+Copyright (c) 2025 github.com/thewh1teagle
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

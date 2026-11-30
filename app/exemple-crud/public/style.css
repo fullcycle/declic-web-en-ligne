@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #202338; background: #f7f5ee; font: 18px/1.65 system-ui, sans-serif; }
+.bandeau { padding: 2rem max(1rem, calc((100% - 960px) / 2)); background: #eaf0ff; border-bottom: 4px solid #3155d9; }
+h1 { margin: .6rem 0; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.2; }
+h2 { margin: 0; font-size: 1.2rem; }
+.badge { background: #ffe071; padding: .3rem .7rem; border-radius: .4rem; font-weight: 650; }
+main, footer { max-width: 1000px; padding: 1.5rem 1rem; margin: auto; }
+nav, .actions { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+a { color: #2445b5; text-underline-offset: .2em; }
+button, .primaire, nav a { display: inline-block; padding: .65rem 1rem; border: 1px solid #b6c0d8; border-radius: .5rem; font: inherit; cursor: pointer; background: white; }
+.primaire, nav a[aria-current=page] { background: #3155d9; color: white; text-decoration: none; }
+.supprimer { color: #9e2039; }
+:focus-visible { outline: 3px solid #8d5500; outline-offset: 3px; }
+.repere { padding: 1rem; background: #e7f5ed; border-left: 5px solid #247551; }
+.carte, .tache { padding: 1.3rem; background: white; border: 1px solid #d3d9e7; border-radius: .8rem; }
+.taches { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.tache { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.titre-tache { overflow-wrap: anywhere; }
+.etat-tache { margin: .35rem 0; }
+form { margin: 0; }
+label { display: block; margin: .5rem 0; font-weight: 600; }
+input[type=text], input:not([type]) { width: 100%; padding: .75rem; border: 1px solid #939eb8; border-radius: .4rem; font: inherit; }
+.case { display: flex; gap: .7rem; align-items: center; padding: .7rem 0; }
+input[type=checkbox] { width: 1.2rem; height: 1.2rem; }
+.message { padding: 1rem; border-left: 5px solid #a65d00; background: #fff0c2; }
+footer { border-top: 1px solid #cdd4e4; font-size: 1rem; }
+footer a { display: inline-block; margin: 0 1rem .5rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+td, th { padding: .7rem; text-align: left; border-bottom: 1px solid #d3d9e7; overflow-wrap: anywhere; }
+code { background: #eaf0ff; padding: .1rem .25rem; overflow-wrap: anywhere; }
+pre { padding: 1rem; overflow: auto; background: #22263b; color: #f7f5ee; border-radius: .5rem; }
+.notice section { margin: 1.5rem 0; padding: 1.2rem; background: white; border-radius: .7rem; }
+@media (max-width: 550px) { .tache { align-items: start; } .tache > div { width: 100%; } nav a { flex: 1; } }

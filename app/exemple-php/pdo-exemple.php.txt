@@ -1,0 +1,16 @@
+<?php
+// A adapter a une connexion PDO fournie par l'enseignant.
+// Ne jamais mettre de secrets personnels dans une remise ou une video.
+$requete = $pdo->prepare('UPDATE parties SET scene = :scene WHERE id = :id');
+$requete->execute(['scene' => 'S2', 'id' => 1]);
+
+// Plusieurs modifications coherentes : transaction.
+$pdo->beginTransaction();
+try {
+    $requete->execute(['scene' => 'S2', 'id' => 1]);
+    // Modifier ensuite les objets de cette meme partie avec des parametres.
+    $pdo->commit();
+} catch (Throwable $e) {
+    $pdo->rollBack();
+    throw $e;
+}
