@@ -42,9 +42,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// node_modules/base64-js/index.js
+// Mobile/node_modules/base64-js/index.js
 var require_base64_js = __commonJS({
-  "node_modules/base64-js/index.js"(exports) {
+  "Mobile/node_modules/base64-js/index.js"(exports) {
     "use strict";
     init_buffer_inject();
     exports.byteLength = byteLength;
@@ -144,9 +144,9 @@ var require_base64_js = __commonJS({
   }
 });
 
-// node_modules/ieee754/index.js
+// Mobile/node_modules/ieee754/index.js
 var require_ieee754 = __commonJS({
-  "node_modules/ieee754/index.js"(exports) {
+  "Mobile/node_modules/ieee754/index.js"(exports) {
     init_buffer_inject();
     exports.read = function(buffer, offset, isLE, mLen, nBytes) {
       var e, m2;
@@ -228,9 +228,9 @@ var require_ieee754 = __commonJS({
   }
 });
 
-// node_modules/buffer/index.js
+// Mobile/node_modules/buffer/index.js
 var require_buffer = __commonJS({
-  "node_modules/buffer/index.js"(exports) {
+  "Mobile/node_modules/buffer/index.js"(exports) {
     "use strict";
     init_buffer_inject();
     var base642 = require_base64_js();
@@ -1821,17 +1821,17 @@ var require_buffer = __commonJS({
   }
 });
 
-// src/buffer-inject.mjs
+// Mobile/src/buffer-inject.mjs
 var import_buffer;
 var init_buffer_inject = __esm({
-  "src/buffer-inject.mjs"() {
+  "Mobile/src/buffer-inject.mjs"() {
     import_buffer = __toESM(require_buffer(), 1);
   }
 });
 
-// node_modules/ini/lib/ini.js
+// Mobile/node_modules/ini/lib/ini.js
 var require_ini = __commonJS({
-  "node_modules/ini/lib/ini.js"(exports, module) {
+  "Mobile/node_modules/ini/lib/ini.js"(exports, module) {
     init_buffer_inject();
     var { hasOwnProperty } = Object.prototype;
     var encode = (obj, opt = {}) => {
@@ -2042,13 +2042,13 @@ var require_ini = __commonJS({
   }
 });
 
-// src/php-worker.mjs
+// Mobile/src/php-worker.mjs
 init_buffer_inject();
 
-// node_modules/@php-wasm/universal/index.js
+// Mobile/node_modules/@php-wasm/universal/index.js
 init_buffer_inject();
 
-// node_modules/@php-wasm/logger/index.js
+// Mobile/node_modules/@php-wasm/logger/index.js
 init_buffer_inject();
 var v = "playground-log";
 var d = (e, ...r) => {
@@ -2265,7 +2265,7 @@ var M = (e, r, t) => {
   return e = c(e), `[${p2}] ${t} ${r.name}: ${e}`;
 };
 
-// node_modules/@php-wasm/util/index.js
+// Mobile/node_modules/@php-wasm/util/index.js
 init_buffer_inject();
 var w2 = /* @__PURE__ */ Symbol("SleepFinished");
 function p(i) {
@@ -2547,10 +2547,10 @@ var A = /* @__PURE__ */ Symbol.for(
 );
 var d2 = 20 * 1024 * 1024;
 
-// node_modules/@php-wasm/universal/index.js
+// Mobile/node_modules/@php-wasm/universal/index.js
 var import_ini = __toESM(require_ini(), 1);
 
-// node_modules/@php-wasm/stream-compression/index.js
+// Mobile/node_modules/@php-wasm/stream-compression/index.js
 init_buffer_inject();
 function U(...e) {
   const r = new Uint8Array(
@@ -2687,7 +2687,7 @@ var z = 10 * 1024;
 var V = 1024 * 1024 * 1;
 var H = new v2({ concurrency: 10 });
 
-// node_modules/@php-wasm/universal/index.js
+// Mobile/node_modules/@php-wasm/universal/index.js
 var ve = (t) => {
   throw TypeError(t);
 };
@@ -9067,10 +9067,10 @@ var ProcessIdAllocator = class {
   }
 };
 
-// src/php-worker.mjs
+// Mobile/src/php-worker.mjs
 import { getPHPLoaderModule } from "./php-loader.mjs";
 
-// src/storage.mjs
+// Mobile/src/storage.mjs
 init_buffer_inject();
 var DB = "declic-web-local-v1";
 var opening;
@@ -9104,7 +9104,7 @@ async function put(store, key, value) {
   });
 }
 
-// src/php-worker.mjs
+// Mobile/src/php-worker.mjs
 var php;
 var booting;
 var templates;

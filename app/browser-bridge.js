@@ -42,9 +42,9 @@
   ));
   var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-  // node_modules/base64-js/index.js
+  // Mobile/node_modules/base64-js/index.js
   var require_base64_js = __commonJS({
-    "node_modules/base64-js/index.js"(exports) {
+    "Mobile/node_modules/base64-js/index.js"(exports) {
       "use strict";
       init_buffer_inject();
       exports.byteLength = byteLength;
@@ -144,9 +144,9 @@
     }
   });
 
-  // node_modules/ieee754/index.js
+  // Mobile/node_modules/ieee754/index.js
   var require_ieee754 = __commonJS({
-    "node_modules/ieee754/index.js"(exports) {
+    "Mobile/node_modules/ieee754/index.js"(exports) {
       init_buffer_inject();
       exports.read = function(buffer, offset, isLE, mLen, nBytes) {
         var e, m;
@@ -228,9 +228,9 @@
     }
   });
 
-  // node_modules/buffer/index.js
+  // Mobile/node_modules/buffer/index.js
   var require_buffer = __commonJS({
-    "node_modules/buffer/index.js"(exports) {
+    "Mobile/node_modules/buffer/index.js"(exports) {
       "use strict";
       init_buffer_inject();
       var base64 = require_base64_js();
@@ -1821,17 +1821,17 @@
     }
   });
 
-  // src/buffer-inject.mjs
+  // Mobile/src/buffer-inject.mjs
   var import_buffer;
   var init_buffer_inject = __esm({
-    "src/buffer-inject.mjs"() {
+    "Mobile/src/buffer-inject.mjs"() {
       import_buffer = __toESM(require_buffer(), 1);
     }
   });
 
-  // ../Sources/rich-content.js
+  // Sources/rich-content.js
   var require_rich_content = __commonJS({
-    "../Sources/rich-content.js"(exports, module) {
+    "Sources/rich-content.js"(exports, module) {
       init_buffer_inject();
       (function(root, factory) {
         const api = factory();
@@ -1898,9 +1898,9 @@
     }
   });
 
-  // ../Sources/domain.js
+  // Sources/domain.js
   var require_domain = __commonJS({
-    "../Sources/domain.js"(exports, module) {
+    "Sources/domain.js"(exports, module) {
       init_buffer_inject();
       (function(root, factory) {
         const api = factory();
@@ -2015,7 +2015,7 @@
     }
   });
 
-  // node_modules/@noble/hashes/esm/utils.js
+  // Mobile/node_modules/@noble/hashes/esm/utils.js
   function isBytes(a) {
     return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array";
   }
@@ -2070,14 +2070,14 @@
   }
   var Hash;
   var init_utils = __esm({
-    "node_modules/@noble/hashes/esm/utils.js"() {
+    "Mobile/node_modules/@noble/hashes/esm/utils.js"() {
       init_buffer_inject();
       Hash = class {
       };
     }
   });
 
-  // node_modules/@noble/hashes/esm/_md.js
+  // Mobile/node_modules/@noble/hashes/esm/_md.js
   function setBigUint64(view, byteOffset, value, isLE) {
     if (typeof view.setBigUint64 === "function")
       return view.setBigUint64(byteOffset, value, isLE);
@@ -2098,7 +2098,7 @@
   }
   var HashMD, SHA256_IV;
   var init_md = __esm({
-    "node_modules/@noble/hashes/esm/_md.js"() {
+    "Mobile/node_modules/@noble/hashes/esm/_md.js"() {
       init_buffer_inject();
       init_utils();
       HashMD = class extends Hash {
@@ -2204,10 +2204,10 @@
     }
   });
 
-  // node_modules/@noble/hashes/esm/sha2.js
+  // Mobile/node_modules/@noble/hashes/esm/sha2.js
   var SHA256_K, SHA256_W, SHA256, sha256;
   var init_sha2 = __esm({
-    "node_modules/@noble/hashes/esm/sha2.js"() {
+    "Mobile/node_modules/@noble/hashes/esm/sha2.js"() {
       init_buffer_inject();
       init_md();
       init_utils();
@@ -2352,17 +2352,17 @@
     }
   });
 
-  // node_modules/@noble/hashes/esm/sha256.js
+  // Mobile/node_modules/@noble/hashes/esm/sha256.js
   var sha2562;
   var init_sha256 = __esm({
-    "node_modules/@noble/hashes/esm/sha256.js"() {
+    "Mobile/node_modules/@noble/hashes/esm/sha256.js"() {
       init_buffer_inject();
       init_sha2();
       sha2562 = sha256;
     }
   });
 
-  // src/crypto-shim.mjs
+  // Mobile/src/crypto-shim.mjs
   var crypto_shim_exports = {};
   __export(crypto_shim_exports, {
     createHash: () => createHash,
@@ -2381,7 +2381,7 @@
   }
   var import_buffer2, crypto_shim_default;
   var init_crypto_shim = __esm({
-    "src/crypto-shim.mjs"() {
+    "Mobile/src/crypto-shim.mjs"() {
       init_buffer_inject();
       init_sha256();
       import_buffer2 = __toESM(require_buffer(), 1);
@@ -2389,9 +2389,9 @@
     }
   });
 
-  // ../Sources/submission.cjs
+  // Sources/submission.cjs
   var require_submission = __commonJS({
-    "../Sources/submission.cjs"(exports, module) {
+    "Sources/submission.cjs"(exports, module) {
       "use strict";
       init_buffer_inject();
       var D2 = require_domain();
@@ -2487,13 +2487,13 @@
     }
   });
 
-  // node_modules/fflate/esm/browser.js
+  // Mobile/node_modules/fflate/esm/browser.js
   function inflateSync(data, opts) {
     return inflt(data, { i: 2 }, opts && opts.out, opts && opts.dictionary);
   }
   var u8, u16, i32, fleb, fdeb, clim, freb, _a, fl, revfl, _b, fd, revfd, rev, x, i, hMap, flt, i, i, i, i, fdt, i, flrm, fdrm, max, bits, bits16, shft, slc, ec, err, inflt, et, td, tds;
   var init_browser = __esm({
-    "node_modules/fflate/esm/browser.js"() {
+    "Mobile/node_modules/fflate/esm/browser.js"() {
       init_buffer_inject();
       u8 = Uint8Array;
       u16 = Uint16Array;
@@ -2852,7 +2852,7 @@
     }
   });
 
-  // src/zlib-shim.mjs
+  // Mobile/src/zlib-shim.mjs
   var zlib_shim_exports = {};
   __export(zlib_shim_exports, {
     inflateRawSync: () => inflateRawSync
@@ -2864,16 +2864,16 @@
   }
   var import_buffer3;
   var init_zlib_shim = __esm({
-    "src/zlib-shim.mjs"() {
+    "Mobile/src/zlib-shim.mjs"() {
       init_buffer_inject();
       init_browser();
       import_buffer3 = __toESM(require_buffer(), 1);
     }
   });
 
-  // ../Sources/archive.cjs
+  // Sources/archive.cjs
   var require_archive = __commonJS({
-    "../Sources/archive.cjs"(exports, module) {
+    "Sources/archive.cjs"(exports, module) {
       "use strict";
       init_buffer_inject();
       var zlib = (init_zlib_shim(), __toCommonJS(zlib_shim_exports));
@@ -2920,9 +2920,9 @@
     }
   });
 
-  // ../Sources/coherence.cjs
+  // Sources/coherence.cjs
   var require_coherence = __commonJS({
-    "../Sources/coherence.cjs"(exports, module) {
+    "Sources/coherence.cjs"(exports, module) {
       init_buffer_inject();
       var D2 = require_domain();
       function coherence(project, history) {
@@ -2954,7 +2954,7 @@
     }
   });
 
-  // src/browser-bridge.mjs
+  // Mobile/src/browser-bridge.mjs
   init_buffer_inject();
   var import_buffer4 = __toESM(require_buffer(), 1);
   var import_domain = __toESM(require_domain(), 1);
@@ -2962,7 +2962,7 @@
   var import_archive = __toESM(require_archive(), 1);
   var import_coherence = __toESM(require_coherence(), 1);
 
-  // src/storage.mjs
+  // Mobile/src/storage.mjs
   init_buffer_inject();
   var DB = "declic-web-local-v1";
   var opening;
@@ -3004,7 +3004,7 @@
     });
   }
 
-  // src/runtime-client.mjs
+  // Mobile/src/runtime-client.mjs
   init_buffer_inject();
   var worker;
   var sequence = 0;
@@ -3049,7 +3049,272 @@
     return call(method, args, method === "request" ? 45e3 : LAB.has(method) ? 1e4 : 9e4);
   }
 
-  // src/browser-bridge.mjs
+  // Mobile/src/detached-editors.mjs
+  init_buffer_inject();
+  function detachedEditors({ rpc: rpc2, reload: reload2, emit: emit2, readProject }) {
+    const windows = /* @__PURE__ */ new Map(), settings = /* @__PURE__ */ new Map(), pending2 = /* @__PURE__ */ new Map();
+    function dispatch(state, name, value) {
+      for (const callback of state.events.get(name) || []) callback(value);
+    }
+    async function finish(id, reason = "normal", last) {
+      const state = windows.get(id);
+      if (!state || state.finishing) return state?.finishing;
+      state.finishing = (async () => {
+        if (!state.loaded) state.readyReject(Error("La fen\xEAtre de code a \xE9t\xE9 ferm\xE9e avant son ouverture."));
+        try {
+          if (last?.file && typeof last.value === "string") {
+            await rpc2("ideWrite", id, last.file, last.value);
+            reload2(id);
+          }
+          await state.writes;
+        } catch (error) {
+          emit2("editor-save-error", error.message);
+          throw error;
+        } finally {
+          clearInterval(state.poll);
+          clearTimeout(state.readyTimer);
+          windows.delete(id);
+          state.events.clear();
+          emit2("editor-closed", { id, reason: state.reason || reason });
+        }
+      })();
+      return state.finishing;
+    }
+    function attach(id, token, child) {
+      const state = windows.get(id);
+      if (!state || state.token !== token || state.tab !== child) throw Error("Rouvre cette fen\xEAtre depuis le studio.");
+      const call2 = async (name, ...args) => {
+        try {
+          return { ok: true, value: await methods[name](...args) };
+        } catch (error) {
+          return { ok: false, error: error.message };
+        }
+      };
+      return {
+        open: () => call2("open", id),
+        ideList: () => call2("ideList", id),
+        ideRead: (_id, name) => call2("ideRead", id, name),
+        ideWrite: async (_id, name, value) => {
+          const write = rpc2("ideWrite", id, name, value);
+          state.writes = write;
+          try {
+            await write;
+            reload2(id);
+            return { ok: true, value: true };
+          } catch (error) {
+            emit2("editor-save-error", error.message);
+            dispatch(state, "error", error.message);
+            return { ok: false, error: error.message };
+          }
+        },
+        editorReady: async (error) => {
+          if (error) state.readyReject(Error(error));
+          else {
+            state.loaded = true;
+            state.readyResolve(true);
+            dispatch(state, "options", settings.get(id) || {});
+          }
+          return { ok: true, value: true };
+        },
+        editorFlushAck: async (nonce, error) => {
+          const item = pending2.get(nonce);
+          if (item) {
+            clearTimeout(item.timer);
+            pending2.delete(nonce);
+            error ? item.reject(Error(error)) : item.resolve(true);
+          }
+          return { ok: true, value: true };
+        },
+        onEditorOptions(callback) {
+          state.events.set("options", /* @__PURE__ */ new Set([callback]));
+        },
+        onEditorFlush(callback) {
+          state.events.set("flush", /* @__PURE__ */ new Set([callback]));
+        },
+        onEditorSaveError(callback) {
+          state.events.set("error", /* @__PURE__ */ new Set([callback]));
+        },
+        onClose() {
+        },
+        closed(last) {
+          void finish(id, "normal", last).catch(() => {
+          });
+        }
+      };
+    }
+    async function flush(id, closing = false) {
+      const state = windows.get(id);
+      if (!state) return true;
+      if (state.tab.closed) return finish(id);
+      await state.ready;
+      const nonce = crypto.randomUUID();
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          pending2.delete(nonce);
+          reject(Error("La fen\xEAtre de code ne r\xE9pond pas. V\xE9rifie son enregistrement."));
+        }, 15e3);
+        pending2.set(nonce, { resolve, reject, timer });
+        dispatch(state, "flush", { nonce, closing });
+      });
+      await state.writes;
+      return true;
+    }
+    const methods = {
+      open: readProject,
+      ideList: (id) => rpc2("ideList", id),
+      ideRead: (...args) => rpc2("ideRead", ...args),
+      async ideDetachEditor(id, file) {
+        const existing = windows.get(id);
+        if (existing && !existing.tab.closed) {
+          existing.tab.focus();
+          return true;
+        }
+        const tab = window.open("about:blank", "declic-code-" + id);
+        if (!tab) throw Error("Les fen\xEAtres s\xE9par\xE9es sont bloqu\xE9es ici. Utilise \xAB Agrandir l\u2019\xE9diteur \xBB ou autorise les fen\xEAtres de ce site.");
+        let readyResolve, readyReject;
+        const ready = new Promise((resolve, reject) => {
+          readyResolve = resolve;
+          readyReject = reject;
+        }), token = crypto.randomUUID();
+        ready.catch(() => {
+        });
+        const state = { tab, token, ready, readyResolve, readyReject, events: /* @__PURE__ */ new Map(), writes: Promise.resolve() };
+        windows.set(id, state);
+        state.poll = setInterval(() => {
+          if (tab.closed) void finish(id).catch(() => {
+          });
+        }, 400);
+        state.readyTimer = setTimeout(() => {
+          readyReject(Error("La fen\xEAtre de code ne s\u2019est pas ouverte. R\xE9essaie depuis le studio."));
+          tab.close();
+        }, 6e4);
+        try {
+          const saved = await readProject(id);
+          if (!settings.has(id)) settings.set(id, saved.editorOptions || {});
+          const url = new URL("browser-editor.html", document.baseURI);
+          url.search = new URLSearchParams({ project: id, file, token });
+          tab.location = url;
+          await ready;
+          clearTimeout(state.readyTimer);
+          return true;
+        } catch (error) {
+          tab.close();
+          await finish(id).catch(() => {
+          });
+          throw error;
+        }
+      },
+      ideEditorOptions(id, options) {
+        settings.set(id, options);
+        const state = windows.get(id);
+        if (state) dispatch(state, "options", options);
+        return options;
+      },
+      ideEditorFlush: (id) => flush(id),
+      async ideEditorClose(id, reason = "normal") {
+        const state = windows.get(id);
+        if (!state) return true;
+        state.reason = reason;
+        try {
+          await flush(id, true);
+        } catch (error) {
+          state.reason = null;
+          dispatch(state, "error", error.message);
+          throw error;
+        }
+        state.tab.close();
+        await finish(id, reason);
+        return true;
+      },
+      async closeAll() {
+        for (const id of windows.keys()) await methods.ideEditorClose(id);
+      }
+    };
+    return { methods, attach };
+  }
+
+  // Mobile/src/folder-import.mjs
+  init_buffer_inject();
+  function relativeMediaName(file) {
+    const name = file.webkitRelativePath || file.relativePath || file.name;
+    if (typeof name !== "string" || name.includes("\\") || name.includes(":")) throw Error("Chemin de fichier invalide.");
+    const parts = name.split("/");
+    if (parts.some((part) => !part || part === "." || part === ".." || part.startsWith("."))) throw Error("Chemin de fichier invalide.");
+    return parts.map((part) => part.replace(/[^a-zA-Z0-9_.-]/g, "_")).join("/");
+  }
+  async function collectFolderItems(items) {
+    const result = [];
+    async function visit(entry, prefix = "") {
+      if (result.length >= 1e4) throw Error("Importe un dossier de moins de 10 000 \xE9l\xE9ments \xE0 la fois.");
+      if (entry.name.startsWith(".") || ["node_modules", "runtime"].includes(entry.name)) return;
+      const relativePath = prefix + entry.name;
+      if (entry.isDirectory) {
+        result.push({ name: entry.name, relativePath, isDirectory: true });
+        const reader = entry.createReader();
+        for (; ; ) {
+          const batch = await new Promise((resolve, reject) => reader.readEntries(resolve, reject));
+          if (!batch.length) break;
+          for (const child of batch) await visit(child, relativePath + "/");
+        }
+      } else {
+        const file = await new Promise((resolve, reject) => entry.file(resolve, reject));
+        result.push({ name: file.name, size: file.size, type: file.type, relativePath, arrayBuffer: () => file.arrayBuffer() });
+      }
+    }
+    const roots = items.map((item) => ({ entry: item.webkitGetAsEntry?.(), file: item.getAsFile?.() }));
+    for (const { entry, file } of roots) {
+      if (entry) await visit(entry);
+      else if (file) result.push(file);
+    }
+    return result;
+  }
+  function installFolderImport() {
+    function folderAt(button) {
+      if (!button) return ".";
+      const name = button.dataset.ideFile;
+      return button.textContent.trim().startsWith("\u{1F4C1}") ? name : name.includes("/") ? name.slice(0, name.lastIndexOf("/")) : ".";
+    }
+    document.addEventListener("drop", (event) => {
+      if (!event.target.closest(".file-tree") || !Array.from(event.dataTransfer?.items || []).some((item) => item.webkitGetAsEntry?.()?.isDirectory)) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const items = Array.from(event.dataTransfer.items), folder = folderAt(event.target.closest("[data-ide-file]"));
+      collectFolderItems(items).then((files) => window.importDropFiles(files, folder)).catch((error) => {
+        if (typeof window.toast === "function") window.toast(error.message);
+        else {
+          const toast = document.querySelector("#toast");
+          if (toast) toast.textContent = error.message;
+        }
+      });
+    }, true);
+    const content = document.querySelector("#content");
+    if (!content) return;
+    const addButton = () => {
+      if (document.querySelector("#ideImportFolder") || !document.querySelector("#ideFolder") || window.DeclicAndroid) return;
+      const input = document.createElement("input");
+      input.type = "file";
+      input.multiple = true;
+      input.hidden = true;
+      if (!("webkitdirectory" in input)) return;
+      input.webkitdirectory = true;
+      const button = document.createElement("button");
+      button.id = "ideImportFolder";
+      button.textContent = "Importer un dossier";
+      button.title = "Conserve ses fichiers et ses sous-dossiers.";
+      button.onclick = () => input.click();
+      input.onchange = () => {
+        const files = Array.from(input.files);
+        input.value = "";
+        if (files.length) window.importDropFiles(files, folderAt(document.querySelector("#ideFiles [data-ide-file].active")));
+      };
+      document.querySelector("#ideFolder").insertAdjacentElement("afterend", button);
+      button.insertAdjacentElement("afterend", input);
+    };
+    new MutationObserver(addButton).observe(content, { childList: true });
+    addButton();
+  }
+
+  // Mobile/src/browser-bridge.mjs
   init_crypto_shim();
   var live = /* @__PURE__ */ new Map();
   var previews = /* @__PURE__ */ new Map();
@@ -3058,6 +3323,9 @@
   var embedded = null;
   var activePreview = null;
   var registration;
+  var emit = (name, value) => {
+    for (const fn of listeners.get(name) || []) fn(value);
+  };
   var on = (name) => (callback) => {
     if (!listeners.has(name)) listeners.set(name, /* @__PURE__ */ new Set());
     listeners.get(name).add(callback);
@@ -3189,25 +3457,47 @@
     } catch {
     }
   }
+  var codeWindows = detachedEditors({ rpc, reload, emit, readProject: async (id) => {
+    const value = await get("projects", projectId(id));
+    if (!value) throw Error("Dossier introuvable.");
+    return import_domain.default.validate(value);
+  } });
+  window.DeclicDetached = { attach: codeWindows.attach };
   async function media(id, folder = "public/media", selected) {
     const files = selected || await choose(true, ".png,.jpg,.jpeg,.gif,.webp,.avif,.mp3,.ogg,.wav,.mp4,.webm,.mov,.svg,.pdf,.html,.php,.css,.js,.json,.sql,.txt,.md");
     if (!files.length) return null;
     const known = new Set((await rpc("ideList", id)).map((f) => f.name)), restored = [];
-    let skipped = 0;
+    let skipped = 0, imported = 0;
     for (const file of files) {
-      if (file.size > 2e8 || !/\.(html?|php|css|js|json|sql|txt|md|svg|png|jpg|jpeg|gif|webp|avif|mp3|ogg|wav|mp4|webm|mov|pdf)$/i.test(file.name)) {
+      let clean2;
+      try {
+        clean2 = relativeMediaName(file);
+      } catch {
         skipped++;
         continue;
       }
-      const clean2 = file.name.replace(/[^a-zA-Z0-9_.-]/g, "_"), prefix = folder === "." ? "" : folder + "/", extension = clean2.includes(".") ? clean2.slice(clean2.lastIndexOf(".")) : "", stem = clean2.slice(0, clean2.length - extension.length);
+      const prefix = folder === "." ? "" : folder + "/";
+      if (file.isDirectory) {
+        if (!known.has(prefix + clean2)) {
+          known.add(prefix + clean2);
+          restored.push([prefix + clean2, null]);
+        }
+        continue;
+      }
+      if (file.size > 2e8 || !/\.(html?|php|css|js|json|sql|txt|md|svg|png|jpg|jpeg|gif|webp|avif|mp3|ogg|wav|mp4|webm|mov|pdf)$/i.test(clean2)) {
+        skipped++;
+        continue;
+      }
+      const extension = clean2.includes(".") ? clean2.slice(clean2.lastIndexOf(".")) : "", stem = clean2.slice(0, clean2.length - extension.length);
       let name = prefix + clean2, n = 2;
       while (known.has(name)) name = prefix + stem + "-" + n++ + extension;
       known.add(name);
       restored.push([name, new Uint8Array(await file.arrayBuffer())]);
+      imported++;
     }
     const list = await rpc("restoreFiles", id, restored);
     reload(id);
-    return { files: list, imported: restored.length, skipped };
+    return { files: list, imported, skipped };
   }
   var implementations = {
     async list() {
@@ -3273,7 +3563,10 @@
       if (bytes.length < 1e3 || bytes[0] !== 26 || bytes[1] !== 69 || bytes[2] !== 223 || bytes[3] !== 163) throw Error("Le fichier vid\xE9o WebM est invalide.");
       return download(slug(title) + ".webm", bytes, "video/webm");
     },
-    ideInit: (...args) => rpc("ideInit", ...args),
+    async ideInit(id, project) {
+      await codeWindows.methods.ideEditorClose(id, "mutation");
+      return rpc("ideInit", id, project);
+    },
     ideInitCRUD: (id) => rpc("ideInitCRUD", id),
     ideList: (id) => rpc("ideList", id),
     ideRead: (...args) => rpc("ideRead", ...args),
@@ -3337,18 +3630,14 @@
       refresh();
       return true;
     },
-    async ideDetachEditor() {
-      throw Error("Dans cette version navigateur, le code reste dans le studio. Utilise \xAB Agrandir l\u2019\xE9diteur \xBB pour \xE9crire avec plus de place.");
+    ...codeWindows.methods,
+    async ideRename(id, from, to) {
+      await codeWindows.methods.ideEditorClose(id, "mutation");
+      return rpc("ideRename", id, from, to);
     },
-    async ideEditorOptions(id, options) {
-      projectId(id);
-      return options;
-    },
-    async ideEditorFlush() {
-      return true;
-    },
-    async ideEditorClose() {
-      return true;
+    async ideRemove(id, name) {
+      await codeWindows.methods.ideEditorClose(id, "mutation");
+      return rpc("ideRemove", id, name);
     },
     // « Exporter pour VS Code » : même contenu que la version Windows (workspace.files), téléchargé ou enregistré par Android.
     async ideExport(id) {
@@ -3394,6 +3683,7 @@
       return import_coherence.default.coherence(project, history);
     },
     async finishClose() {
+      await codeWindows.methods.closeAll();
       for (const url of urls) URL.revokeObjectURL(url);
       return true;
     }
@@ -3416,6 +3706,7 @@
     }
   });
   window.addEventListener("DOMContentLoaded", () => {
+    installFolderImport();
     const bar = document.createElement("div");
     bar.className = "browser-mobile-bar";
     bar.innerHTML = '<button id="mobileMenuButton" aria-controls="mobileNavigation" aria-expanded="false">Menu du parcours</button><strong>D\xE9clic Web</strong>';
@@ -3427,11 +3718,12 @@
     close.textContent = "Revenir \xE0 mon atelier";
     sidebar.prepend(close);
     const menu = bar.querySelector("button");
-    function openNavigation(on2) {
+    function openNavigation(on2, focus = true) {
       sidebar.classList.toggle("mobile-open", on2);
       menu.setAttribute("aria-expanded", String(on2));
-      if (innerWidth <= 800) {
-        workspace.inert = on2;
+      workspace.inert = innerWidth <= 800 && on2;
+      sidebar.inert = innerWidth <= 800 && !on2;
+      if (focus && innerWidth <= 800) {
         if (on2) close.focus();
         else menu.focus();
       }
@@ -3444,6 +3736,8 @@
     window.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && sidebar.classList.contains("mobile-open")) openNavigation(false);
     });
+    openNavigation(false, false);
+    window.addEventListener("resize", () => openNavigation(innerWidth <= 800 && sidebar.classList.contains("mobile-open"), false));
     const status = document.createElement("p");
     status.id = "browserStorageStatus";
     status.setAttribute("role", "status");

@@ -37,9 +37,9 @@
     mod
   ));
 
-  // node_modules/base64-js/index.js
+  // Mobile/node_modules/base64-js/index.js
   var require_base64_js = __commonJS({
-    "node_modules/base64-js/index.js"(exports) {
+    "Mobile/node_modules/base64-js/index.js"(exports) {
       "use strict";
       init_buffer_inject();
       exports.byteLength = byteLength;
@@ -139,9 +139,9 @@
     }
   });
 
-  // node_modules/ieee754/index.js
+  // Mobile/node_modules/ieee754/index.js
   var require_ieee754 = __commonJS({
-    "node_modules/ieee754/index.js"(exports) {
+    "Mobile/node_modules/ieee754/index.js"(exports) {
       init_buffer_inject();
       exports.read = function(buffer, offset, isLE, mLen, nBytes) {
         var e, m;
@@ -223,9 +223,9 @@
     }
   });
 
-  // node_modules/buffer/index.js
+  // Mobile/node_modules/buffer/index.js
   var require_buffer = __commonJS({
-    "node_modules/buffer/index.js"(exports) {
+    "Mobile/node_modules/buffer/index.js"(exports) {
       "use strict";
       init_buffer_inject();
       var base64 = require_base64_js();
@@ -1816,21 +1816,21 @@
     }
   });
 
-  // src/buffer-inject.mjs
+  // Mobile/src/buffer-inject.mjs
   var import_buffer;
   var init_buffer_inject = __esm({
-    "src/buffer-inject.mjs"() {
+    "Mobile/src/buffer-inject.mjs"() {
       import_buffer = __toESM(require_buffer(), 1);
     }
   });
 
-  // src/touch-editor.mjs
+  // Mobile/src/touch-editor.mjs
   init_buffer_inject();
 
-  // node_modules/@codemirror/state/dist/index.js
+  // Mobile/node_modules/@codemirror/state/dist/index.js
   init_buffer_inject();
 
-  // node_modules/@marijn/find-cluster-break/src/index.js
+  // Mobile/node_modules/@marijn/find-cluster-break/src/index.js
   init_buffer_inject();
   var rangeFrom = [];
   var rangeTo = [];
@@ -1905,7 +1905,7 @@
     return code2 < 65536 ? 1 : 2;
   }
 
-  // node_modules/@codemirror/state/dist/index.js
+  // Mobile/node_modules/@codemirror/state/dist/index.js
   var Text = class _Text {
     /**
     Get the line description around the given position.
@@ -5317,10 +5317,10 @@
     return strict === true ? -1 : string2.length;
   }
 
-  // node_modules/@codemirror/view/dist/index.js
+  // Mobile/node_modules/@codemirror/view/dist/index.js
   init_buffer_inject();
 
-  // node_modules/style-mod/src/style-mod.js
+  // Mobile/node_modules/style-mod/src/style-mod.js
   init_buffer_inject();
   var C = "\u037C";
   var COUNT = typeof Symbol == "undefined" ? "__" + C : Symbol.for(C);
@@ -5479,7 +5479,7 @@
     }
   };
 
-  // node_modules/w3c-keyname/index.js
+  // Mobile/node_modules/w3c-keyname/index.js
   init_buffer_inject();
   var base = {
     8: "Backspace",
@@ -5586,10 +5586,10 @@
     return name2;
   }
 
-  // node_modules/crelt/index.js
+  // Mobile/node_modules/crelt/index.js
   init_buffer_inject();
 
-  // node_modules/@codemirror/view/dist/index.js
+  // Mobile/node_modules/@codemirror/view/dist/index.js
   var nav = typeof navigator != "undefined" ? navigator : { userAgent: "", vendor: "", platform: "" };
   var doc = typeof document != "undefined" ? document : { documentElement: { style: {} } };
   var ie_edge = /* @__PURE__ */ /Edge\/(\d+)/.exec(nav.userAgent);
@@ -15323,13 +15323,13 @@
     return last2;
   }
 
-  // node_modules/@codemirror/commands/dist/index.js
+  // Mobile/node_modules/@codemirror/commands/dist/index.js
   init_buffer_inject();
 
-  // node_modules/@codemirror/language/dist/index.js
+  // Mobile/node_modules/@codemirror/language/dist/index.js
   init_buffer_inject();
 
-  // node_modules/@lezer/common/dist/index.js
+  // Mobile/node_modules/@lezer/common/dist/index.js
   init_buffer_inject();
   var DefaultBufferLength = 1024;
   var nextPropID = 0;
@@ -17428,7 +17428,7 @@
     return result;
   }
 
-  // node_modules/@lezer/highlight/dist/index.js
+  // Mobile/node_modules/@lezer/highlight/dist/index.js
   init_buffer_inject();
   var nextTagID = 0;
   var Tag = class _Tag {
@@ -18153,7 +18153,7 @@
     { tag: tags.punctuation, class: "tok-punctuation" }
   ]);
 
-  // node_modules/@codemirror/language/dist/index.js
+  // Mobile/node_modules/@codemirror/language/dist/index.js
   var _a;
   var languageDataProp = /* @__PURE__ */ new NodeProp();
   function defineLanguageFacet(baseData) {
@@ -19385,7 +19385,7 @@
     auto: /* @__PURE__ */ Decoration.mark({ class: "cm-iso", inclusive: true, attributes: { dir: "auto" }, bidiIsolate: null })
   };
 
-  // node_modules/@codemirror/commands/dist/index.js
+  // Mobile/node_modules/@codemirror/commands/dist/index.js
   var toggleComment = (target) => {
     let { state } = target, line = state.doc.lineAt(state.selection.main.from), config2 = getConfig(target.state, line.from);
     return config2.line ? toggleLineComment(target) : config2.block ? toggleBlockCommentByLine(target) : false;
@@ -20480,7 +20480,7 @@
   ].concat(standardKeymap);
   var indentWithTab = { key: "Tab", run: indentMore, shift: indentLess };
 
-  // node_modules/@codemirror/autocomplete/dist/index.js
+  // Mobile/node_modules/@codemirror/autocomplete/dist/index.js
   init_buffer_inject();
   var CompletionContext = class {
     /**
@@ -22298,13 +22298,13 @@
   ];
   var completionKeymapExt = /* @__PURE__ */ Prec.highest(/* @__PURE__ */ keymap.computeN([completionConfig], (state) => state.facet(completionConfig).defaultKeymap ? [completionKeymap] : []));
 
-  // node_modules/@codemirror/lang-html/dist/index.js
+  // Mobile/node_modules/@codemirror/lang-html/dist/index.js
   init_buffer_inject();
 
-  // node_modules/@lezer/html/dist/index.js
+  // Mobile/node_modules/@lezer/html/dist/index.js
   init_buffer_inject();
 
-  // node_modules/@lezer/lr/dist/index.js
+  // Mobile/node_modules/@lezer/lr/dist/index.js
   init_buffer_inject();
   var Stack = class _Stack {
     /**
@@ -24090,7 +24090,7 @@
     return spec.get;
   }
 
-  // node_modules/@lezer/html/dist/index.js
+  // Mobile/node_modules/@lezer/html/dist/index.js
   var scriptText = 55;
   var StartCloseScriptTag = 1;
   var styleText = 56;
@@ -24434,10 +24434,10 @@
     });
   }
 
-  // node_modules/@codemirror/lang-css/dist/index.js
+  // Mobile/node_modules/@codemirror/lang-css/dist/index.js
   init_buffer_inject();
 
-  // node_modules/@lezer/css/dist/index.js
+  // Mobile/node_modules/@lezer/css/dist/index.js
   init_buffer_inject();
   var descendantOp = 148;
   var Unit = 1;
@@ -24618,7 +24618,7 @@
     tokenPrec: 2433
   });
 
-  // node_modules/@codemirror/lang-css/dist/index.js
+  // Mobile/node_modules/@codemirror/lang-css/dist/index.js
   var _properties = null;
   function properties() {
     if (!_properties && typeof document == "object" && document.body) {
@@ -25479,10 +25479,10 @@
     return new LanguageSupport(cssLanguage, cssLanguage.data.of({ autocomplete: cssCompletionSource }));
   }
 
-  // node_modules/@codemirror/lang-javascript/dist/index.js
+  // Mobile/node_modules/@codemirror/lang-javascript/dist/index.js
   init_buffer_inject();
 
-  // node_modules/@lezer/javascript/dist/index.js
+  // Mobile/node_modules/@lezer/javascript/dist/index.js
   init_buffer_inject();
   var noSemi = 317;
   var noSemiType = 318;
@@ -25695,7 +25695,7 @@
     tokenPrec: 15216
   });
 
-  // node_modules/@codemirror/lang-javascript/dist/index.js
+  // Mobile/node_modules/@codemirror/lang-javascript/dist/index.js
   var snippets = [
     /* @__PURE__ */ snippetCompletion("function ${name}(${params}) {\n	${}\n}", {
       label: "function",
@@ -26007,7 +26007,7 @@
     return true;
   });
 
-  // node_modules/@codemirror/lang-html/dist/index.js
+  // Mobile/node_modules/@codemirror/lang-html/dist/index.js
   var Targets = ["_blank", "_self", "_top", "_parent"];
   var Charsets = ["ascii", "utf-8", "utf-16", "latin1", "latin1"];
   var Methods = ["get", "post", "put", "delete"];
@@ -26744,10 +26744,10 @@
     return true;
   });
 
-  // node_modules/@codemirror/lang-php/dist/index.js
+  // Mobile/node_modules/@codemirror/lang-php/dist/index.js
   init_buffer_inject();
 
-  // node_modules/@lezer/php/dist/index.js
+  // Mobile/node_modules/@lezer/php/dist/index.js
   init_buffer_inject();
   var castOpen = 1;
   var HeredocString = 2;
@@ -27085,7 +27085,7 @@
     tokenPrec: 30012
   });
 
-  // node_modules/@codemirror/lang-php/dist/index.js
+  // Mobile/node_modules/@codemirror/lang-php/dist/index.js
   var phpLanguage = /* @__PURE__ */ LRLanguage.define({
     name: "php",
     parser: /* @__PURE__ */ parser4.configure({
@@ -27144,10 +27144,10 @@
     }), support);
   }
 
-  // node_modules/@codemirror/lang-json/dist/index.js
+  // Mobile/node_modules/@codemirror/lang-json/dist/index.js
   init_buffer_inject();
 
-  // node_modules/@lezer/json/dist/index.js
+  // Mobile/node_modules/@lezer/json/dist/index.js
   init_buffer_inject();
   var jsonHighlighting = styleTags({
     String: tags.string,
@@ -27180,7 +27180,7 @@
     tokenPrec: 0
   });
 
-  // node_modules/@codemirror/lang-json/dist/index.js
+  // Mobile/node_modules/@codemirror/lang-json/dist/index.js
   var jsonLanguage = /* @__PURE__ */ LRLanguage.define({
     name: "json",
     parser: /* @__PURE__ */ parser5.configure({
@@ -27203,7 +27203,7 @@
     return new LanguageSupport(jsonLanguage);
   }
 
-  // node_modules/@codemirror/lang-sql/dist/index.js
+  // Mobile/node_modules/@codemirror/lang-sql/dist/index.js
   init_buffer_inject();
   var whitespace = 36;
   var LineComment2 = 1;
@@ -27919,13 +27919,19 @@
     plsqlQuotingMechanism: true
   });
 
-  // src/touch-editor.mjs
+  // Mobile/src/touch-editor.mjs
   var touch = matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0 || innerWidth <= 800;
   if (touch) {
     let languageFor = function(name2, autoClose = true) {
       const key = /\.php$/i.test(name2) ? "php" : /\.html?$/i.test(name2) ? "html" : /\.css$/i.test(name2) ? "css" : /\.js$/i.test(name2) ? "js" : /\.json$/i.test(name2) ? "json" : /\.sql$/i.test(name2) ? "sql" : String(name2);
-      return { key, support: key === "php" ? php({ plain: false }) : key === "html" ? html({ autoCloseTags: autoClose }) : key === "css" ? css() : ["js", "javascript"].includes(key) ? javascript() : key === "json" ? json() : key === "sql" ? sql({ dialect: SQLite }) : [] };
+      let support = [];
+      if (key === "php") {
+        const base2 = html({ autoCloseTags: autoClose, matchClosingTags: false });
+        support = [php({ plain: false, baseLanguage: base2.language }), base2.support];
+      } else support = key === "html" ? html({ autoCloseTags: autoClose }) : key === "css" ? css() : ["js", "javascript"].includes(key) ? javascript() : key === "json" ? json() : key === "sql" ? sql({ dialect: SQLite }) : [];
+      return { key, support };
     }, completion = function(context) {
+      if (!phpLanguage.isActiveAt(context.state, context.pos)) return null;
       const word = context.matchBefore(/[\w$]+/);
       if (!word && !context.explicit) return null;
       const custom = Object.keys(window.PHP_REFERENCE || functions).map((label) => ({ label, type: "function", info: functions[label] || window.PHP_REFERENCE?.[label]?.label })), variables = [...new Set(context.state.doc.toString().match(/\$[A-Za-z_]\w*/g) || [])].map((label) => ({ label, type: "variable" }));
@@ -27934,6 +27940,27 @@
     const INK = "#edf2ff", functions = { json_encode: "Convertit des donn\xE9es PHP en texte JSON.", json_decode: "Transforme un texte JSON en donn\xE9es PHP.", file_put_contents: "\xC9crit du texte dans un fichier.", file_get_contents: "Lit le contenu d\u2019un fichier.", htmlspecialchars: "Affiche une saisie comme du texte.", session_start: "Ouvre ou reprend la session avant le HTML." };
     const theme2 = EditorView.theme({ "&": { height: "100%", backgroundColor: "#22263b", color: INK, fontSize: "15px" }, ".cm-scroller": { overflow: "auto", fontFamily: "Consolas,monospace", lineHeight: "1.7" }, ".cm-content": { padding: "12px 0", minHeight: "240px" }, ".cm-gutters": { backgroundColor: "#22263b", color: "#a4b1cf", borderRight: "1px solid #475269" }, ".cm-cursor": { borderLeftColor: "#ffe071" }, "&.cm-focused .cm-selectionBackground, .cm-selectionBackground": { backgroundColor: "#46536b" }, ".cm-activeLine": { backgroundColor: "#30354b" }, ".cm-tooltip": { background: "#fffdf7", color: "#18334a", border: "1px solid #98afbf" }, ".cm-tooltip-autocomplete ul": { maxHeight: "240px" }, ".cm-matchingBracket": { color: "#ffe28c", outline: "1px solid #ffe28c" }, ".cm-help": { padding: "12px", maxWidth: "300px", fontFamily: "system-ui", whiteSpace: "pre-wrap" } }, { dark: true });
     const style = (language2) => HighlightStyle.define([{ tag: [tags.keyword, tags.controlKeyword], color: language2 === "sql" ? "#82e0c3" : "#c6a6ff" }, { tag: [tags.tagName, tags.angleBracket], color: "#72c7ff" }, { tag: tags.attributeName, color: "#d0b2ff" }, { tag: [tags.string, tags.attributeValue], color: "#ffe28c" }, { tag: tags.comment, color: "#a9b9d2" }, { tag: tags.number, color: "#a7d6a5" }, { tag: tags.function(tags.variableName), color: "#a6d8ff" }]);
+    const signatureHelp = showTooltip.compute(["doc", "selection"], (state) => {
+      const pos = state.selection.main.head;
+      if (!phpLanguage.isActiveAt(state, pos)) return null;
+      const before = state.sliceDoc(state.doc.lineAt(pos).from, pos), match2 = /([A-Za-z_]\w*)\s*\(([^()]*)$/.exec(before), ref = match2 && window.PHP_REFERENCE?.[match2[1]];
+      if (!ref) return null;
+      const parameter = Math.min(Math.max(0, ref.parameters.length - 1), (match2[2].match(/,/g) || []).length);
+      return { pos, above: true, create() {
+        const dom = document.createElement("div");
+        dom.className = "cm-help cm-signature";
+        const code2 = document.createElement("code");
+        code2.textContent = ref.label;
+        dom.append(code2);
+        const text = ref.parameters[parameter]?.[1] || functions[match2[1]];
+        if (text) {
+          const help = document.createElement("div");
+          help.textContent = text;
+          dom.append(help);
+        }
+        return { dom };
+      } };
+    });
     const explain = hoverTooltip((view, pos) => {
       const text = view.state.doc.toString(), start = text.slice(0, pos).search(/[\w$]+$/), end = text.slice(pos).search(/[^\w$]/), from2 = start < 0 ? pos : start, to = end < 0 ? text.length : pos + end, word = text.slice(from2, to), ref = window.PHP_REFERENCE?.[word], definition = functions[word];
       if (!ref && !definition) return null;
@@ -27961,7 +27988,8 @@
     window.createCodeEditor = async (element, value, name2) => {
       const changes = /* @__PURE__ */ new Set(), readonly2 = new Compartment(), completionSlot = new Compartment(), closingSlot = new Compartment(), pairsSlot = new Compartment(), languageSlot = new Compartment();
       let disposed = false;
-      const selected = languageFor(name2), view = new EditorView({ parent: element, state: EditorState.create({ doc: value, extensions: [theme2, lineNumbers(), history(), highlightActiveLine(), indentOnInput(), keymap.of([...closeBracketsKeymap, ...defaultKeymap, ...historyKeymap, ...completionKeymap, indentWithTab]), syntaxHighlighting(style(selected.key)), readonly2.of([EditorState.readOnly.of(false), EditorView.editable.of(true)]), languageSlot.of(selected.support), completionSlot.of([autocompletion({ activateOnTyping: true }), ...selected.key === "php" ? [EditorState.languageData.of(() => [{ autocomplete: completion }])] : [], explain]), closingSlot.of(closeBrackets()), pairsSlot.of(bracketMatching()), EditorView.updateListener.of((update) => {
+      const assistance = () => [autocompletion({ activateOnTyping: true }), ...selected.key === "php" ? [EditorState.languageData.of(() => [{ autocomplete: completion }]), signatureHelp] : [], explain];
+      const selected = languageFor(name2), view = new EditorView({ parent: element, state: EditorState.create({ doc: value, extensions: [theme2, lineNumbers(), history(), highlightActiveLine(), indentOnInput(), keymap.of([...closeBracketsKeymap, ...defaultKeymap, ...historyKeymap, ...completionKeymap, indentWithTab]), syntaxHighlighting(style(selected.key)), readonly2.of([EditorState.readOnly.of(false), EditorView.editable.of(true)]), languageSlot.of(selected.support), completionSlot.of(assistance()), closingSlot.of(closeBrackets()), pairsSlot.of(bracketMatching()), EditorView.updateListener.of((update) => {
         if (update.docChanged) for (const fn2 of changes) fn2({});
       })] }) });
       const model = { getValue: () => view.state.doc.toString(), setValue: (text) => editor.setValue(text), getLanguageId: () => selected.key, getLineCount: () => view.state.doc.lines, getLineContent: (line) => view.state.doc.line(line).text };
@@ -27988,10 +28016,7 @@
           const effects = [];
           if ("readOnly" in options) effects.push(readonly2.reconfigure([EditorState.readOnly.of(!!options.readOnly), EditorView.editable.of(!options.readOnly)]));
           if (options.ariaLabel) view.contentDOM.setAttribute("aria-label", options.ariaLabel);
-          if ("quickSuggestions" in options) {
-            const enabled = options.quickSuggestions !== false;
-            effects.push(completionSlot.reconfigure(enabled ? [autocompletion(), ...selected.key === "php" ? [EditorState.languageData.of(() => [{ autocomplete: completion }])] : [], explain] : []));
-          }
+          if ("quickSuggestions" in options) effects.push(completionSlot.reconfigure(options.quickSuggestions !== false ? assistance() : []));
           if ("autoClosingBrackets" in options) {
             const enabled = options.autoClosingBrackets !== "never";
             effects.push(closingSlot.reconfigure(enabled ? closeBrackets() : []), languageSlot.reconfigure(languageFor(name2, enabled).support));

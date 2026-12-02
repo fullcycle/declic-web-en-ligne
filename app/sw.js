@@ -1,4 +1,4 @@
-const VERSION='mx3awt29',CACHE='declic-web-'+VERSION;
+const VERSION='mx6azcw8',CACHE='declic-web-'+VERSION;
 const BASE=new URL('./',self.location.href),PROJECT=new URL('__projects/',BASE).pathname;
 self.addEventListener('install',event=>event.waitUntil((async()=>{const list=await (await fetch(new URL('offline-assets.json',BASE))).json(),cache=await caches.open(CACHE);for(const name of list)await cache.add(new URL(name,BASE));await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('declic-web-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
