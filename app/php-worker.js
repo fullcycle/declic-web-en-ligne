@@ -42,9 +42,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// Mobile/node_modules/base64-js/index.js
+// node_modules/base64-js/index.js
 var require_base64_js = __commonJS({
-  "Mobile/node_modules/base64-js/index.js"(exports) {
+  "node_modules/base64-js/index.js"(exports) {
     "use strict";
     init_buffer_inject();
     exports.byteLength = byteLength;
@@ -144,9 +144,9 @@ var require_base64_js = __commonJS({
   }
 });
 
-// Mobile/node_modules/ieee754/index.js
+// node_modules/ieee754/index.js
 var require_ieee754 = __commonJS({
-  "Mobile/node_modules/ieee754/index.js"(exports) {
+  "node_modules/ieee754/index.js"(exports) {
     init_buffer_inject();
     exports.read = function(buffer, offset, isLE, mLen, nBytes) {
       var e, m2;
@@ -228,9 +228,9 @@ var require_ieee754 = __commonJS({
   }
 });
 
-// Mobile/node_modules/buffer/index.js
+// node_modules/buffer/index.js
 var require_buffer = __commonJS({
-  "Mobile/node_modules/buffer/index.js"(exports) {
+  "node_modules/buffer/index.js"(exports) {
     "use strict";
     init_buffer_inject();
     var base642 = require_base64_js();
@@ -1821,17 +1821,17 @@ var require_buffer = __commonJS({
   }
 });
 
-// Mobile/src/buffer-inject.mjs
+// src/buffer-inject.mjs
 var import_buffer;
 var init_buffer_inject = __esm({
-  "Mobile/src/buffer-inject.mjs"() {
+  "src/buffer-inject.mjs"() {
     import_buffer = __toESM(require_buffer(), 1);
   }
 });
 
-// Mobile/node_modules/ini/lib/ini.js
+// node_modules/ini/lib/ini.js
 var require_ini = __commonJS({
-  "Mobile/node_modules/ini/lib/ini.js"(exports, module) {
+  "node_modules/ini/lib/ini.js"(exports, module) {
     init_buffer_inject();
     var { hasOwnProperty } = Object.prototype;
     var encode = (obj, opt = {}) => {
@@ -2042,13 +2042,13 @@ var require_ini = __commonJS({
   }
 });
 
-// Mobile/src/php-worker.mjs
+// src/php-worker.mjs
 init_buffer_inject();
 
-// Mobile/node_modules/@php-wasm/universal/index.js
+// node_modules/@php-wasm/universal/index.js
 init_buffer_inject();
 
-// Mobile/node_modules/@php-wasm/logger/index.js
+// node_modules/@php-wasm/logger/index.js
 init_buffer_inject();
 var v = "playground-log";
 var d = (e, ...r) => {
@@ -2265,7 +2265,7 @@ var M = (e, r, t) => {
   return e = c(e), `[${p2}] ${t} ${r.name}: ${e}`;
 };
 
-// Mobile/node_modules/@php-wasm/util/index.js
+// node_modules/@php-wasm/util/index.js
 init_buffer_inject();
 var w2 = /* @__PURE__ */ Symbol("SleepFinished");
 function p(i) {
@@ -2547,10 +2547,10 @@ var A = /* @__PURE__ */ Symbol.for(
 );
 var d2 = 20 * 1024 * 1024;
 
-// Mobile/node_modules/@php-wasm/universal/index.js
+// node_modules/@php-wasm/universal/index.js
 var import_ini = __toESM(require_ini(), 1);
 
-// Mobile/node_modules/@php-wasm/stream-compression/index.js
+// node_modules/@php-wasm/stream-compression/index.js
 init_buffer_inject();
 function U(...e) {
   const r = new Uint8Array(
@@ -2687,7 +2687,7 @@ var z = 10 * 1024;
 var V = 1024 * 1024 * 1;
 var H = new v2({ concurrency: 10 });
 
-// Mobile/node_modules/@php-wasm/universal/index.js
+// node_modules/@php-wasm/universal/index.js
 var ve = (t) => {
   throw TypeError(t);
 };
@@ -9067,10 +9067,10 @@ var ProcessIdAllocator = class {
   }
 };
 
-// Mobile/src/php-worker.mjs
+// src/php-worker.mjs
 import { getPHPLoaderModule } from "./php-loader.mjs";
 
-// Mobile/src/storage.mjs
+// src/storage.mjs
 init_buffer_inject();
 var DB = "declic-web-local-v1";
 var opening;
@@ -9104,7 +9104,7 @@ async function put(store, key, value) {
   });
 }
 
-// Mobile/src/php-worker.mjs
+// src/php-worker.mjs
 var php;
 var booting;
 var templates;
@@ -9125,14 +9125,23 @@ function root(id) {
 var dirname = (name) => name.slice(0, name.lastIndexOf("/")) || "/";
 async function boot() {
   return booting ??= (async () => {
-    php = new PHP(await loadPHPRuntime(await getPHPLoaderModule()));
-    php.mkdirTree("/projects");
-    php.mkdirTree("/lab");
-    return php;
+    try {
+      php = new PHP(await loadPHPRuntime(await getPHPLoaderModule()));
+      php.mkdirTree("/projects");
+      php.mkdirTree("/lab");
+      return php;
+    } catch (error) {
+      php = null;
+      booting = null;
+      throw error;
+    }
   })();
 }
 async function recover() {
   handlers.clear();
+  lastKind = null;
+  lastContext = null;
+  if (!php) return;
   try {
     await php.hotSwapPHPRuntime(await loadPHPRuntime(await getPHPLoaderModule()));
   } catch {
@@ -9140,21 +9149,26 @@ async function recover() {
     booting = null;
     loaded.clear();
   }
+  await boot();
 }
+var recoveryMessage = "Le moteur PHP a \xE9t\xE9 r\xE9initialis\xE9. Tes fichiers enregistr\xE9s sont conserv\xE9s. R\xE9affiche la page pour reprendre ; ne renvoie pas un formulaire sans v\xE9rifier son r\xE9sultat.";
 async function safeRun(options) {
   await switchTo("run");
+  await boot();
   try {
     return { response: await php.run(options), failed: false };
   } catch (error) {
-    if (!error?.response) throw error;
     await recover();
+    if (!error?.response) throw Error(recoveryMessage, { cause: error });
     return { response: error.response, failed: true };
   }
 }
 var lastKind = null;
-async function switchTo(kind) {
-  if (php && lastKind && lastKind !== kind) await recover();
+var lastContext = null;
+async function switchTo(kind, context = kind) {
+  if (php && lastKind && (lastKind !== kind || lastContext !== context)) await recover();
   lastKind = kind;
+  lastContext = context;
 }
 var plain = (text) => String(text || "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\n{3,}/g, "\n\n").trim();
 async function load(id) {
@@ -9204,7 +9218,9 @@ function write(folder, name, value) {
 async function init(id, project) {
   const folder = await load(id);
   templates ??= await (await fetch(new URL("templates.json", self.location.href))).json();
-  const history = { version: 1, titre: project.name, depart: project.scenes.find((s) => s.type === "debut")?.id || project.scenes[0].id, objets: [], scenes: Object.fromEntries(project.scenes.map((s) => [s.id, { titre: s.title, texte: s.text, fin: s.type === "fin", choix: Object.fromEntries(s.choices.map((c4, i) => ["choix" + (i + 1), { label: c4.label, destination: c4.target, effetNarratif: c4.effect }])) }])) };
+  const rule = (choice) => Object.fromEntries(["ajout", "besoin"].filter((key) => typeof choice[key] === "string" && choice[key].trim()).map((key) => [key, choice[key].trim().slice(0, 120)]));
+  const objets = [...new Set(project.scenes.flatMap((scene) => scene.choices.flatMap((choice) => Object.values(rule(choice)))))];
+  const history = { version: 1, titre: project.submission?.titre || project.name, depart: project.scenes.find((s) => s.type === "debut")?.id || project.scenes[0].id, objets, scenes: Object.fromEntries(project.scenes.map((s) => [s.id, { titre: s.title, texte: s.text, fin: s.type === "fin", choix: Object.fromEntries(s.choices.map((c4, i) => ["choix" + (i + 1), { label: c4.label, destination: c4.target, effetNarratif: c4.effect, ...rule(c4) }])) }])) };
   for (const [name, code] of Object.entries(templates["exemple-simple"])) if (!exists(folder + "/" + name)) write(folder, name, name === "histoire.json" ? JSON.stringify(history, null, 2) : code);
   php.mkdirTree(folder + "/data/sessions");
   await persist(id);
@@ -9305,34 +9321,44 @@ async function sql(code, id, database2) {
   }
 }
 async function request(info) {
-  await switchTo("request");
+  const key = info.id + ":" + info.root + ":" + info.baseUrl;
+  await switchTo("request", key);
   const folder = await load(info.id), documentRoot = info.root === "." ? folder : folder + "/" + relative(info.root);
   if (!php.isDir(documentRoot)) throw Error("Ce dossier racine n\u2019existe pas encore. Cr\xE9e les fichiers du projet.");
   php.mkdirTree(folder + "/data/sessions");
   await ini(folder);
-  const key = info.id + ":" + info.root;
   let handler2 = handlers.get(key);
   if (!handler2) {
     if (!cookies.has(info.id)) cookies.set(info.id, new Map(await get("files", "cookies:" + info.id) || []));
-    const jar2 = cookies.get(info.id), cookieStore = { rememberCookiesFromResponseHeaders(headers2) {
-      for (const [name, values] of Object.entries(headers2)) if (name.toLowerCase() === "set-cookie") for (const value of values) {
-        const pair = value.split(";")[0], equal = pair.indexOf("=");
-        if (equal > 0) jar2.set(pair.slice(0, equal), pair.slice(equal + 1));
+    const jar2 = cookies.get(info.id), cookieStore = {
+      rememberCookiesFromResponseHeaders(headers2) {
+        for (const [name, values] of Object.entries(headers2)) if (name.toLowerCase() === "set-cookie") for (const value of values) {
+          const pair = value.split(";")[0], equal = pair.indexOf("=");
+          if (equal > 0) jar2.set(pair.slice(0, equal), pair.slice(equal + 1));
+        }
+      },
+      getCookieRequestHeader() {
+        return [...jar2].map(([name, value]) => name + "=" + value).join("; ");
       }
-    }, getCookieRequestHeader() {
-      return [...jar2].map(([name, value]) => name + "=" + value).join("; ");
-    } };
+    };
     handler2 = new PHPRequestHandler({ php, documentRoot, absoluteUrl: info.baseUrl, cookieStore });
     handlers.set(key, handler2);
   }
+  php.requestHandler = handler2;
   php.chdir(documentRoot);
   let response;
   try {
     response = await handler2.request({ url: info.baseUrl.replace(/\/$/, "") + info.path, method: info.method, headers: info.headers, body: info.body });
   } catch (error) {
     if (!error?.response) {
+      try {
+        await persist(info.id);
+        await put("files", "cookies:" + info.id, [...cookies.get(info.id)]);
+      } catch {
+      }
+      logs.set(info.id, ((logs.get(info.id) || "") + "\n" + info.method + " " + info.path + " \u2192 moteur r\xE9initialis\xE9 (" + error.message + ")").slice(-5e4));
       await recover();
-      throw error;
+      throw Error(recoveryMessage, { cause: error });
     }
     response = error.response;
   }

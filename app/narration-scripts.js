@@ -280,11 +280,11 @@ W03:[
  'Compare carte et récit avec un camarade : chaque flèche raconte un choix prévu, et chaque décision importante retrouve sa place.'
 ],
 W04:[
- 'Le format jé son range les scènes de ta carte dans un document que le programme peut lire et utiliser.',
- 'Imagine classer tes fiches narratives : chacune garde son texte et ses destinations, avec le même identifiant que sur la carte.',
- 'Une flèche vers une scène doit retrouver exactement son nom dans les données. Une petite différence suffit à empêcher le programme de la retrouver.',
- 'Ouvre les fichiers préparés depuis ton scénario. Compare une scène avec le dessin, puis change son texte et teste le jeu.',
- 'Après chaque changement volontaire, actualise tes documents. La carte, les données et le récit doivent expliquer la même aventure.'
+ 'Ton histoire parle d’une clé. Le programme attend une règle précise pour la mettre dans le sac du joueur.',
+ 'Dans tes propres choix, indique l’objet reçu après une action, puis celui qui doit déjà être présent avant une autre.',
+ 'Ajout donne l’objet après ce choix. Besoin le demande avant. Utilise exactement le même nom pour reconnaître la même clé.',
+ 'Essaie un sac vide, puis la clé. Compare le résultat et enregistre la règle. Retrouve-la dans ton fichier jé son.',
+ 'Joue les deux parcours dans le vrai site. Sans clé, la porte explique le manque ; avec elle, le passage s’ouvre.'
 ],
 W05:[
  'Quand le premier projet fonctionne, découvre une autre façon de ranger les données. S Q L reste un prolongement choisi ensemble.',

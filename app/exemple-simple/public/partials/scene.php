@@ -1,15 +1,18 @@
 <article>
     <p>Scène <?= afficherTexte($idScene) ?></p>
     <h2><?= afficherTexte($scene['titre'] ?? '') ?></h2>
-    <p><?= afficherTexte($scene['texte'] ?? '') ?></p>
+    <p><?= nl2br(afficherTexte($scene['texte'] ?? '')) ?></p>
     <?php if ($scene['fin'] ?? false): ?>
         <p>Fin du parcours.</p>
     <?php endif; ?>
     <div class="choix">
         <?php foreach (($scene['choix'] ?? []) as $nom => $option): ?>
+            <?php $besoin = $option['besoin'] ?? ''; ?>
+            <?php $possible = $besoin === '' || in_array($besoin, $inventaire); ?>
             <form method="post" action="routeur.php?page=jeu">
                 <input type="hidden" name="action" value="choisir">
-                <button name="choix" value="<?= afficherTexte($nom) ?>"><?= afficherTexte($option['label'] ?? '') ?></button>
+                <button name="choix" value="<?= afficherTexte($nom) ?>" <?= $possible ? '' : 'disabled' ?> aria-describedby="besoin-<?= afficherTexte($nom) ?>"><?= afficherTexte($option['label'] ?? '') ?></button>
+                <small id="besoin-<?= afficherTexte($nom) ?>"><?php if (!$possible): ?>Il te manque : <?= afficherTexte($besoin) ?>.<?php endif; ?></small>
             </form>
         <?php endforeach; ?>
     </div>

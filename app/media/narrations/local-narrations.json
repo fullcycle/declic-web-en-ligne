@@ -595,37 +595,37 @@
   "W04": {
     "src": "media/narrations/kokoro-W04.mp3",
     "start": 0,
-    "end": 35.281338,
+    "end": 31.893288,
     "segments": [
       {
         "start": 0.0,
-        "end": 5.8373333333333335,
+        "end": 5.728,
         "slide": "W04-1",
-        "text": "Le format jé son range les scènes de ta carte dans un document que le programme peut lire et utiliser."
+        "text": "Ton histoire parle d’une clé. Le programme attend une règle précise pour la mettre dans le sac du joueur."
       },
       {
-        "start": 5.8373333333333335,
-        "end": 13.293333333333333,
+        "start": 5.728,
+        "end": 12.013333333333332,
         "slide": "W04-2",
-        "text": "Imagine classer tes fiches narratives : chacune garde son texte et ses destinations, avec le même identifiant que sur la carte."
+        "text": "Dans tes propres choix, indique l’objet reçu après une action, puis celui qui doit déjà être présent avant une autre."
       },
       {
-        "start": 13.293333333333333,
-        "end": 21.328,
+        "start": 12.013333333333332,
+        "end": 19.066625,
         "slide": "W04-3",
-        "text": "Une flèche vers une scène doit retrouver exactement son nom dans les données. Une petite différence suffit à empêcher le programme de la retrouver."
+        "text": "Ajout donne l’objet après ce choix. Besoin le demande avant. Utilise exactement le même nom pour reconnaître la même clé."
       },
       {
-        "start": 21.328,
-        "end": 28.04,
+        "start": 19.066625,
+        "end": 25.599958333333333,
         "slide": "W04-4",
-        "text": "Ouvre les fichiers préparés depuis ton scénario. Compare une scène avec le dessin, puis change son texte et teste le jeu."
+        "text": "Essaie un sac vide, puis la clé. Compare le résultat et enregistre la règle. Retrouve-la dans ton fichier jé son."
       },
       {
-        "start": 28.04,
-        "end": 35.281338,
+        "start": 25.599958333333333,
+        "end": 31.893288,
         "slide": "W04-5",
-        "text": "Après chaque changement volontaire, actualise tes documents. La carte, les données et le récit doivent expliquer la même aventure."
+        "text": "Joue les deux parcours dans le vrai site. Sans clé, la porte explique le manque ; avec elle, le passage s’ouvre."
       }
     ],
     "voice": "Kokoro Siwis",

@@ -28,8 +28,9 @@ if ($action === 'choisir') {
     $choix = $_POST['choix'] ?? '';
     if (is_string($choix) && isset($scene['choix'][$choix])) {
         $suite = $scene['choix'][$choix];
-        if (isset($suite['besoin']) && !in_array($suite['besoin'], $partie['inventaire'])) {
-            $message = "Il te manque : " . $suite['besoin'];
+        $besoin = $suite['besoin'] ?? ''; // Sans besoin, ce choix est libre.
+        if ($besoin !== '' && !in_array($besoin, $partie['inventaire'])) {
+            $message = "Il te manque : " . $besoin;
         } elseif (isset($histoire['scenes'][$suite['destination']])) {
             $partie['scene'] = $suite['destination'];
             if (isset($suite['ajout']) && !in_array($suite['ajout'], $partie['inventaire'])) {
@@ -71,13 +72,20 @@ $scene = $histoire['scenes'][$partie['scene']];
     <article>
         <p>Scène <?= htmlspecialchars($partie['scene']) ?></p>
         <h2><?= htmlspecialchars($scene['titre']) ?></h2>
-        <p><?= htmlspecialchars($scene['texte']) ?></p>
+        <!-- htmlspecialchars affiche le texte ; nl2br garde ses retours à la ligne. -->
+        <p><?= nl2br(htmlspecialchars($scene['texte'])) ?></p>
         <?php if ($scene['fin']): ?><p>Fin du parcours.</p><?php endif; ?>
         <div class="choix">
         <?php foreach ($scene['choix'] as $nom => $option): ?>
+            <?php
+            // Une note narrative raconte l'intention. besoin est la règle lue par PHP.
+            $besoin = $option['besoin'] ?? '';
+            $possible = $besoin === '' || in_array($besoin, $partie['inventaire']);
+            ?>
             <form method="post">
                 <input type="hidden" name="action" value="choisir">
-                <button name="choix" value="<?= htmlspecialchars($nom) ?>"><?= htmlspecialchars($option['label']) ?></button>
+                <button name="choix" value="<?= htmlspecialchars($nom) ?>" <?= $possible ? '' : 'disabled' ?> aria-describedby="besoin-<?= htmlspecialchars($nom) ?>"><?= htmlspecialchars($option['label']) ?></button>
+                <small id="besoin-<?= htmlspecialchars($nom) ?>"><?php if (!$possible): ?>Il te manque : <?= htmlspecialchars($besoin) ?>.<?php endif; ?></small>
             </form>
         <?php endforeach; ?>
         </div>

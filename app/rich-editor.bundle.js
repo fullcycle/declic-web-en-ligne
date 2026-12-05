@@ -23921,9 +23921,9 @@ ${prefix}
 
   // Sources/rich-editor.mjs
   var Annotation = Mark2.create({ name: "annotation", addAttributes() {
-    return { note: { default: "" } };
+    return { note: { default: "", parseHTML: (element) => element.getAttribute("data-note") || element.getAttribute("note") || element.getAttribute("title") || "" } };
   }, parseHTML() {
-    return [{ tag: "span[data-note]" }];
+    return [{ tag: "span[data-note]" }, { tag: "span.annotation[title]" }];
   }, renderHTML({ HTMLAttributes }) {
     return ["span", mergeAttributes(HTMLAttributes, { "data-note": HTMLAttributes.note, class: "writing-annotation", title: HTMLAttributes.note }), 0];
   } });

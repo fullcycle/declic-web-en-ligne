@@ -42,9 +42,9 @@
   ));
   var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-  // Mobile/node_modules/base64-js/index.js
+  // node_modules/base64-js/index.js
   var require_base64_js = __commonJS({
-    "Mobile/node_modules/base64-js/index.js"(exports) {
+    "node_modules/base64-js/index.js"(exports) {
       "use strict";
       init_buffer_inject();
       exports.byteLength = byteLength;
@@ -110,10 +110,10 @@
       function tripletToBase64(num) {
         return lookup[num >> 18 & 63] + lookup[num >> 12 & 63] + lookup[num >> 6 & 63] + lookup[num & 63];
       }
-      function encodeChunk(uint8, start2, end) {
+      function encodeChunk(uint8, start, end) {
         var tmp;
         var output = [];
-        for (var i3 = start2; i3 < end; i3 += 3) {
+        for (var i3 = start; i3 < end; i3 += 3) {
           tmp = (uint8[i3] << 16 & 16711680) + (uint8[i3 + 1] << 8 & 65280) + (uint8[i3 + 2] & 255);
           output.push(tripletToBase64(tmp));
         }
@@ -144,9 +144,9 @@
     }
   });
 
-  // Mobile/node_modules/ieee754/index.js
+  // node_modules/ieee754/index.js
   var require_ieee754 = __commonJS({
-    "Mobile/node_modules/ieee754/index.js"(exports) {
+    "node_modules/ieee754/index.js"(exports) {
       init_buffer_inject();
       exports.read = function(buffer, offset, isLE, mLen, nBytes) {
         var e, m;
@@ -228,9 +228,9 @@
     }
   });
 
-  // Mobile/node_modules/buffer/index.js
+  // node_modules/buffer/index.js
   var require_buffer = __commonJS({
-    "Mobile/node_modules/buffer/index.js"(exports) {
+    "node_modules/buffer/index.js"(exports) {
       "use strict";
       init_buffer_inject();
       var base64 = require_base64_js();
@@ -570,12 +570,12 @@
         }
       }
       Buffer6.byteLength = byteLength;
-      function slowToString(encoding, start2, end) {
+      function slowToString(encoding, start, end) {
         let loweredCase = false;
-        if (start2 === void 0 || start2 < 0) {
-          start2 = 0;
+        if (start === void 0 || start < 0) {
+          start = 0;
         }
-        if (start2 > this.length) {
+        if (start > this.length) {
           return "";
         }
         if (end === void 0 || end > this.length) {
@@ -585,30 +585,30 @@
           return "";
         }
         end >>>= 0;
-        start2 >>>= 0;
-        if (end <= start2) {
+        start >>>= 0;
+        if (end <= start) {
           return "";
         }
         if (!encoding) encoding = "utf8";
         while (true) {
           switch (encoding) {
             case "hex":
-              return hexSlice(this, start2, end);
+              return hexSlice(this, start, end);
             case "utf8":
             case "utf-8":
-              return utf8Slice(this, start2, end);
+              return utf8Slice(this, start, end);
             case "ascii":
-              return asciiSlice(this, start2, end);
+              return asciiSlice(this, start, end);
             case "latin1":
             case "binary":
-              return latin1Slice(this, start2, end);
+              return latin1Slice(this, start, end);
             case "base64":
-              return base64Slice(this, start2, end);
+              return base64Slice(this, start, end);
             case "ucs2":
             case "ucs-2":
             case "utf16le":
             case "utf-16le":
-              return utf16leSlice(this, start2, end);
+              return utf16leSlice(this, start, end);
             default:
               if (loweredCase) throw new TypeError("Unknown encoding: " + encoding);
               encoding = (encoding + "").toLowerCase();
@@ -678,7 +678,7 @@
       if (customInspectSymbol) {
         Buffer6.prototype[customInspectSymbol] = Buffer6.prototype.inspect;
       }
-      Buffer6.prototype.compare = function compare(target, start2, end, thisStart, thisEnd) {
+      Buffer6.prototype.compare = function compare(target, start, end, thisStart, thisEnd) {
         if (isInstance(target, Uint8Array)) {
           target = Buffer6.from(target, target.offset, target.byteLength);
         }
@@ -687,8 +687,8 @@
             'The "target" argument must be one of type Buffer or Uint8Array. Received type ' + typeof target
           );
         }
-        if (start2 === void 0) {
-          start2 = 0;
+        if (start === void 0) {
+          start = 0;
         }
         if (end === void 0) {
           end = target ? target.length : 0;
@@ -699,28 +699,28 @@
         if (thisEnd === void 0) {
           thisEnd = this.length;
         }
-        if (start2 < 0 || end > target.length || thisStart < 0 || thisEnd > this.length) {
+        if (start < 0 || end > target.length || thisStart < 0 || thisEnd > this.length) {
           throw new RangeError("out of range index");
         }
-        if (thisStart >= thisEnd && start2 >= end) {
+        if (thisStart >= thisEnd && start >= end) {
           return 0;
         }
         if (thisStart >= thisEnd) {
           return -1;
         }
-        if (start2 >= end) {
+        if (start >= end) {
           return 1;
         }
-        start2 >>>= 0;
+        start >>>= 0;
         end >>>= 0;
         thisStart >>>= 0;
         thisEnd >>>= 0;
         if (this === target) return 0;
         let x2 = thisEnd - thisStart;
-        let y = end - start2;
+        let y = end - start;
         const len = Math.min(x2, y);
         const thisCopy = this.slice(thisStart, thisEnd);
-        const targetCopy = target.slice(start2, end);
+        const targetCopy = target.slice(start, end);
         for (let i2 = 0; i2 < len; ++i2) {
           if (thisCopy[i2] !== targetCopy[i2]) {
             x2 = thisCopy[i2];
@@ -930,17 +930,17 @@
           data: Array.prototype.slice.call(this._arr || this, 0)
         };
       };
-      function base64Slice(buf, start2, end) {
-        if (start2 === 0 && end === buf.length) {
+      function base64Slice(buf, start, end) {
+        if (start === 0 && end === buf.length) {
           return base64.fromByteArray(buf);
         } else {
-          return base64.fromByteArray(buf.slice(start2, end));
+          return base64.fromByteArray(buf.slice(start, end));
         }
       }
-      function utf8Slice(buf, start2, end) {
+      function utf8Slice(buf, start, end) {
         end = Math.min(buf.length, end);
         const res = [];
-        let i2 = start2;
+        let i2 = start;
         while (i2 < end) {
           const firstByte = buf[i2];
           let codePoint = null;
@@ -1013,49 +1013,49 @@
         }
         return res;
       }
-      function asciiSlice(buf, start2, end) {
+      function asciiSlice(buf, start, end) {
         let ret = "";
         end = Math.min(buf.length, end);
-        for (let i2 = start2; i2 < end; ++i2) {
+        for (let i2 = start; i2 < end; ++i2) {
           ret += String.fromCharCode(buf[i2] & 127);
         }
         return ret;
       }
-      function latin1Slice(buf, start2, end) {
+      function latin1Slice(buf, start, end) {
         let ret = "";
         end = Math.min(buf.length, end);
-        for (let i2 = start2; i2 < end; ++i2) {
+        for (let i2 = start; i2 < end; ++i2) {
           ret += String.fromCharCode(buf[i2]);
         }
         return ret;
       }
-      function hexSlice(buf, start2, end) {
+      function hexSlice(buf, start, end) {
         const len = buf.length;
-        if (!start2 || start2 < 0) start2 = 0;
+        if (!start || start < 0) start = 0;
         if (!end || end < 0 || end > len) end = len;
         let out = "";
-        for (let i2 = start2; i2 < end; ++i2) {
+        for (let i2 = start; i2 < end; ++i2) {
           out += hexSliceLookupTable[buf[i2]];
         }
         return out;
       }
-      function utf16leSlice(buf, start2, end) {
-        const bytes = buf.slice(start2, end);
+      function utf16leSlice(buf, start, end) {
+        const bytes = buf.slice(start, end);
         let res = "";
         for (let i2 = 0; i2 < bytes.length - 1; i2 += 2) {
           res += String.fromCharCode(bytes[i2] + bytes[i2 + 1] * 256);
         }
         return res;
       }
-      Buffer6.prototype.slice = function slice(start2, end) {
+      Buffer6.prototype.slice = function slice(start, end) {
         const len = this.length;
-        start2 = ~~start2;
+        start = ~~start;
         end = end === void 0 ? len : ~~end;
-        if (start2 < 0) {
-          start2 += len;
-          if (start2 < 0) start2 = 0;
-        } else if (start2 > len) {
-          start2 = len;
+        if (start < 0) {
+          start += len;
+          if (start < 0) start = 0;
+        } else if (start > len) {
+          start = len;
         }
         if (end < 0) {
           end += len;
@@ -1063,8 +1063,8 @@
         } else if (end > len) {
           end = len;
         }
-        if (end < start2) end = start2;
-        const newBuf = this.subarray(start2, end);
+        if (end < start) end = start;
+        const newBuf = this.subarray(start, end);
         Object.setPrototypeOf(newBuf, Buffer6.prototype);
         return newBuf;
       };
@@ -1494,41 +1494,41 @@
       Buffer6.prototype.writeDoubleBE = function writeDoubleBE(value, offset, noAssert) {
         return writeDouble(this, value, offset, false, noAssert);
       };
-      Buffer6.prototype.copy = function copy(target, targetStart, start2, end) {
+      Buffer6.prototype.copy = function copy(target, targetStart, start, end) {
         if (!Buffer6.isBuffer(target)) throw new TypeError("argument should be a Buffer");
-        if (!start2) start2 = 0;
+        if (!start) start = 0;
         if (!end && end !== 0) end = this.length;
         if (targetStart >= target.length) targetStart = target.length;
         if (!targetStart) targetStart = 0;
-        if (end > 0 && end < start2) end = start2;
-        if (end === start2) return 0;
+        if (end > 0 && end < start) end = start;
+        if (end === start) return 0;
         if (target.length === 0 || this.length === 0) return 0;
         if (targetStart < 0) {
           throw new RangeError("targetStart out of bounds");
         }
-        if (start2 < 0 || start2 >= this.length) throw new RangeError("Index out of range");
+        if (start < 0 || start >= this.length) throw new RangeError("Index out of range");
         if (end < 0) throw new RangeError("sourceEnd out of bounds");
         if (end > this.length) end = this.length;
-        if (target.length - targetStart < end - start2) {
-          end = target.length - targetStart + start2;
+        if (target.length - targetStart < end - start) {
+          end = target.length - targetStart + start;
         }
-        const len = end - start2;
+        const len = end - start;
         if (this === target && typeof Uint8Array.prototype.copyWithin === "function") {
-          this.copyWithin(targetStart, start2, end);
+          this.copyWithin(targetStart, start, end);
         } else {
           Uint8Array.prototype.set.call(
             target,
-            this.subarray(start2, end),
+            this.subarray(start, end),
             targetStart
           );
         }
         return len;
       };
-      Buffer6.prototype.fill = function fill(val, start2, end, encoding) {
+      Buffer6.prototype.fill = function fill(val, start, end, encoding) {
         if (typeof val === "string") {
-          if (typeof start2 === "string") {
-            encoding = start2;
-            start2 = 0;
+          if (typeof start === "string") {
+            encoding = start;
+            start = 0;
             end = this.length;
           } else if (typeof end === "string") {
             encoding = end;
@@ -1551,18 +1551,18 @@
         } else if (typeof val === "boolean") {
           val = Number(val);
         }
-        if (start2 < 0 || this.length < start2 || this.length < end) {
+        if (start < 0 || this.length < start || this.length < end) {
           throw new RangeError("Out of range index");
         }
-        if (end <= start2) {
+        if (end <= start) {
           return this;
         }
-        start2 = start2 >>> 0;
+        start = start >>> 0;
         end = end === void 0 ? this.length : end >>> 0;
         if (!val) val = 0;
         let i2;
         if (typeof val === "number") {
-          for (i2 = start2; i2 < end; ++i2) {
+          for (i2 = start; i2 < end; ++i2) {
             this[i2] = val;
           }
         } else {
@@ -1571,8 +1571,8 @@
           if (len === 0) {
             throw new TypeError('The value "' + val + '" is invalid for argument "value"');
           }
-          for (i2 = 0; i2 < end - start2; ++i2) {
-            this[i2 + start2] = bytes[i2 % len];
+          for (i2 = 0; i2 < end - start; ++i2) {
+            this[i2 + start] = bytes[i2 % len];
           }
         }
         return this;
@@ -1646,8 +1646,8 @@
       function addNumericalSeparator(val) {
         let res = "";
         let i2 = val.length;
-        const start2 = val[0] === "-" ? 1 : 0;
-        for (; i2 >= start2 + 4; i2 -= 3) {
+        const start = val[0] === "-" ? 1 : 0;
+        for (; i2 >= start + 4; i2 -= 3) {
           res = `_${val.slice(i2 - 3, i2)}${res}`;
         }
         return `${val.slice(0, i2)}${res}`;
@@ -1821,17 +1821,473 @@
     }
   });
 
-  // Mobile/src/buffer-inject.mjs
+  // src/buffer-inject.mjs
   var import_buffer;
   var init_buffer_inject = __esm({
-    "Mobile/src/buffer-inject.mjs"() {
+    "src/buffer-inject.mjs"() {
       import_buffer = __toESM(require_buffer(), 1);
     }
   });
 
-  // Sources/rich-content.js
+  // ../Sources/mockup-studio.js
+  var require_mockup_studio = __commonJS({
+    "../Sources/mockup-studio.js"(exports, module) {
+      init_buffer_inject();
+      (function(root, factory) {
+        const api = factory();
+        if (typeof module === "object" && module.exports) module.exports = api;
+        else root.MockupStudio = api;
+      })(typeof globalThis !== "undefined" ? globalThis : exports, function() {
+        "use strict";
+        const BLOCKS = ["titre", "media", "recit", "choix", "inventaire", "sauvegarde"];
+        const KINDS = { accueil: "Accueil", scene: "Sc\xE8ne", fin: "Fin" };
+        const FORMATS = { mobile: "T\xE9l\xE9phone", wide: "Ordinateur" };
+        const LABELS = { titre: "Titre", media: "Image et ambiance", recit: "R\xE9cit", choix: "Actions du joueur", inventaire: "\xC9tat et inventaire", sauvegarde: "Sauvegarde et navigation" };
+        const TEXT_KEYS = BLOCKS.filter((key) => key !== "media");
+        const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+        let renderSerial = 0;
+        const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+        const clone = (value) => JSON.parse(JSON.stringify(value));
+        const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+        function safeImage(src) {
+          return typeof src === "string" && src.length <= Math.ceil(MAX_IMAGE_BYTES * 4 / 3) + 100 && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(src);
+        }
+        function firstImage(project) {
+          let result = null;
+          function walk(node) {
+            if (result || !node || typeof node !== "object") return;
+            if (node.type === "image" && safeImage(node.attrs?.src)) result = { src: node.attrs.src, alt: String(node.attrs.alt || "") };
+            for (const child of node.content || []) walk(child);
+          }
+          walk(project.notebook?.doc);
+          return result;
+        }
+        function sceneFor(project, kind, id) {
+          const scenes = project.scenes || [];
+          return scenes.find((scene) => scene.id === id) || scenes.find((scene) => kind === "fin" ? scene.type === "fin" : kind === "accueil" ? scene.type === "debut" : scene.type !== "fin") || scenes[0] || { id: "", title: "Une sc\xE8ne \xE0 \xE9crire", text: "", choices: [] };
+        }
+        function createScreen(project, kind, format) {
+          return { id: kind + "-" + format, kind, format, title: KINDS[kind] + " \u2014 " + FORMATS[format].toLowerCase(), sceneId: sceneFor(project, kind).id, order: [...BLOCKS], texts: {}, image: null, notes: "" };
+        }
+        function create(project) {
+          return { version: 1, active: "accueil-mobile", screens: Object.keys(KINDS).flatMap((kind) => Object.keys(FORMATS).map((format) => createScreen(project, kind, format))) };
+        }
+        function validate(state) {
+          if (!state || Array.isArray(state) || state.version !== 1 || typeof state.active !== "string" || !Array.isArray(state.screens) || state.screens.length < 1 || state.screens.length > 6) throw Error("Les maquettes ne sont pas dans un format reconnu.");
+          const ids = /* @__PURE__ */ new Set();
+          for (const screen of state.screens) {
+            if (!screen || !own(KINDS, screen.kind) || !own(FORMATS, screen.format) || screen.id !== screen.kind + "-" + screen.format || ids.has(screen.id)) throw Error("Une maquette poss\xE8de un type, un format ou un identifiant incorrect.");
+            ids.add(screen.id);
+            if (typeof screen.title !== "string" || screen.title.length > 160 || typeof screen.sceneId !== "string" || screen.sceneId.length > 25 || typeof screen.notes !== "string" || screen.notes.length > 1e4) throw Error("Le titre ou les notes de la maquette sont \xE0 v\xE9rifier.");
+            if (!Array.isArray(screen.order) || screen.order.length !== BLOCKS.length || new Set(screen.order).size !== BLOCKS.length || screen.order.some((key) => !BLOCKS.includes(key))) throw Error("Les zones de la maquette sont \xE0 v\xE9rifier.");
+            if (!screen.texts || Array.isArray(screen.texts) || typeof screen.texts !== "object" || Object.keys(screen.texts).some((key) => !TEXT_KEYS.includes(key) || typeof screen.texts[key] !== "string" || screen.texts[key].length > 4e3)) throw Error("Le texte personnalis\xE9 de la maquette est \xE0 v\xE9rifier.");
+            if (screen.image !== null && (!screen.image || !safeImage(screen.image.src) || typeof screen.image.alt !== "string" || screen.image.alt.length > 1e3)) throw Error("Utilise une image PNG, JPEG ou WebP de moins de 4 Mo dans ta maquette.");
+          }
+          if (!ids.has(state.active)) throw Error("La maquette s\xE9lectionn\xE9e est introuvable.");
+          return clone(state);
+        }
+        function normalize(project, state = project.mockups) {
+          if (state === void 0 || state === null) return create(project);
+          const result = validate(state);
+          for (const kind of Object.keys(KINDS)) for (const format of Object.keys(FORMATS)) if (!result.screens.some((screen) => screen.id === kind + "-" + format)) result.screens.push(createScreen(project, kind, format));
+          return result;
+        }
+        function moveBlock(order, id, destination) {
+          if (!Array.isArray(order) || order.length !== BLOCKS.length || new Set(order).size !== BLOCKS.length || order.some((key) => !BLOCKS.includes(key))) throw Error("Ordre de zones invalide.");
+          const next = [...order], from = next.indexOf(id);
+          if (from === -1 || !Number.isInteger(destination)) return next;
+          const target = Math.max(0, Math.min(next.length - 1, destination));
+          next.splice(from, 1);
+          next.splice(target, 0, id);
+          return next;
+        }
+        function projectScreen(project, screen) {
+          const scene = sceneFor(project, screen.kind, screen.sceneId);
+          const defaults = {
+            titre: screen.kind === "accueil" ? project.name || "Mon aventure" : scene.title,
+            recit: screen.kind === "accueil" ? project.fields?.pitch || scene.text || "Pr\xE9sente le personnage, son but et le premier probl\xE8me." : scene.text || "\xC9cris ici le passage que le joueur d\xE9couvrira.",
+            choix: screen.kind === "accueil" ? "Ton pr\xE9nom\nCommencer l\u2019aventure\nReprendre ma partie" : screen.kind === "fin" ? "Recommencer\nRetour \xE0 l\u2019accueil" : (scene.choices || []).map((choice) => choice.label || "Un choix \xE0 nommer").join("\n") || "Ajoute les choix dans ton logigramme.",
+            inventaire: screen.kind === "accueil" ? "Une nouvelle aventure commence avec un sac vide." : screen.kind === "fin" ? "Montrer les objets conserv\xE9s et un court bilan du parcours." : "Le pr\xE9nom du joueur \xB7 les objets d\xE9j\xE0 obtenus",
+            sauvegarde: screen.kind === "accueil" ? "Indiquer comment reprendre une partie." : screen.kind === "fin" ? "Retour \xE0 l\u2019accueil" : "Sauvegarder ma partie\nRetour \xE0 l\u2019accueil"
+          };
+          const text = Object.fromEntries(TEXT_KEYS.map((key) => [key, own(screen.texts, key) ? screen.texts[key] : String(defaults[key] || "")]));
+          return { id: screen.id, kind: screen.kind, format: screen.format, title: screen.title, sceneId: scene.id, order: [...screen.order], text, image: screen.image || (screen.kind === "accueil" ? firstImage(project) : null), notes: screen.notes };
+        }
+        function excerpt(text, length = 1e3) {
+          return text.length > length ? text.slice(0, length).trimEnd() + "\u2026" : text;
+        }
+        function blockMarkup(data, key) {
+          const text = esc(excerpt(data.text[key] || ""));
+          if (key === "media") return data.image ? '<img src="' + esc(data.image.src) + '" alt="' + esc(data.image.alt) + '"><p class="mockup-image-caption">' + esc(data.image.alt || "Ajoute une description de cette image.") + "</p>" : '<div class="mockup-media-placeholder"><span aria-hidden="true">\u25A7</span><p>Une image utile pour ce moment du r\xE9cit</p></div>';
+          if (key === "titre") return "<h3>" + text + "</h3>";
+          if (key === "choix") return (data.text.choix || "").split("\n").filter(Boolean).map((label) => '<div class="mockup-preview-choice">' + esc(excerpt(label, 300)) + "</div>").join("");
+          if (key === "sauvegarde") return '<p class="mockup-preview-links">' + text.replace(/\n/g, "<br>") + "</p>";
+          return "<p>" + text.replace(/\n/g, "<br>") + "</p>";
+        }
+        function screenMarkup(project, screen) {
+          const data = projectScreen(project, screen);
+          return '<div class="mockup-page" data-format="' + data.format + '" aria-label="Maquette ' + esc(KINDS[data.kind]) + " " + esc(FORMATS[data.format]) + '">' + data.order.map((key) => '<section class="mockup-preview-block" data-zone="' + key + '"><span class="mockup-zone-name">' + LABELS[key] + "</span>" + blockMarkup(data, key) + "</section>").join("") + "</div>";
+        }
+        function wrap(text, max2) {
+          const lines = [];
+          for (const paragraph of String(text).split("\n")) {
+            if (!paragraph) {
+              lines.push("");
+              continue;
+            }
+            let line = "";
+            for (let word of paragraph.split(/\s+/)) {
+              while (word.length > max2) {
+                if (line) {
+                  lines.push(line);
+                  line = "";
+                }
+                lines.push(word.slice(0, max2));
+                word = word.slice(max2);
+              }
+              if (!word) continue;
+              if (line && line.length + word.length + 1 > max2) {
+                lines.push(line);
+                line = word;
+              } else line += (line ? " " : "") + word;
+            }
+            if (line) lines.push(line);
+          }
+          return lines;
+        }
+        function layout(project, screen) {
+          const data = projectScreen(project, screen), width = data.format === "mobile" ? 360 : 960, pad = 20, gap = 14, full = width - pad * 2, half = (full - gap) / 2;
+          const entries2 = [];
+          let y = 84, row = null;
+          for (const key of data.order) {
+            const wide = data.format === "wide" && !["titre", "media"].includes(key), w = wide ? half : full;
+            const fontSize = key === "titre" ? 25 : 16, lineHeight = key === "titre" ? 31 : 24;
+            const body = key === "media" ? data.image?.alt || "Une image utile pour ce moment du r\xE9cit" : excerpt(data.text[key] || "");
+            const lines = wrap(body, Math.max(10, Math.floor((w - 28) / (fontSize * 0.54))));
+            const h = key === "media" ? 210 + Math.min(lines.length, 4) * 20 : Math.max(78, 48 + lines.length * lineHeight);
+            if (!wide && row) {
+              y = row.y + row.h + gap;
+              row = null;
+            }
+            if (wide && row) {
+              entries2.push({ key, x: pad + half + gap, y: row.y, w, h, fontSize, lineHeight, lines });
+              y = row.y + Math.max(row.h, h) + gap;
+              row = null;
+            } else if (wide) {
+              entries2.push({ key, x: pad, y, w, h, fontSize, lineHeight, lines });
+              row = { y, h };
+            } else {
+              entries2.push({ key, x: pad, y, w, h, fontSize, lineHeight, lines });
+              y += h + gap;
+            }
+          }
+          if (row) y = row.y + row.h + gap;
+          return { data, width, height: y + 20, entries: entries2 };
+        }
+        function exportSvg(project, screen) {
+          const drawing = layout(project, screen);
+          const body = drawing.entries.map((entry) => {
+            const { key, x: x2, y, w, h, lines, lineHeight, fontSize } = entry;
+            let result = '<rect x="' + x2 + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" fill="white" stroke="#9ab1c5"/><text x="' + (x2 + 14) + '" y="' + (y + 23) + '" fill="#4c6579" font-size="12">' + LABELS[key] + "</text>";
+            if (key === "media") {
+              if (drawing.data.image) result += '<image href="' + esc(drawing.data.image.src) + '" x="' + (x2 + 14) + '" y="' + (y + 36) + '" width="' + (w - 28) + '" height="160" preserveAspectRatio="xMidYMid slice"/>';
+              else result += '<rect x="' + (x2 + 14) + '" y="' + (y + 36) + '" width="' + (w - 28) + '" height="160" fill="#e5eef6"/><path d="M' + (x2 + 28) + " " + (y + 172) + ' l50 -60 40 38 55 -75 60 97" fill="none" stroke="#6587a2" stroke-width="3"/>';
+              result += lines.slice(0, 4).map((line, i2) => '<text x="' + (x2 + 14) + '" y="' + (y + 220 + i2 * 20) + '" font-size="13" fill="#4c6579">' + esc(line) + "</text>").join("");
+            } else result += lines.map((line, i2) => '<text x="' + (x2 + 14) + '" y="' + (y + 52 + i2 * lineHeight) + '" font-size="' + fontSize + '" fill="#18334a"' + (key === "titre" ? ' font-weight="bold"' : "") + ">" + esc(line) + "</text>").join("");
+            return result;
+          }).join("");
+          return '<svg xmlns="http://www.w3.org/2000/svg" width="' + drawing.width + '" height="' + drawing.height + '" viewBox="0 0 ' + drawing.width + " " + drawing.height + '" role="img" aria-label="' + esc(drawing.data.title) + '"><title>' + esc(drawing.data.title) + '</title><rect width="100%" height="100%" fill="#eef3f8"/><g font-family="Segoe UI,Arial,sans-serif"><text x="20" y="30" font-size="18" font-weight="bold" fill="#18334a">' + esc(excerpt(drawing.data.title, 70)) + '</text><text x="20" y="55" font-size="13" fill="#4c6579">' + esc(KINDS[drawing.data.kind] + " \xB7 " + FORMATS[drawing.data.format] + " \xB7 " + drawing.width + " px") + "</text>" + body + "</g></svg>";
+        }
+        function exportHTML(project) {
+          const state = normalize(project);
+          return '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maquettes \u2014 ' + esc(project.name) + '</title><style>body{font:16px/1.6 "Segoe UI",sans-serif;color:#18334a;background:#eef3f8;margin:2rem}main{max-width:1000px;margin:auto}article{margin:2rem 0;padding:1.5rem;background:white;border:1px solid #9ab1c5}img{max-width:100%;height:auto}.mockup-page{max-width:360px;background:#eef3f8;padding:16px}.mockup-page[data-format=wide]{max-width:960px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.mockup-preview-block{background:white;border:1px solid #9ab1c5;border-radius:8px;padding:14px;margin:12px 0;overflow-wrap:anywhere;min-width:0}.mockup-preview-block[data-zone=titre],.mockup-preview-block[data-zone=media]{grid-column:1/-1}.mockup-zone-name{font-size:12px;color:#4c6579}.mockup-preview-choice{border:1px solid #174d7a;padding:10px;margin:8px 0}.mockup-media-placeholder{background:#e5eef6;padding:20px;text-align:center}.notes{white-space:pre-wrap}@media(max-width:600px){body{margin:1rem}.mockup-page[data-format=wide]{grid-template-columns:1fr}article{padding:.8rem}}</style><main><h1>Les \xE9crans de ' + esc(project.name) + "</h1><p>Ces maquettes montrent l\u2019organisation pr\xE9vue. Les textes personnalis\xE9s appartiennent aux maquettes et ne remplacent pas les sc\xE8nes du r\xE9cit.</p>" + state.screens.map((screen) => "<article><h2>" + esc(screen.title) + "</h2><p>" + esc(KINDS[screen.kind] + " \xB7 " + FORMATS[screen.format]) + "</p>" + screenMarkup(project, screen) + '<h3>Mes d\xE9cisions</h3><p class="notes">' + esc(screen.notes || "Notes \xE0 compl\xE9ter.") + "</p></article>").join("") + "</main></html>";
+        }
+        async function pngBytes(project, screen) {
+          const drawing = layout(project, screen), scale = 2;
+          const canvas = document.createElement("canvas");
+          canvas.width = drawing.width * scale;
+          canvas.height = drawing.height * scale;
+          const context = canvas.getContext("2d");
+          if (!context) throw Error("Ce navigateur ne permet pas de cr\xE9er une image. Utilise l\u2019export SVG.");
+          context.scale(scale, scale);
+          context.fillStyle = "#eef3f8";
+          context.fillRect(0, 0, drawing.width, drawing.height);
+          context.fillStyle = "#18334a";
+          context.font = 'bold 18px "Segoe UI", Arial';
+          context.fillText(excerpt(drawing.data.title, 70), 20, 30);
+          context.fillStyle = "#4c6579";
+          context.font = '13px "Segoe UI", Arial';
+          context.fillText(KINDS[screen.kind] + " \xB7 " + FORMATS[screen.format] + " \xB7 " + drawing.width + " px", 20, 55);
+          let image = null;
+          if (drawing.data.image) {
+            image = new Image();
+            image.src = drawing.data.image.src;
+            await image.decode();
+          }
+          for (const entry of drawing.entries) {
+            const { key, x: x2, y, w, h, fontSize, lineHeight, lines } = entry;
+            context.fillStyle = "white";
+            context.fillRect(x2, y, w, h);
+            context.strokeStyle = "#9ab1c5";
+            context.strokeRect(x2, y, w, h);
+            context.fillStyle = "#4c6579";
+            context.font = '12px "Segoe UI", Arial';
+            context.fillText(LABELS[key], x2 + 14, y + 23);
+            if (key === "media") {
+              const px = x2 + 14, py = y + 36, pw = w - 28, ph = 160;
+              context.fillStyle = "#e5eef6";
+              context.fillRect(px, py, pw, ph);
+              if (image) {
+                const crop = Math.max(pw / image.naturalWidth, ph / image.naturalHeight);
+                const iw = pw / crop, ih = ph / crop;
+                context.drawImage(image, (image.naturalWidth - iw) / 2, (image.naturalHeight - ih) / 2, iw, ih, px, py, pw, ph);
+              }
+              context.fillStyle = "#4c6579";
+              context.font = '13px "Segoe UI", Arial';
+              lines.slice(0, 4).forEach((line, i2) => context.fillText(line, px, y + 220 + i2 * 20));
+            } else {
+              context.fillStyle = "#18334a";
+              context.font = (key === "titre" ? "bold " : "") + fontSize + 'px "Segoe UI", Arial';
+              lines.forEach((line, i2) => context.fillText(line, x2 + 14, y + 52 + i2 * lineHeight));
+            }
+          }
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+          if (!blob) throw Error("L\u2019image n\u2019a pas pu \xEAtre cr\xE9\xE9e. Essaie l\u2019export SVG.");
+          return new Uint8Array(await blob.arrayBuffer());
+        }
+        function fileName(project, screen, extension) {
+          const slug2 = String(project.name || "mon-projet").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70) || "mon-projet";
+          return slug2 + "-maquette-" + screen.id + "." + extension;
+        }
+        async function deliver(options, file) {
+          if (options.onExport) return options.onExport(file);
+          const blob = new Blob([file.bytes], { type: file.mime }), url = URL.createObjectURL(blob), link = document.createElement("a");
+          link.href = url;
+          link.download = file.name;
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(url), 3e4);
+          return file.name;
+        }
+        function render(options) {
+          const { project, container } = options;
+          if (!project || !container) throw Error("Choisis un dossier pour cr\xE9er tes maquettes.");
+          const wasEmpty = project.mockups === void 0, owner = String(++renderSerial);
+          container.dataset.mockupStudioOwner = owner;
+          const isCurrent = () => container.dataset.mockupStudioOwner === owner && !!container.querySelector(".mockup-studio");
+          let state = normalize(project), selected = "recit", dragging = null;
+          function save() {
+            project.mockups = clone(state);
+            options.onChange?.();
+          }
+          function active() {
+            return state.screens.find((screen) => screen.id === state.active);
+          }
+          function status(message, error = false) {
+            const output = container.querySelector("#mockupStatus");
+            if (output) {
+              output.textContent = message;
+              output.classList.toggle("errors", error);
+            }
+          }
+          function updatePreview() {
+            container.querySelector("#mockupPreview").innerHTML = screenMarkup(project, active());
+          }
+          function draw() {
+            const screen = active(), projection = projectScreen(project, screen);
+            container.innerHTML = '<div class="mockup-studio"><span class="pill">Pr\xE9parer les \xE9crans de ton aventure</span><h1>Compose l\u2019\xE9cran avant de le coder.</h1><p class="lead">Place ton r\xE9cit, tes images et les actions dans l\u2019ordre o\xF9 le joueur en a besoin. Tout se pr\xE9pare ici et reste dans ton dossier.</p><details class="mockup-definition"><summary><span>D48</span> \xB7 Qu\u2019est-ce qu\u2019une maquette ?</summary><p>Une maquette est un dessin d\u2019\xE9cran. Elle aide \xE0 organiser les titres, le r\xE9cit, les images et les actions avant de programmer leur fonctionnement.</p><p><strong>Q48.</strong> Quelle information et quelle action le joueur doit-il trouver en premier sur cet \xE9cran ?</p></details><ol class="mockup-route"><li>Choisis un \xE9cran.</li><li>Agence ses zones.</li><li>Explique puis emporte tes d\xE9cisions.</li></ol><div class="mockup-screen-tools"><div role="group" aria-label="\xC9cran \xE0 pr\xE9parer">' + Object.keys(KINDS).map((kind) => '<button type="button" data-mock-kind="' + kind + '" aria-pressed="' + (screen.kind === kind) + '" class="' + (screen.kind === kind ? "active" : "") + '">' + KINDS[kind] + "</button>").join("") + '</div><label>Format<select id="mockFormat"><option value="mobile" ' + (screen.format === "mobile" ? "selected" : "") + '>T\xE9l\xE9phone \xB7 360 pixels</option><option value="wide" ' + (screen.format === "wide" ? "selected" : "") + '>Ordinateur \xB7 960 pixels</option></select></label></div><div class="mockup-workspace"><section class="mockup-controls panel" aria-label="R\xE9glages de ma maquette"><h2>1. Choisir et agencer</h2><label>Nom de cette maquette<input id="mockTitle" maxlength="160" value="' + esc(screen.title) + '"></label><p class="field-help">Ce nom sert \xE0 retrouver ton dessin. Il ne change pas le titre de ton histoire.</p><label>Sc\xE8ne dont je reprends le contenu<select id="mockScene">' + (project.scenes || []).map((scene) => '<option value="' + esc(scene.id) + '" ' + (scene.id === projection.sceneId ? "selected" : "") + ">" + esc(scene.id + " \u2014 " + scene.title) + "</option>").join("") + '</select></label><p class="field-help">Les textes viennent de ton projet. Tu peux essayer une autre disposition sans changer le r\xE9cit.</p><h3>Mes zones, dans l\u2019ordre de lecture</h3><p class="field-help">Glisse une zone ou utilise Monter et Descendre. Sur une zone s\xE9lectionn\xE9e, Alt + \u2191 / \u2193 fonctionne aussi.</p><ol id="mockupZones" class="mockup-zones">' + screen.order.map((key, index) => '<li draggable="true" data-mock-zone="' + key + '" class="' + (key === selected ? "selected" : "") + '"><button type="button" class="mockup-zone-select" draggable="true" data-mock-edit="' + key + '" aria-pressed="' + (key === selected) + '"><span aria-hidden="true">\u283F</span> ' + LABELS[key] + '</button><div class="mockup-move"><button type="button" data-mock-up="' + key + '" aria-label="Monter ' + LABELS[key] + '" ' + (index === 0 ? "disabled" : "") + '>\u2191</button><button type="button" data-mock-down="' + key + '" aria-label="Descendre ' + LABELS[key] + '" ' + (index === screen.order.length - 1 ? "disabled" : "") + ">\u2193</button></div></li>").join("") + '</ol><div id="mockupBlockEditor"></div></section><section class="mockup-preview-area" aria-label="Pr\xE9visualisation de ma maquette"><div class="mockup-preview-head"><h2>2. Lire comme le joueur</h2><p>Un dessin pour pr\xE9parer la disposition. Les boutons du jeu seront programm\xE9s dans le studio.</p></div><div class="mockup-preview-scroll"><div id="mockupPreview">' + screenMarkup(project, screen) + '</div></div></section></div><section class="panel mockup-conclusion"><h2>3. Garder mes d\xE9cisions</h2><label>Mes d\xE9cisions et mes sources d\u2019images<textarea id="mockupNotes" rows="3" maxlength="10000" placeholder="Pourquoi cet ordre ? Que verra le joueur en premier ? Si tu ajoutes une image : auteur, source et licence.">' + esc(screen.notes) + '</textarea></label><div class="toolbar"><button type="button" class="primary" id="mockupPNG">Exporter cette maquette en PNG</button><button type="button" id="mockupSVG">Exporter en SVG</button><button type="button" id="mockupHTML">Exporter mes six \xE9crans en HTML</button><button type="button" id="mockBrief">D\xE9crire mes \xE9crans dans le cahier</button></div><p class="field-help">Tes six variantes sont enregistr\xE9es avec le dossier et le ZIP complet. Les exports sont utiles pour montrer tes \xE9crans dans une remise Teams.</p><p id="mockupStatus" role="status" aria-live="polite"></p></section></div>';
+            installEvents();
+            drawEditor();
+          }
+          function drawEditor() {
+            const screen = active(), data = projectScreen(project, screen), editor = container.querySelector("#mockupBlockEditor");
+            if (selected === "media") {
+              editor.innerHTML = '<h3>Image et ambiance</h3><p class="field-help">Choisis une image utile au r\xE9cit. PNG, JPEG ou WebP, au maximum 4 Mo.</p><label>Ajouter une image<input type="file" id="mockupImage" accept="image/png,image/jpeg,image/webp"></label><button type="button" id="mockupUseNotebook">Utiliser l\u2019image du carnet</button><label>Description de l\u2019image<input id="mockupImageAlt" maxlength="1000" value="' + esc(data.image?.alt || "") + '" placeholder="Ce que cette image apporte au joueur"></label>';
+              editor.querySelector("#mockupUseNotebook").onclick = () => {
+                const image = firstImage(project);
+                if (!image) {
+                  status("Ajoute d\u2019abord une image PNG, JPEG ou WebP dans ton carnet, ou importe-la ici.");
+                  return;
+                }
+                screen.image = image;
+                save();
+                drawEditor();
+                updatePreview();
+                status("L\u2019image du carnet est reprise dans cette maquette.");
+              };
+              editor.querySelector("#mockupImageAlt").oninput = (event) => {
+                if (!screen.image && data.image) screen.image = clone(data.image);
+                if (!screen.image) {
+                  status("Choisis d\u2019abord une image.");
+                  return;
+                }
+                screen.image.alt = event.target.value;
+                save();
+                updatePreview();
+              };
+              editor.querySelector("#mockupImage").onchange = async (event) => {
+                const file = event.target.files?.[0];
+                if (!file) return;
+                if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > MAX_IMAGE_BYTES) {
+                  status("Choisis une image PNG, JPEG ou WebP de moins de 4 Mo.", true);
+                  event.target.value = "";
+                  return;
+                }
+                try {
+                  const src = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = () => reject(Error("Cette image ne peut pas \xEAtre lue."));
+                    reader.readAsDataURL(file);
+                  });
+                  if (!safeImage(src)) throw Error("Cette image ne peut pas \xEAtre incorpor\xE9e.");
+                  const image = new Image();
+                  image.src = src;
+                  await image.decode();
+                  if (!isCurrent()) return;
+                  screen.image = { src, alt: "" };
+                  save();
+                  drawEditor();
+                  updatePreview();
+                  status("Image ajout\xE9e. D\xE9cris-la puis indique sa source dans tes notes.");
+                } catch (error) {
+                  if (isCurrent()) status(error.message || "Cette image ne peut pas \xEAtre ouverte.", true);
+                }
+              };
+            } else {
+              editor.innerHTML = "<h3>Essayer le texte de cette zone</h3><label>" + esc(LABELS[selected]) + '<textarea id="mockupText" rows="5" maxlength="4000">' + esc(excerpt(data.text[selected] || "", 4e3)) + '</textarea></label><p class="field-help">Cet essai appartient \xE0 la maquette. Le texte du sc\xE9nario reste intact. Pour les actions, \xE9cris une action par ligne.</p><button type="button" id="mockupResetText" ' + (!own(screen.texts, selected) ? "disabled" : "") + ">Reprendre le texte du projet</button>";
+              editor.querySelector("#mockupText").oninput = (event) => {
+                screen.texts[selected] = event.target.value;
+                save();
+                updatePreview();
+                editor.querySelector("#mockupResetText").disabled = false;
+              };
+              editor.querySelector("#mockupResetText").onclick = () => {
+                delete screen.texts[selected];
+                save();
+                drawEditor();
+                updatePreview();
+                status("Le texte du projet est \xE0 nouveau affich\xE9.");
+              };
+            }
+          }
+          function selectVariant(kind, format) {
+            state.active = kind + "-" + format;
+            save();
+            draw();
+            container.querySelector('[data-mock-kind="' + kind + '"]').focus({ preventScroll: true });
+          }
+          function reorder(key, destination) {
+            const screen = active();
+            screen.order = moveBlock(screen.order, key, destination);
+            selected = key;
+            save();
+            draw();
+            container.querySelector('[data-mock-edit="' + key + '"]').focus({ preventScroll: true });
+            status(LABELS[key] + " d\xE9plac\xE9.");
+          }
+          function installEvents() {
+            for (const button of container.querySelectorAll("[data-mock-kind]")) button.onclick = () => selectVariant(button.dataset.mockKind, active().format);
+            container.querySelector("#mockFormat").onchange = (event) => selectVariant(active().kind, event.target.value);
+            container.querySelector("#mockTitle").oninput = (event) => {
+              active().title = event.target.value;
+              save();
+            };
+            container.querySelector("#mockScene").onchange = (event) => {
+              active().sceneId = event.target.value;
+              save();
+              drawEditor();
+              updatePreview();
+            };
+            container.querySelector("#mockupNotes").oninput = (event) => {
+              active().notes = event.target.value;
+              save();
+            };
+            for (const button of container.querySelectorAll("[data-mock-edit]")) {
+              button.onclick = () => {
+                selected = button.dataset.mockEdit;
+                for (const row of container.querySelectorAll("[data-mock-zone]")) {
+                  row.classList.toggle("selected", row.dataset.mockZone === selected);
+                  row.querySelector("[data-mock-edit]").setAttribute("aria-pressed", String(row.dataset.mockZone === selected));
+                }
+                drawEditor();
+              };
+              button.onkeydown = (event) => {
+                if (event.altKey && ["ArrowUp", "ArrowDown"].includes(event.key)) {
+                  event.preventDefault();
+                  const key = button.dataset.mockEdit;
+                  reorder(key, active().order.indexOf(key) + (event.key === "ArrowUp" ? -1 : 1));
+                }
+              };
+            }
+            for (const button of container.querySelectorAll("[data-mock-up]")) button.onclick = () => reorder(button.dataset.mockUp, active().order.indexOf(button.dataset.mockUp) - 1);
+            for (const button of container.querySelectorAll("[data-mock-down]")) button.onclick = () => reorder(button.dataset.mockDown, active().order.indexOf(button.dataset.mockDown) + 1);
+            for (const row of container.querySelectorAll("[data-mock-zone]")) {
+              row.ondragstart = (event) => {
+                dragging = row.dataset.mockZone;
+                event.dataTransfer?.setData("text/plain", dragging);
+                if (event.dataTransfer) event.dataTransfer.effectAllowed = "move";
+              };
+              row.ondragover = (event) => {
+                if (!dragging) return;
+                event.preventDefault();
+                row.classList.add("drop-target");
+              };
+              row.ondragleave = () => row.classList.remove("drop-target");
+              row.ondrop = (event) => {
+                if (!dragging) return;
+                event.preventDefault();
+                const key = dragging;
+                dragging = null;
+                reorder(key, active().order.indexOf(row.dataset.mockZone));
+              };
+              row.ondragend = () => {
+                dragging = null;
+                for (const zone of container.querySelectorAll(".drop-target")) zone.classList.remove("drop-target");
+              };
+            }
+            container.querySelector("#mockBrief").onclick = () => {
+              save();
+              options.onBrief?.();
+            };
+            const exportButton = (id, build) => {
+              container.querySelector(id).onclick = async (event) => {
+                const button = event.currentTarget;
+                button.disabled = true;
+                save();
+                status("Je pr\xE9pare ton export\u2026");
+                try {
+                  const file = await build();
+                  const result = await deliver(options, file);
+                  if (isCurrent()) status(result === null || result === false ? "Export annul\xE9. Ton travail reste enregistr\xE9." : "Export cr\xE9\xE9 : " + file.name);
+                } catch (error) {
+                  if (isCurrent()) status(error.message || "L\u2019export n\u2019a pas pu \xEAtre cr\xE9\xE9. Ton travail reste enregistr\xE9.", true);
+                } finally {
+                  button.disabled = false;
+                }
+              };
+            };
+            exportButton("#mockupPNG", async () => ({ name: fileName(project, active(), "png"), mime: "image/png", bytes: await pngBytes(project, active()) }));
+            exportButton("#mockupSVG", async () => ({ name: fileName(project, active(), "svg"), mime: "image/svg+xml", bytes: new TextEncoder().encode(exportSvg(project, active())) }));
+            exportButton("#mockupHTML", async () => ({ name: fileName(project, { id: "tous-les-ecrans" }, "html"), mime: "text/html", bytes: new TextEncoder().encode(exportHTML(project)) }));
+          }
+          project.mockups = clone(state);
+          draw();
+          if (wasEmpty) options.onChange?.();
+          return { getState: () => clone(state), exportPng: () => pngBytes(project, active()), exportSvg: () => exportSvg(project, active()), destroy: () => {
+            if (container.dataset.mockupStudioOwner === owner) {
+              container.innerHTML = "";
+              delete container.dataset.mockupStudioOwner;
+            }
+          } };
+        }
+        return { BLOCKS, KINDS, FORMATS, LABELS, MAX_IMAGE_BYTES, create, validate, normalize, moveBlock, projectScreen, exportSvg, exportHTML, layout, fileName, pngBytes, render };
+      });
+    }
+  });
+
+  // ../Sources/rich-content.js
   var require_rich_content = __commonJS({
-    "Sources/rich-content.js"(exports, module) {
+    "../Sources/rich-content.js"(exports, module) {
       init_buffer_inject();
       (function(root, factory) {
         const api = factory();
@@ -1898,9 +2354,9 @@
     }
   });
 
-  // Sources/domain.js
+  // ../Sources/domain.js
   var require_domain = __commonJS({
-    "Sources/domain.js"(exports, module) {
+    "../Sources/domain.js"(exports, module) {
       init_buffer_inject();
       (function(root, factory) {
         const api = factory();
@@ -1920,7 +2376,7 @@
           ["fins", "Quelles fins pourra-t-on atteindre ?", "Au moins deux issues distinctes pour le projet propos\xE9. D\xE9cris leurs conditions et les d\xE9cisions qui les pr\xE9parent. Ce minimum p\xE9dagogique est propos\xE9 ici, pas repris d\u2019un ancien bar\xE8me."],
           ["mecaniques", "Comment joue-t-on ?", "Cliquer, lire, r\xE9cup\xE9rer une cl\xE9, g\xE9rer la confiance\u2026 D\xE9cris les r\xE8gles, les limites et les messages en cas d\u2019action impossible."],
           ["exigences", "Comment prouveras-tu que le jeu fonctionne ?", "\xC9cris des exigences v\xE9rifiables. Exemple F01 : apr\xE8s Sauvegarder, fermer puis rouvrir le jeu r\xE9tablit la sc\xE8ne et l\u2019inventaire. Pour chacune : priorit\xE9, test et r\xE9sultat attendu."],
-          ["maquettes", "Comment seront organis\xE9s les \xE9crans ?", "Dessine accueil, sc\xE8ne, fin, reprise de partie, sur mobile puis ordinateur. Dans Figma ou sur papier : place titre, texte, image, choix et inventaire. Note le chemin de tes exports."],
+          ["maquettes", "Comment seront organis\xE9s les \xE9crans ?", "Pr\xE9pare accueil, sc\xE8ne et fin, sur mobile puis ordinateur, dans Mes \xE9crans & maquettes. Place titre, texte, image, choix et inventaire puis exporte tes \xE9crans. Tu peux aussi dessiner sur papier si tu le souhaites."],
           ["responsive", "Comment t\u2019adaptes-tu aux \xE9crans ?", "Pr\xE9vois 360, 768 et 1280 pixels, texte agrandi, boutons au clavier et images souples. D\xE9cris ce qui se r\xE9organise."],
           ["donnees", "Que faut-il conserver ?", "S\xE9pare histoire immuable (sc\xE8nes/choix) et partie du joueur (sc\xE8ne, objets, score). Donne nom, type, exemple, valeur initiale et r\xE8gles de validation de chaque donn\xE9e."],
           ["technique", "Quels fichiers et outils utilises-tu ?", "HTML : structure ; CSS : pr\xE9sentation ; JavaScript : interactions ; PHP : serveur ; JSON : donn\xE9es. SQL : prolongement facultatif. Arborescence, version de PHP et m\xE9thode de lancement."],
@@ -1943,11 +2399,18 @@
             if (!s || typeof s.id !== "string" || !/^[A-Za-z][A-Za-z0-9_-]{0,24}$/.test(s.id) || ids.has(s.id)) throw Error("Identifiant de sc\xE8ne invalide ou en double.");
             ids.add(s.id);
             if (!["debut", "scene", "decision", "fin"].includes(s.type) || typeof s.title !== "string" || s.title.length > 160 || typeof s.text !== "string" || s.text.length > 1e5 || !Number.isFinite(s.x) || !Number.isFinite(s.y) || s.x < 0 || s.y < 0 || s.x > 1e4 || s.y > 1e4 || !Array.isArray(s.choices) || s.choices.length > 20) throw Error("Sc\xE8ne invalide.");
-            for (const c of s.choices) if (!c || typeof c.label !== "string" || typeof c.target !== "string" || typeof c.effect !== "string" || c.label.length > 1e3 || c.target.length > 25 || c.effect.length > 2e3) throw Error("Choix invalide.");
+            for (const c of s.choices) {
+              if (!c || typeof c.label !== "string" || typeof c.target !== "string" || typeof c.effect !== "string" || c.label.length > 1e3 || c.target.length > 25 || c.effect.length > 2e3) throw Error("Choix invalide.");
+              for (const rule of ["ajout", "besoin"]) if (c[rule] !== void 0 && (typeof c[rule] !== "string" || c[rule].length > 120)) throw Error("Objet invalide dans un choix.");
+            }
           }
           for (const k of ["lessons", "code", "checks"]) if (!p[k] || Array.isArray(p[k]) || typeof p[k] !== "object") throw Error("Progression invalide.");
           for (const v of Object.values(p.lessons)) if (!v || typeof v !== "object" || typeof v.note !== "string" || typeof v.done !== "boolean") throw Error("Le\xE7on invalide.");
           for (const v of Object.values(p.code)) if (typeof v !== "string" || v.length > 1e5) throw Error("Code invalide.");
+          if (p.mockups !== void 0) {
+            const M = typeof module === "object" ? require_mockup_studio() : globalThis.MockupStudio;
+            M.validate(p.mockups);
+          }
           if (p.notebook !== void 0) {
             const R = typeof module === "object" ? require_rich_content() : globalThis.RichContent;
             R.validate(p.notebook);
@@ -2005,17 +2468,36 @@
         function escape(s) {
           return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
         }
+        function exportFilename(p, kind, label) {
+          const defaults = { json: "dossier", html: "cahier", svg: "logigramme" };
+          if (!Object.hasOwn(defaults, kind)) throw Error("Format d\u2019export inconnu.");
+          const purpose = ["dossier", "cahier", "logigramme", "carnet", "diaporama"].includes(label) ? label : defaults[kind];
+          const name = p.submission?.titre || p.name || "mon-projet";
+          const stem = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 90) || "mon-projet";
+          return stem + "-" + purpose + "." + kind;
+        }
+        function importedName(name, names) {
+          const used = new Set(names);
+          if (!used.has(name)) return name;
+          let index = 1, candidate;
+          do {
+            const suffix = " \u2014 copie import\xE9e" + (index > 1 ? " " + index : "");
+            candidate = name.slice(0, 120 - suffix.length).trimEnd() + suffix;
+            index++;
+          } while (used.has(candidate));
+          return candidate;
+        }
         function example() {
           const p = blank("Le phare des brumes");
           p.scenes = [{ id: "S1", type: "debut", title: "La temp\xEAte", text: "Le phare est \xE9teint. Tu dois guider les bateaux avant la nuit.", x: 50, y: 60, choices: [{ label: "Explorer la cabane", target: "S2", effect: "Prendre la cl\xE9" }, { label: "Courir au port", target: "F2", effect: "Partir sans rallumer le phare" }] }, { id: "S2", type: "decision", title: "La cl\xE9 du phare", text: "Tu trouves une cl\xE9. Oses-tu monter au phare ?", x: 390, y: 60, choices: [{ label: "Rallumer la lampe", target: "F1", effect: "Les bateaux sont sauv\xE9s" }, { label: "Revenir au port", target: "F2", effect: "La lumi\xE8re reste \xE9teinte" }] }, { id: "F1", type: "fin", title: "Une lumi\xE8re dans la nuit", text: "La lumi\xE8re guide les marins. Le port est sauv\xE9.", x: 740, y: 40, choices: [] }, { id: "F2", type: "fin", title: "Le d\xE9part", text: "Tu pr\xE9viens les habitants, mais les bateaux restent au large.", x: 740, y: 270, choices: [] }];
           return p;
         }
-        return { fields, blank, validate, audit, escape, example };
+        return { fields, blank, validate, audit, escape, example, exportFilename, importedName };
       });
     }
   });
 
-  // Mobile/node_modules/@noble/hashes/esm/utils.js
+  // node_modules/@noble/hashes/esm/utils.js
   function isBytes(a) {
     return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array";
   }
@@ -2070,14 +2552,14 @@
   }
   var Hash;
   var init_utils = __esm({
-    "Mobile/node_modules/@noble/hashes/esm/utils.js"() {
+    "node_modules/@noble/hashes/esm/utils.js"() {
       init_buffer_inject();
       Hash = class {
       };
     }
   });
 
-  // Mobile/node_modules/@noble/hashes/esm/_md.js
+  // node_modules/@noble/hashes/esm/_md.js
   function setBigUint64(view, byteOffset, value, isLE) {
     if (typeof view.setBigUint64 === "function")
       return view.setBigUint64(byteOffset, value, isLE);
@@ -2098,7 +2580,7 @@
   }
   var HashMD, SHA256_IV;
   var init_md = __esm({
-    "Mobile/node_modules/@noble/hashes/esm/_md.js"() {
+    "node_modules/@noble/hashes/esm/_md.js"() {
       init_buffer_inject();
       init_utils();
       HashMD = class extends Hash {
@@ -2204,10 +2686,10 @@
     }
   });
 
-  // Mobile/node_modules/@noble/hashes/esm/sha2.js
+  // node_modules/@noble/hashes/esm/sha2.js
   var SHA256_K, SHA256_W, SHA256, sha256;
   var init_sha2 = __esm({
-    "Mobile/node_modules/@noble/hashes/esm/sha2.js"() {
+    "node_modules/@noble/hashes/esm/sha2.js"() {
       init_buffer_inject();
       init_md();
       init_utils();
@@ -2352,17 +2834,17 @@
     }
   });
 
-  // Mobile/node_modules/@noble/hashes/esm/sha256.js
+  // node_modules/@noble/hashes/esm/sha256.js
   var sha2562;
   var init_sha256 = __esm({
-    "Mobile/node_modules/@noble/hashes/esm/sha256.js"() {
+    "node_modules/@noble/hashes/esm/sha256.js"() {
       init_buffer_inject();
       init_sha2();
       sha2562 = sha256;
     }
   });
 
-  // Mobile/src/crypto-shim.mjs
+  // src/crypto-shim.mjs
   var crypto_shim_exports = {};
   __export(crypto_shim_exports, {
     createHash: () => createHash,
@@ -2381,7 +2863,7 @@
   }
   var import_buffer2, crypto_shim_default;
   var init_crypto_shim = __esm({
-    "Mobile/src/crypto-shim.mjs"() {
+    "src/crypto-shim.mjs"() {
       init_buffer_inject();
       init_sha256();
       import_buffer2 = __toESM(require_buffer(), 1);
@@ -2389,9 +2871,9 @@
     }
   });
 
-  // Sources/submission.cjs
+  // ../Sources/submission.cjs
   var require_submission = __commonJS({
-    "Sources/submission.cjs"(exports, module) {
+    "../Sources/submission.cjs"(exports, module) {
       "use strict";
       init_buffer_inject();
       var D2 = require_domain();
@@ -2469,6 +2951,7 @@
         const files = {};
         const names = ["01-Cahier-des-charges.html", "02-Scenario.html", "03-Arcs-narratifs.html", "04-Logigramme.svg", "05-Dossier-modifiable.json", "06-Recette.html"];
         if (p.notebook) names.push("08-Carnet-de-creation.html");
+        if (p.mockups) names.push("09-Maquettes.html");
         files["00-OUVRIR-LA-REMISE.html"] = documentHTML("Remise \u2014 " + m.titre, identity + "<p>Format commun D\xE9clic Web, version 1. Extraire le ZIP avant d\u2019ouvrir ce dossier.</p><ol>" + names.map((n) => '<li><a href="' + n + '">' + n + "</a></li>").join("") + "</ol><p>Le fichier JSON p\xE9dagogique permet de r\xE9importer les r\xE9ponses, sc\xE8nes et essais du cours dans D\xE9clic Web. Les fichiers du studio sont ajout\xE9s au dossier 07-Projet lorsqu\u2019ils existent ; ouvre sa notice pour lancer le site. La vid\xE9o se remet s\xE9par\xE9ment selon le devoir Teams.</p><p>Pour reprendre tout le travail sur un autre poste, utilise \xAB Emporter tout mon projet ZIP \xBB. Pour remettre au professeur, utilise \xAB Pr\xE9parer ma remise ZIP \xBB.</p>");
         files[names[0]] = documentHTML("Cahier des charges \u2014 " + m.titre, identity + D2.fields.map(([k, t]) => "<section><h2>" + e(t) + "</h2>" + (k === "arcs" ? arcsHTML(p) : "<p>" + e(p.fields[k] || "\xC0 compl\xE9ter.") + "</p>") + "</section>").join(""));
         files[names[1]] = documentHTML("Sc\xE9nario \u2014 " + m.titre, identity + "<section><h2>R\xE9cit complet</h2><p>" + e(p.fields.scenario) + "</p></section>" + p.scenes.map((s) => "<section><h2>" + e(s.id + " \u2014 " + s.title) + "</h2><p>" + e(s.text) + "</p><ul>" + s.choices.map((c) => "<li>" + e(c.label) + " \u2192 " + e(c.target) + " \xB7 Effet pr\xE9vu : " + e(c.effect) + "</li>").join("") + "</ul></section>").join(""));
@@ -2480,6 +2963,11 @@
           const R = require_rich_content();
           files["08-Carnet-de-creation.html"] = documentHTML("Carnet de cr\xE9ation \u2014 " + m.titre, identity + R.html(p.notebook.doc) + "<h2>Notes d\u2019auteur</h2><p>" + e(p.notebook.notes) + "</p><h2>Annotations</h2>" + R.annotations(p.notebook.doc).map((a) => "<p><strong>" + e(a.passage) + "</strong> : " + e(a.note) + "</p>").join(""));
         }
+        if (p.mockups) {
+          const M = require_mockup_studio();
+          files["09-Maquettes.html"] = M.exportHTML(p);
+          for (const screen of p.mockups.screens) files["09-Maquettes/" + screen.id + ".svg"] = M.exportSvg(p, screen);
+        }
         files["MANIFESTE.json"] = JSON.stringify({ format: "declic-web-remise", version: 1, etape: options.stage || "finale", pointsACompleter: issues, eleve: m, created: (/* @__PURE__ */ new Date()).toISOString(), files: Object.entries(files).map(([name, value]) => ({ name, sha256: crypto2.createHash("sha256").update(value).digest("hex") })) }, null, 2);
         return { filename: [m.prenom, m.nom, m.titre, m.classe, ...options.stage ? [options.stage] : []].map(slug2).join("_") + ".zip", files, buffer: zip(files) };
       }
@@ -2487,13 +2975,13 @@
     }
   });
 
-  // Mobile/node_modules/fflate/esm/browser.js
+  // node_modules/fflate/esm/browser.js
   function inflateSync(data, opts) {
     return inflt(data, { i: 2 }, opts && opts.out, opts && opts.dictionary);
   }
   var u8, u16, i32, fleb, fdeb, clim, freb, _a, fl, revfl, _b, fd, revfd, rev, x, i, hMap, flt, i, i, i, i, fdt, i, flrm, fdrm, max, bits, bits16, shft, slc, ec, err, inflt, et, td, tds;
   var init_browser = __esm({
-    "Mobile/node_modules/fflate/esm/browser.js"() {
+    "node_modules/fflate/esm/browser.js"() {
       init_buffer_inject();
       u8 = Uint8Array;
       u16 = Uint16Array;
@@ -2570,10 +3058,10 @@
         0
       ]);
       clim = new u8([16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]);
-      freb = function(eb, start2) {
+      freb = function(eb, start) {
         var b = new u16(31);
         for (var i2 = 0; i2 < 31; ++i2) {
-          b[i2] = start2 += 1 << eb[i2 - 1];
+          b[i2] = start += 1 << eb[i2 - 1];
         }
         var r = new i32(b[30]);
         for (var i2 = 1; i2 < 30; ++i2) {
@@ -2852,7 +3340,7 @@
     }
   });
 
-  // Mobile/src/zlib-shim.mjs
+  // src/zlib-shim.mjs
   var zlib_shim_exports = {};
   __export(zlib_shim_exports, {
     inflateRawSync: () => inflateRawSync
@@ -2864,16 +3352,16 @@
   }
   var import_buffer3;
   var init_zlib_shim = __esm({
-    "Mobile/src/zlib-shim.mjs"() {
+    "src/zlib-shim.mjs"() {
       init_buffer_inject();
       init_browser();
       import_buffer3 = __toESM(require_buffer(), 1);
     }
   });
 
-  // Sources/archive.cjs
+  // ../Sources/archive.cjs
   var require_archive = __commonJS({
-    "Sources/archive.cjs"(exports, module) {
+    "../Sources/archive.cjs"(exports, module) {
       "use strict";
       init_buffer_inject();
       var zlib = (init_zlib_shim(), __toCommonJS(zlib_shim_exports));
@@ -2887,9 +3375,9 @@
           break;
         }
         if (end < 0) throw Error("Archive ZIP invalide.");
-        const count = buffer.readUInt16LE(end + 10), start2 = buffer.readUInt32LE(end + 16);
+        const count = buffer.readUInt16LE(end + 10), start = buffer.readUInt32LE(end + 16);
         if (count > 2e4) throw Error("Archive limit\xE9e \xE0 20000 fichiers.");
-        let offset = start2, total = 0;
+        let offset = start, total = 0;
         const files = {};
         for (let i2 = 0; i2 < count; i2++) {
           if (buffer.readUInt32LE(offset) !== 33639248) throw Error("Index ZIP invalide.");
@@ -2920,9 +3408,31 @@
     }
   });
 
-  // Sources/coherence.cjs
+  // ../Sources/export-payload.cjs
+  var require_export_payload = __commonJS({
+    "../Sources/export-payload.cjs"(exports, module) {
+      "use strict";
+      init_buffer_inject();
+      var MAX_PROJECT_JSON_BYTES = 64 * 1024 * 1024;
+      var MAX_MOCKUP_IMAGE_BYTES = 20 * 1024 * 1024;
+      function mockupPayload2(name, data, mime) {
+        const allowed = { "image/png": ".png", "image/svg+xml": ".svg", "text/html": ".html" };
+        if (!Object.hasOwn(allowed, mime) || typeof name !== "string" || name.length > 160 || /[\\/\u0000-\u001f]/.test(name) || !name.endsWith(allowed[mime])) throw Error("Nom ou format de maquette invalide.");
+        const bytes = import_buffer.Buffer.from(data);
+        const maximum = mime === "text/html" ? MAX_PROJECT_JSON_BYTES : MAX_MOCKUP_IMAGE_BYTES;
+        if (!bytes.length || bytes.length > maximum) throw Error("La maquette est vide ou trop volumineuse.");
+        if (mime === "image/png" && !bytes.subarray(0, 8).equals(import_buffer.Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) throw Error("L\u2019image PNG de la maquette est invalide.");
+        if (mime === "image/svg+xml" && !bytes.toString("utf8").trimStart().startsWith("<svg")) throw Error("Le dessin SVG de la maquette est invalide.");
+        if (mime === "text/html" && !/^<!doctype html>/i.test(bytes.toString("utf8").trimStart())) throw Error("Le document HTML de la maquette est invalide.");
+        return { name, bytes, mime };
+      }
+      module.exports = { mockupPayload: mockupPayload2, MAX_PROJECT_JSON_BYTES, MAX_MOCKUP_IMAGE_BYTES };
+    }
+  });
+
+  // ../Sources/coherence.cjs
   var require_coherence = __commonJS({
-    "Sources/coherence.cjs"(exports, module) {
+    "../Sources/coherence.cjs"(exports, module) {
       init_buffer_inject();
       var D2 = require_domain();
       function coherence(project, history) {
@@ -2931,22 +3441,27 @@
           notes.push({ kind: "information", message: "Ton JSON utilise un autre format que le mod\xE8le. V\xE9rifie et documente le lien entre tes donn\xE9es et tes sc\xE8nes." });
           return notes;
         }
-        const starts = project.scenes.filter((s) => s.type === "debut");
+        const starts = project.scenes.filter((scene) => scene.type === "debut");
         if (starts.length === 1 && history.depart !== starts[0].id) notes.push({ kind: "ecart", message: "Le d\xE9part du JSON ne correspond pas au d\xE9but du logigramme." });
-        const map = new Map(project.scenes.map((s) => [s.id, s]));
-        for (const s of project.scenes) {
-          const h = history.scenes[s.id];
-          if (!h) {
-            notes.push({ kind: "ecart", message: s.id + " existe dans la carte mais pas dans histoire.json." });
+        const map = new Map(project.scenes.map((scene) => [scene.id, scene]));
+        for (const scene of project.scenes) {
+          const saved = history.scenes[scene.id];
+          if (!saved) {
+            notes.push({ kind: "ecart", message: scene.id + " existe dans la carte mais pas dans histoire.json." });
             continue;
           }
-          if (h.texte !== s.text || h.titre !== s.title) notes.push({ kind: "ecart", message: s.id + " a un titre ou un texte diff\xE9rent dans le JSON. Mets \xE0 jour ton sc\xE9nario si ce changement est intentionnel." });
-          const a = s.choices.map((c) => c.target).sort(), b = Object.values(h.choix || {}).map((c) => c.destination).sort();
-          if (JSON.stringify(a) !== JSON.stringify(b)) notes.push({ kind: "ecart", message: s.id + " : les destinations des choix diff\xE8rent entre carte et JSON." });
+          if (saved.texte !== scene.text || saved.titre !== scene.title) notes.push({ kind: "ecart", message: scene.id + " a un titre ou un texte diff\xE9rent dans le JSON. Mets \xE0 jour ton sc\xE9nario si ce changement est intentionnel." });
+          const choices = Object.values(saved.choix || {}), targets = scene.choices.map((choice) => choice.target).sort();
+          if (JSON.stringify(targets) !== JSON.stringify(choices.map((choice) => choice.destination).sort())) notes.push({ kind: "ecart", message: scene.id + " : les destinations des choix diff\xE8rent entre carte et JSON." });
+          for (const choice of scene.choices) {
+            const matches = choices.filter((value) => value.destination === choice.target && value.label === choice.label);
+            if (matches.length !== 1) continue;
+            for (const rule of ["ajout", "besoin"]) if ((choice[rule] || "").trim() !== (typeof matches[0][rule] === "string" ? matches[0][rule] : "").trim()) notes.push({ kind: "ecart", message: scene.id + " \xB7 " + choice.label + " : " + (rule === "ajout" ? "l\u2019objet obtenu" : "l\u2019objet n\xE9cessaire") + " diff\xE8re entre la carte et le JSON. Compare cette r\xE8gle dans l\u2019atelier W04." });
+          }
         }
-        for (const [id, s] of Object.entries(history.scenes)) {
+        for (const [id, scene] of Object.entries(history.scenes)) {
           if (!map.has(id)) notes.push({ kind: "ecart", message: id + " a \xE9t\xE9 ajout\xE9 au JSON. Ajoute-le aussi \xE0 ton logigramme si tu le conserves." });
-          for (const c of Object.values(s.choix || {})) if (!history.scenes[c.destination]) notes.push({ kind: "erreur", message: id + " : une destination du JSON est introuvable (" + c.destination + ")." });
+          for (const choice of Object.values(scene.choix || {})) if (!history.scenes[choice.destination]) notes.push({ kind: "erreur", message: id + " : une destination du JSON est introuvable (" + choice.destination + ")." });
         }
         return notes;
       }
@@ -2954,15 +3469,16 @@
     }
   });
 
-  // Mobile/src/browser-bridge.mjs
+  // src/browser-bridge.mjs
   init_buffer_inject();
   var import_buffer4 = __toESM(require_buffer(), 1);
   var import_domain = __toESM(require_domain(), 1);
   var import_submission = __toESM(require_submission(), 1);
   var import_archive = __toESM(require_archive(), 1);
+  var import_export_payload = __toESM(require_export_payload(), 1);
   var import_coherence = __toESM(require_coherence(), 1);
 
-  // Mobile/src/storage.mjs
+  // src/storage.mjs
   init_buffer_inject();
   var DB = "declic-web-local-v1";
   var opening;
@@ -3004,55 +3520,77 @@
     });
   }
 
-  // Mobile/src/runtime-client.mjs
+  // src/runtime-client.mjs
   init_buffer_inject();
-  var worker;
-  var sequence = 0;
-  var pending = /* @__PURE__ */ new Map();
-  function start() {
-    if (worker) return worker;
-    worker = new Worker(new URL("php-worker.js", document.baseURI), { type: "module", name: "declic-php-sqlite" });
-    worker.onmessage = (event) => {
-      const item = pending.get(event.data.id);
-      if (!item) return;
-      pending.delete(event.data.id);
-      clearTimeout(item.timer);
-      event.data.ok ? item.resolve(event.data.value) : item.reject(Error(event.data.error));
-    };
-    worker.onerror = (event) => reset("Le moteur local a rencontr\xE9 une erreur : " + event.message);
-    return worker;
-  }
-  function reset(message) {
-    worker?.terminate();
-    worker = null;
-    booted = false;
-    for (const item of pending.values()) {
-      clearTimeout(item.timer);
-      item.reject(Error(message));
-    }
-    pending.clear();
-  }
-  function call(method, args, limit) {
-    return new Promise((resolve, reject) => {
-      const id = ++sequence, timer = setTimeout(() => reset("Le moteur PHP a \xE9t\xE9 arr\xEAt\xE9 : v\xE9rifie les boucles et recommence. Les fichiers d\xE9j\xE0 enregistr\xE9s sont conserv\xE9s."), limit);
-      pending.set(id, { resolve, reject, timer });
-      start().postMessage({ id, method, args });
-    });
-  }
   var LAB = /* @__PURE__ */ new Set(["php", "sql"]);
-  var booted = false;
-  async function rpc(method, ...args) {
-    if (LAB.has(method) && !booted) {
-      await call("boot", [], 9e4);
-      booted = true;
+  function createRuntimeClient({
+    workerFactory = () => new Worker(new URL("php-worker.js", document.baseURI), { type: "module", name: "declic-php-sqlite" }),
+    setTimer = setTimeout,
+    clearTimer = clearTimeout
+  } = {}) {
+    let worker, sequence = 0, active, booted = false, queue = Promise.resolve();
+    function reset(message) {
+      const previous = worker;
+      worker = null;
+      booted = false;
+      previous?.terminate();
+      const item = active;
+      active = null;
+      if (item) {
+        clearTimer(item.timer);
+        item.reject(Error(message));
+      }
     }
-    return call(method, args, method === "request" ? 45e3 : LAB.has(method) ? 1e4 : 9e4);
+    function start() {
+      if (worker) return worker;
+      const current = workerFactory();
+      worker = current;
+      current.onmessage = (event) => {
+        if (worker !== current || !active || event.data.id !== active.id) return;
+        const item = active;
+        active = null;
+        clearTimer(item.timer);
+        event.data.ok ? item.resolve(event.data.value) : item.reject(Error(event.data.error));
+      };
+      current.onerror = (event) => {
+        if (worker === current) reset("Le moteur local a rencontr\xE9 une erreur : " + event.message);
+      };
+      return current;
+    }
+    function call(method, args, limit) {
+      const current = start();
+      return new Promise((resolve, reject) => {
+        const id = ++sequence;
+        active = { id, resolve, reject, timer: setTimer(() => reset("Le moteur PHP a \xE9t\xE9 arr\xEAt\xE9 : v\xE9rifie les boucles et recommence. Les fichiers d\xE9j\xE0 enregistr\xE9s sont conserv\xE9s."), limit) };
+        try {
+          current.postMessage({ id, method, args });
+        } catch (error) {
+          reset("Impossible de d\xE9marrer le moteur local : " + error.message);
+        }
+      });
+    }
+    function rpc2(method, ...args) {
+      const result = queue.catch(() => {
+      }).then(async () => {
+        if (LAB.has(method) && !booted) {
+          await call("boot", [], 9e4);
+          booted = true;
+        }
+        return call(method, args, method === "request" ? 45e3 : LAB.has(method) ? 1e4 : 9e4);
+      });
+      queue = result.catch(() => {
+      });
+      return result;
+    }
+    return { rpc: rpc2, dispose: () => reset("Le moteur local a \xE9t\xE9 ferm\xE9. Les fichiers enregistr\xE9s sont conserv\xE9s.") };
   }
+  var client = createRuntimeClient();
+  var rpc = client.rpc;
 
-  // Mobile/src/detached-editors.mjs
+  // src/detached-editors.mjs
   init_buffer_inject();
   function detachedEditors({ rpc: rpc2, reload: reload2, emit: emit2, readProject }) {
-    const windows = /* @__PURE__ */ new Map(), settings = /* @__PURE__ */ new Map(), pending2 = /* @__PURE__ */ new Map();
+    const windows = /* @__PURE__ */ new Map(), settings = /* @__PURE__ */ new Map(), pending = /* @__PURE__ */ new Map();
     function dispatch(state, name, value) {
       for (const callback of state.events.get(name) || []) callback(value);
     }
@@ -3083,7 +3621,7 @@
     function attach(id, token, child) {
       const state = windows.get(id);
       if (!state || state.token !== token || state.tab !== child) throw Error("Rouvre cette fen\xEAtre depuis le studio.");
-      const call2 = async (name, ...args) => {
+      const call = async (name, ...args) => {
         try {
           return { ok: true, value: await methods[name](...args) };
         } catch (error) {
@@ -3091,9 +3629,9 @@
         }
       };
       return {
-        open: () => call2("open", id),
-        ideList: () => call2("ideList", id),
-        ideRead: (_id, name) => call2("ideRead", id, name),
+        open: () => call("open", id),
+        ideList: () => call("ideList", id),
+        ideRead: (_id, name) => call("ideRead", id, name),
         ideWrite: async (_id, name, value) => {
           const write = rpc2("ideWrite", id, name, value);
           state.writes = write;
@@ -3117,10 +3655,10 @@
           return { ok: true, value: true };
         },
         editorFlushAck: async (nonce, error) => {
-          const item = pending2.get(nonce);
+          const item = pending.get(nonce);
           if (item) {
             clearTimeout(item.timer);
-            pending2.delete(nonce);
+            pending.delete(nonce);
             error ? item.reject(Error(error)) : item.resolve(true);
           }
           return { ok: true, value: true };
@@ -3150,10 +3688,10 @@
       const nonce = crypto.randomUUID();
       await new Promise((resolve, reject) => {
         const timer = setTimeout(() => {
-          pending2.delete(nonce);
+          pending.delete(nonce);
           reject(Error("La fen\xEAtre de code ne r\xE9pond pas. V\xE9rifie son enregistrement."));
         }, 15e3);
-        pending2.set(nonce, { resolve, reject, timer });
+        pending.set(nonce, { resolve, reject, timer });
         dispatch(state, "flush", { nonce, closing });
       });
       await state.writes;
@@ -3233,7 +3771,7 @@
     return { methods, attach };
   }
 
-  // Mobile/src/folder-import.mjs
+  // src/folder-import.mjs
   init_buffer_inject();
   function relativeMediaName(file) {
     const name = file.webkitRelativePath || file.relativePath || file.name;
@@ -3314,7 +3852,7 @@
     addButton();
   }
 
-  // Mobile/src/browser-bridge.mjs
+  // src/browser-bridge.mjs
   init_crypto_shim();
   var live = /* @__PURE__ */ new Map();
   var previews = /* @__PURE__ */ new Map();
@@ -3395,7 +3933,11 @@
       import_archive.default.checkManifest(files);
       if (!files["05-Dossier-modifiable.json"]) throw Error("Dossier modifiable absent de l\u2019archive.");
       project = import_domain.default.validate(JSON.parse(files["05-Dossier-modifiable.json"].toString("utf8")));
-    } else project = import_domain.default.validate(JSON.parse(await file.text()));
+    } else {
+      if (file.size > 64 * 1024 * 1024) throw Error("JSON limit\xE9 \xE0 64 Mo.");
+      project = import_domain.default.validate(JSON.parse(await file.text()));
+    }
+    project.name = import_domain.default.importedName(project.name, (await entries("projects")).map(([, value]) => value.name));
     const id = crypto.randomUUID();
     if (files) {
       const restored = [];
@@ -3524,10 +4066,14 @@
       return project.updated;
     },
     import: importProject,
-    async export(project, kind, content) {
+    async exportMockup(name, data, mime) {
+      const file = (0, import_export_payload.mockupPayload)(name, data, mime);
+      return download(file.name, file.bytes, file.mime);
+    },
+    async export(project, kind, content, label) {
       import_domain.default.validate(project);
       if (!["json", "html", "svg"].includes(kind)) throw Error("Format inconnu.");
-      return download("mon-projet-heros." + kind, kind === "json" ? JSON.stringify(project, null, 2) : content, { json: "application/json", html: "text/html", svg: "image/svg+xml" }[kind]);
+      return download(import_domain.default.exportFilename(project, kind, label), kind === "json" ? JSON.stringify(project, null, 2) : content, { json: "application/json", html: "text/html", svg: "image/svg+xml" }[kind]);
     },
     async backup(project, id) {
       import_domain.default.validate(project);

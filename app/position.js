@@ -19,7 +19,7 @@ function normalize(value,context){
   briefIndex:bounded(input.briefIndex,0,19),
   selectedScene,
   ideActive:input.ideActive===''?'':relativeFile(input.ideActive)?input.ideActive:'public/index.php',
-  graphZoom:typeof input.graphZoom==='number'&&Number.isFinite(input.graphZoom)?Math.max(0.35,Math.min(1.5,input.graphZoom)):null
+  graphZoom:typeof input.graphZoom==='number'&&Number.isFinite(input.graphZoom)?Math.max(0.05,Math.min(1.5,input.graphZoom)):null
  };
 }
 function capture(state,context){return normalize(state,context);}

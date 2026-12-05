@@ -55,7 +55,8 @@
  ['D44','controleur','Contrôleur','programmation','Partie qui reçoit une demande, appelle le modèle et choisit la vue à afficher.','La fonction modifier récupère les champs du formulaire et demande au modèle de modifier la tâche.',['controller']],
  ['D45','modele','Modèle','programmation','Partie du programme qui lit et modifie les données sans décider de leur présentation.','modele-json.php sait enregistrer une tâche dans taches.json.',['model','modèle JSON','modèle SQL']],
  ['D46','vue','Vue','programmation','Partie qui présente les informations à la personne qui utilise le site.','vues/liste.php affiche les titres et les boutons des tâches.',['view','affichage']],
- ['D47','get-post','GET et POST','web','Deux méthodes d’envoi d’une demande au serveur. Dans l’atelier, GET sert à afficher une page et POST à envoyer un changement.','Le lien Modifier ouvre le formulaire ; le bouton Enregistrer envoie les champs avec POST.',['méthode HTTP','formulaire','get','post']]
+ ['D47','get-post','GET et POST','web','Deux méthodes d’envoi d’une demande au serveur. Dans l’atelier, GET sert à afficher une page et POST à envoyer un changement.','Le lien Modifier ouvre le formulaire ; le bouton Enregistrer envoie les champs avec POST.',['méthode HTTP','formulaire','get','post']],
+ ['D48','maquette','Maquette','projet','Dessin d’un écran qui organise titres, récit, images et actions avant de coder.','Je prépare l’écran d’accueil sur téléphone puis sur ordinateur.',['écran','prototypage']]
  ];
  const entries=Object.freeze(rows.map(([id,slug,term,category,text,example,aliases])=>Object.freeze({id,slug,term,category,text,example,aliases:Object.freeze(aliases),color:categories[category].color,background:categories[category].background})));
  const definitions=Object.freeze(Object.fromEntries(entries.map(entry=>[entry.id,entry])));
