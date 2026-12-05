@@ -42,9 +42,9 @@
   ));
   var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-  // node_modules/base64-js/index.js
+  // Mobile/node_modules/base64-js/index.js
   var require_base64_js = __commonJS({
-    "node_modules/base64-js/index.js"(exports) {
+    "Mobile/node_modules/base64-js/index.js"(exports) {
       "use strict";
       init_buffer_inject();
       exports.byteLength = byteLength;
@@ -144,9 +144,9 @@
     }
   });
 
-  // node_modules/ieee754/index.js
+  // Mobile/node_modules/ieee754/index.js
   var require_ieee754 = __commonJS({
-    "node_modules/ieee754/index.js"(exports) {
+    "Mobile/node_modules/ieee754/index.js"(exports) {
       init_buffer_inject();
       exports.read = function(buffer, offset, isLE, mLen, nBytes) {
         var e, m;
@@ -228,9 +228,9 @@
     }
   });
 
-  // node_modules/buffer/index.js
+  // Mobile/node_modules/buffer/index.js
   var require_buffer = __commonJS({
-    "node_modules/buffer/index.js"(exports) {
+    "Mobile/node_modules/buffer/index.js"(exports) {
       "use strict";
       init_buffer_inject();
       var base64 = require_base64_js();
@@ -1578,7 +1578,7 @@
         return this;
       };
       var errors = {};
-      function E(sym, getMessage, Base) {
+      function E2(sym, getMessage, Base) {
         errors[sym] = class NodeError extends Base {
           constructor() {
             super();
@@ -1607,7 +1607,7 @@
           }
         };
       }
-      E(
+      E2(
         "ERR_BUFFER_OUT_OF_BOUNDS",
         function(name) {
           if (name) {
@@ -1617,14 +1617,14 @@
         },
         RangeError
       );
-      E(
+      E2(
         "ERR_INVALID_ARG_TYPE",
         function(name, actual) {
           return `The "${name}" argument must be of type number. Received type ${typeof actual}`;
         },
         TypeError
       );
-      E(
+      E2(
         "ERR_OUT_OF_RANGE",
         function(str, range, input) {
           let msg = `The value of "${str}" is out of range.`;
@@ -1821,22 +1821,419 @@
     }
   });
 
-  // src/buffer-inject.mjs
+  // Mobile/src/buffer-inject.mjs
   var import_buffer;
   var init_buffer_inject = __esm({
-    "src/buffer-inject.mjs"() {
+    "Mobile/src/buffer-inject.mjs"() {
       import_buffer = __toESM(require_buffer(), 1);
     }
   });
 
-  // ../Sources/mockup-studio.js
-  var require_mockup_studio = __commonJS({
-    "../Sources/mockup-studio.js"(exports, module) {
+  // Sources/story-data.js
+  var require_story_data = __commonJS({
+    "Sources/story-data.js"(exports, module) {
       init_buffer_inject();
       (function(root, factory) {
-        const api = factory();
-        if (typeof module === "object" && module.exports) module.exports = api;
-        else root.MockupStudio = api;
+        const api2 = factory();
+        if (typeof module === "object") module.exports = api2;
+        else root.StoryData = api2;
+      })(typeof globalThis !== "undefined" ? globalThis : exports, function() {
+        "use strict";
+        const imagePattern = /^data:image\/(png|jpeg|webp|gif);base64,[a-zA-Z0-9+/=]+$/;
+        function validateIllustrations(value) {
+          if (value === void 0) return;
+          if (!value || typeof value !== "object" || Array.isArray(value) || Object.keys(value).length > 200 || JSON.stringify(value).length > 8e6) throw Error("Illustrations de sc\xE8nes invalides ou trop volumineuses.");
+          for (const [id, image] of Object.entries(value)) if (!/^[A-Za-z][A-Za-z0-9_-]{0,24}$/.test(id) || !image || typeof image.src !== "string" || !imagePattern.test(image.src) || typeof image.alt !== "string" || image.alt.length > 1e3) throw Error("Illustration de sc\xE8ne invalide.");
+        }
+        function assetName(id, image) {
+          validateIllustrations({ [id]: image });
+          const type = image.src.slice(11, image.src.indexOf(";"));
+          return "public/media/illustration-" + id + "." + (type === "jpeg" ? "jpg" : type);
+        }
+        function assets(project2) {
+          validateIllustrations(project2.sceneIllustrations);
+          return Object.fromEntries(Object.entries(project2.sceneIllustrations || {}).filter(([id]) => project2.scenes.some((s) => s.id === id)).map(([id, image]) => [assetName(id, image), image]));
+        }
+        function toHistory(project2) {
+          validateIllustrations(project2.sceneIllustrations);
+          const rule = (choice) => Object.fromEntries(["ajout", "besoin"].filter((key) => choice[key]?.trim()).map((key) => [key, choice[key].trim()]));
+          const objets = [...new Set(project2.scenes.flatMap((scene) => scene.choices.flatMap((choice) => Object.values(rule(choice)))))];
+          return { version: 1, titre: project2.submission?.titre || project2.name, depart: project2.scenes.find((scene) => scene.type === "debut")?.id || project2.scenes[0].id, objets, scenes: Object.fromEntries(project2.scenes.map((scene) => [scene.id, { titre: scene.title, texte: scene.text, fin: scene.type === "fin", ...project2.sceneIllustrations?.[scene.id] ? { illustration: { src: assetName(scene.id, project2.sceneIllustrations[scene.id]).slice(7), alt: project2.sceneIllustrations[scene.id].alt } } : {}, choix: Object.fromEntries(scene.choices.map((choice, index) => ["choix" + (index + 1), { label: choice.label, destination: choice.target, effetNarratif: choice.effect, ...rule(choice) }])) }])) };
+        }
+        function notebookImages(doc) {
+          const images = [];
+          function visit(node) {
+            if (node?.type === "image" && imagePattern.test(node.attrs?.src || "")) images.push({ src: node.attrs.src, alt: String(node.attrs.alt || "Illustration de mon r\xE9cit").slice(0, 1e3) });
+            (node?.content || []).forEach(visit);
+          }
+          visit(doc);
+          return images;
+        }
+        return { toHistory, validateIllustrations, notebookImages, assetName, assets };
+      });
+    }
+  });
+
+  // Sources/deadlines.js
+  var require_deadlines = __commonJS({
+    "Sources/deadlines.js"(exports, module) {
+      init_buffer_inject();
+      (function(root, factory) {
+        const api2 = factory();
+        if (typeof module === "object" && module.exports) module.exports = api2;
+        else {
+          root.DeclicDeadlines = api2;
+          root.installDeadlines = api2.installDeadlines;
+          root.refreshDeadlines = api2.refreshDeadlines;
+        }
+      })(typeof globalThis !== "undefined" ? globalThis : exports, function() {
+        "use strict";
+        const kinds = ["exercice", "\xE9tape", "remise", "butoir", "pr\xE9sentation", "essai", "retour professeur"];
+        let installed = false;
+        function validDate(value) {
+          if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+          const [year, month, day] = value.split("-").map(Number);
+          if (year < 1 || month < 1 || month > 12) return false;
+          const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0), days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+          return day >= 1 && day <= days[month - 1];
+        }
+        function todayKey(date = /* @__PURE__ */ new Date()) {
+          const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Brussels", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date), part = (type) => parts.find((value) => value.type === type).value;
+          return part("year") + "-" + part("month") + "-" + part("day");
+        }
+        function tomorrowKey(value) {
+          if (!validDate(value)) return null;
+          let [year, month, day] = value.split("-").map(Number);
+          day++;
+          let result = [year, String(month).padStart(2, "0"), String(day).padStart(2, "0")].join("-");
+          if (!validDate(result)) {
+            day = 1;
+            month++;
+            if (month > 12) {
+              month = 1;
+              year++;
+            }
+            result = String(year).padStart(4, "0") + "-" + String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+          }
+          return validDate(result) ? result : null;
+        }
+        function displayDate(value) {
+          return validDate(value) ? value.slice(8, 10) + "/" + value.slice(5, 7) + "/" + value.slice(0, 4) : "";
+        }
+        function validate(entry) {
+          if (!entry || typeof entry !== "object" || !Number.isSafeInteger(entry.id) || entry.id < 1) throw Error("Cette \xE9ch\xE9ance a besoin d\u2019un identifiant.");
+          if (typeof entry.title !== "string" || !entry.title.trim() || entry.title.trim().length > 160) throw Error("\xC9cris un titre de 1 \xE0 160 caract\xE8res.");
+          if (!validDate(entry.dueDate)) throw Error("Choisis une date de remise r\xE9elle dans le calendrier.");
+          if (!kinds.includes(entry.kind)) throw Error("Choisis un type de rendez-vous ou de remise.");
+          if (typeof entry.note !== "string" || entry.note.length > 2e3) throw Error("La note peut contenir jusqu\u2019\xE0 2 000 caract\xE8res.");
+          if (typeof entry.done !== "boolean") throw Error("Indique si cette \xE9ch\xE9ance est termin\xE9e.");
+          return { id: entry.id, title: entry.title.trim(), dueDate: entry.dueDate, kind: entry.kind, note: entry.note, done: entry.done };
+        }
+        function normalize(value) {
+          if (!Array.isArray(value)) return [];
+          const result = [], ids = /* @__PURE__ */ new Set();
+          for (const entry of value) {
+            if (result.length >= 50) break;
+            try {
+              const item = validate(entry);
+              if (!ids.has(item.id)) {
+                result.push(item);
+                ids.add(item.id);
+              }
+            } catch {
+            }
+          }
+          return result;
+        }
+        function sort(value) {
+          return normalize(value).sort((a, b) => Number(a.done) - Number(b.done) || a.dueDate.localeCompare(b.dueDate) || a.id - b.id);
+        }
+        function label(entry, today = todayKey()) {
+          if (entry?.done) return "Termin\xE9e";
+          if (!validDate(entry?.dueDate)) return "Aucune date renseign\xE9e";
+          if (entry.dueDate === today) return "Aujourd\u2019hui";
+          if (entry.dueDate === tomorrowKey(today)) return "Demain";
+          if (entry.dueDate < today) return "En retard \xB7 " + displayDate(entry.dueDate);
+          return (["pr\xE9sentation", "essai", "retour professeur", "\xE9tape"].includes(entry.kind) ? "Pr\xE9vu le " : "\xC0 remettre le ") + displayDate(entry.dueDate);
+        }
+        function upcoming(value, today = todayKey()) {
+          return sort(value).filter((entry) => !entry.done && entry.dueDate >= today).slice(0, 3);
+        }
+        function escape(value) {
+          return String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
+        }
+        function currentProject() {
+          return typeof project !== "undefined" ? project : null;
+        }
+        function refreshDeadlines() {
+          if (typeof document === "undefined") return;
+          const owner = currentProject(), button = document.querySelector("#deadlineButton"), reminder = document.querySelector("#deadlineReminder");
+          if (button) {
+            button.disabled = !owner;
+            button.title = owner ? "Noter ou modifier mes dates de remise" : "Cr\xE9e un dossier pour noter tes dates de remise";
+          }
+          const items = sort(owner?.deadlines), next = items.find((item) => !item.done), today = todayKey();
+          if (reminder) {
+            reminder.hidden = !next;
+            const text = next ? label(next, today) + " : " + next.title : "";
+            if (reminder.textContent !== text) {
+              reminder.textContent = text;
+              reminder.setAttribute("aria-label", text + " \xB7 Ouvrir mes \xE9ch\xE9ances");
+            }
+            reminder.dataset.state = next ? next.dueDate < today ? "late" : next.dueDate === today ? "today" : "future" : "";
+          }
+          const home = typeof page !== "undefined" && page === "home", old = document.querySelector("#deadlinesHome"), coming = upcoming(items, today);
+          if (!owner || !home || !coming.length) {
+            old?.remove();
+            return;
+          }
+          const content2 = document.querySelector("#content");
+          if (!content2) return;
+          const panel = old || document.createElement("section");
+          panel.id = "deadlinesHome";
+          panel.className = "panel deadlines-home";
+          panel.innerHTML = '<div class="deadlines-home-heading"><h2>Mes prochaines dates</h2><button type="button" id="deadlinesHomeOpen">Voir toutes mes \xE9ch\xE9ances</button></div><ul>' + coming.map((item) => '<li><span class="deadline-kind">' + escape(item.kind) + "</span><strong>" + escape(item.title) + "</strong><span>" + escape(label(item, today)) + "</span></li>").join("") + "</ul><p>Tu notes ici les dates donn\xE9es par ton professeur. Tu peux les modifier si elles changent.</p>";
+          if (!old) {
+            const intro = content2.querySelector(".intro");
+            if (intro) intro.after(panel);
+            else content2.prepend(panel);
+          }
+          panel.querySelector("#deadlinesHomeOpen").onclick = openDialog;
+        }
+        function openDialog() {
+          const owner = currentProject();
+          if (!owner) {
+            if (typeof toast === "function") toast("Cr\xE9e ton dossier pour noter tes dates de remise.");
+            return;
+          }
+          if (typeof api === "function") api("ideHide").catch(() => {
+          });
+          if (typeof ideShowing !== "undefined") ideShowing = false;
+          const body = document.querySelector("#suiteDialogBody"), dialog = document.querySelector("#suiteDialog");
+          if (!body || !dialog) return;
+          body.innerHTML = '<h2>Mes \xE9ch\xE9ances</h2><p>Recopie une date donn\xE9e par ton professeur pour un exercice, une \xE9tape, une remise, un essai, une pr\xE9sentation ou un retour. Tu peux noter une date pass\xE9e ou \xE0 venir et la modifier ensuite. Aucune date n\u2019est choisie pour toi.</p><form id="deadlineForm" class="deadline-form"><h3 id="deadlineFormHeading">Ajouter une date</h3><label for="deadlineTitle">Ce que je dois pr\xE9parer<input id="deadlineTitle" name="title" required maxlength="160" placeholder="Exemple : remettre mon sc\xE9nario"></label><div class="deadline-form-row"><label for="deadlineDate">Date donn\xE9e par le professeur<input id="deadlineDate" name="dueDate" type="date" required></label><label for="deadlineKind">Type<select id="deadlineKind" name="kind"><option value="exercice">Exercice</option><option value="\xE9tape" selected>\xC9tape du projet</option><option value="remise">Remise</option><option value="butoir">Date butoir</option><option value="pr\xE9sentation">Pr\xE9sentation</option><option value="essai">Essai / relecture</option><option value="retour professeur">Retour du professeur</option></select></label></div><label for="deadlineNote">Ma note, si n\xE9cessaire<textarea id="deadlineNote" name="note" rows="2" maxlength="2000" placeholder="Ce que je veux garder en t\xEAte"></textarea></label><div class="toolbar"><button id="deadlineSubmit" type="submit" class="primary">Ajouter l\u2019\xE9ch\xE9ance</button><button id="deadlineCancelEdit" type="button" hidden>Annuler la modification</button></div></form><p id="deadlineStatus" role="status" aria-live="polite"></p><section class="deadline-list-section" aria-labelledby="deadlineListTitle"><h3 id="deadlineListTitle">Les dates de mon dossier</h3><div id="deadlineList"></div></section>';
+          const q = (selector) => body.querySelector(selector);
+          let editingId = null;
+          const alive = () => owner === currentProject() && body.contains(q("#deadlineForm"));
+          const feedback = (text) => {
+            q("#deadlineStatus").textContent = text;
+          };
+          function reset() {
+            editingId = null;
+            q("#deadlineForm").reset();
+            q("#deadlineDate").value = "";
+            q("#deadlineCancelEdit").hidden = true;
+            q("#deadlineSubmit").textContent = "Ajouter l\u2019\xE9ch\xE9ance";
+            q("#deadlineFormHeading").textContent = "Ajouter une date";
+          }
+          function save(items, message) {
+            owner.deadlines = items;
+            if (typeof changed === "function") changed();
+            draw();
+            refreshDeadlines();
+            feedback(message);
+          }
+          function draw() {
+            const items = sort(owner.deadlines), today = todayKey();
+            q("#deadlineList").innerHTML = items.length ? items.map((item) => '<article class="deadline-card ' + (item.done ? "deadline-done" : "") + '" data-deadline-id="' + item.id + '"><div class="deadline-card-heading"><span class="deadline-kind">' + escape(item.kind) + "</span><h4>" + escape(item.title) + '</h4></div><p class="deadline-date" data-state="' + (item.done ? "done" : item.dueDate < today ? "late" : item.dueDate === today ? "today" : "future") + '"><time datetime="' + item.dueDate + '">' + displayDate(item.dueDate) + "</time><strong>" + escape(label(item, today)) + "</strong></p>" + (item.note ? '<p class="deadline-note">' + escape(item.note) + "</p>" : "") + '<div class="toolbar"><button type="button" data-deadline-edit="' + item.id + '" aria-label="Modifier : ' + escape(item.title) + '">Modifier</button><button type="button" data-deadline-toggle="' + item.id + '" aria-label="' + (item.done ? "Rouvrir" : "Terminer") + " : " + escape(item.title) + '">' + (item.done ? "Rouvrir" : "Marquer comme termin\xE9e") + '</button><button type="button" data-deadline-delete="' + item.id + '" class="danger" aria-label="Supprimer : ' + escape(item.title) + '">Supprimer</button></div></article>').join("") : '<p class="deadline-empty">Aucune date not\xE9e. Commence par un titre et la date annonc\xE9e par ton professeur ; tu pourras ajouter les autres ensuite.</p>';
+            q("#deadlineList").querySelectorAll("[data-deadline-edit]").forEach((button) => button.onclick = () => {
+              if (!alive()) return;
+              const item = normalize(owner.deadlines).find((item2) => item2.id === Number(button.dataset.deadlineEdit));
+              if (!item) return;
+              editingId = item.id;
+              q("#deadlineTitle").value = item.title;
+              q("#deadlineDate").value = item.dueDate;
+              q("#deadlineKind").value = item.kind;
+              q("#deadlineNote").value = item.note;
+              q("#deadlineCancelEdit").hidden = false;
+              q("#deadlineSubmit").textContent = "Enregistrer la modification";
+              q("#deadlineFormHeading").textContent = "Modifier une date";
+              feedback("Tu modifies cette \xE9ch\xE9ance. Les autres dates restent conserv\xE9es.");
+              q("#deadlineTitle").focus();
+            });
+            q("#deadlineList").querySelectorAll("[data-deadline-toggle]").forEach((button) => button.onclick = () => {
+              if (!alive()) return;
+              const id = Number(button.dataset.deadlineToggle), items2 = normalize(owner.deadlines).map((item) => item.id === id ? { ...item, done: !item.done } : item);
+              save(items2, "\xC9tat de l\u2019\xE9ch\xE9ance mis \xE0 jour.");
+            });
+            q("#deadlineList").querySelectorAll("[data-deadline-delete]").forEach((button) => button.onclick = () => {
+              if (!alive()) return;
+              const id = Number(button.dataset.deadlineDelete);
+              if (editingId === id) reset();
+              save(normalize(owner.deadlines).filter((item) => item.id !== id), "\xC9ch\xE9ance supprim\xE9e de ce dossier.");
+            });
+          }
+          q("#deadlineCancelEdit").onclick = () => {
+            reset();
+            feedback("Modification annul\xE9e. La date enregistr\xE9e est conserv\xE9e.");
+          };
+          q("#deadlineForm").onsubmit = (event) => {
+            event.preventDefault();
+            if (!alive()) return;
+            try {
+              const items = normalize(owner.deadlines);
+              if (editingId === null && items.length >= 50) throw Error("Tu as d\xE9j\xE0 50 \xE9ch\xE9ances dans ce dossier. Retire une ancienne date pour en ajouter une autre.");
+              const existing = items.find((item2) => item2.id === editingId), id = editingId ?? Math.max(0, ...items.map((item2) => item2.id)) + 1, item = validate({ id, title: q("#deadlineTitle").value, dueDate: q("#deadlineDate").value, kind: q("#deadlineKind").value, note: q("#deadlineNote").value, done: existing?.done || false }), updating = editingId !== null;
+              save(updating ? items.map((entry) => entry.id === id ? item : entry) : [...items, item], updating ? "\xC9ch\xE9ance modifi\xE9e." : "\xC9ch\xE9ance ajout\xE9e \xE0 ton dossier.");
+              reset();
+              q("#deadlineTitle").focus();
+            } catch (error) {
+              feedback(error.message);
+            }
+          };
+          draw();
+          if (!dialog.open) dialog.showModal();
+          q("#deadlineTitle").focus();
+        }
+        function installDeadlines() {
+          if (typeof document === "undefined") return;
+          const actions = document.querySelector(".top-actions");
+          if (!actions) return;
+          if (!document.querySelector("#deadlineButton")) {
+            const button = document.createElement("button");
+            button.id = "deadlineButton";
+            button.type = "button";
+            button.textContent = "Mes \xE9ch\xE9ances";
+            button.onclick = openDialog;
+            actions.append(button);
+          }
+          if (!document.querySelector("#deadlineReminder")) {
+            const reminder = document.createElement("button");
+            reminder.id = "deadlineReminder";
+            reminder.type = "button";
+            reminder.hidden = true;
+            reminder.setAttribute("aria-label", "Ouvrir ma prochaine \xE9ch\xE9ance");
+            reminder.onclick = openDialog;
+            document.querySelector(".topbar")?.append(reminder);
+          }
+          if (!installed) {
+            window.addEventListener("focus", refreshDeadlines);
+            window.setInterval(refreshDeadlines, 6e4);
+            installed = true;
+          }
+          refreshDeadlines();
+        }
+        return { validDate, todayKey, tomorrowKey, displayDate, validate, normalize, sort, label, upcoming, installDeadlines, refreshDeadlines };
+      });
+    }
+  });
+
+  // Sources/brief-life.js
+  var require_brief_life = __commonJS({
+    "Sources/brief-life.js"(exports, module) {
+      init_buffer_inject();
+      (function(root, factory) {
+        const api2 = factory(typeof module === "object" ? require_domain() : root.Heros);
+        if (typeof module === "object") module.exports = api2;
+        else root.BriefLife = api2;
+      })(typeof globalThis !== "undefined" ? globalThis : exports, function(D3) {
+        "use strict";
+        const esc = D3.escape;
+        function validate(history) {
+          if (!Array.isArray(history) || history.length > 100 || JSON.stringify(history).length > 16e6) throw Error("Le journal est limit\xE9 \xE0 100 versions et 16 Mo. Exporte tes versions pour les archiver.");
+          for (const item of history) {
+            if (!item || typeof item.title !== "string" || !item.title.trim() || item.title.length > 120 || typeof item.note !== "string" || item.note.length > 3e3 || typeof item.next !== "string" || item.next.length > 3e3 || typeof item.at !== "string" || !Number.isFinite(Date.parse(item.at)) || !item.fields || typeof item.fields !== "object" || Array.isArray(item.fields)) throw Error("Version de cahier invalide.");
+            for (const [key] of D3.fields) if (typeof item.fields[key] !== "string" || item.fields[key].length > 1e5) throw Error("Rubrique de version invalide.");
+            if (!Array.isArray(item.dates) || item.dates.length > 50) throw Error("Dates de version invalides.");
+            const dates = typeof module === "object" ? require_deadlines() : globalThis.DeclicDeadlines;
+            for (const value of item.dates) dates.validate(value);
+            if (!Array.isArray(item.changed) || item.changed.length > 20 || item.changed.some((key) => !D3.fields.some((f) => f[0] === key))) throw Error("Liste de rubriques modifi\xE9es invalide.");
+          }
+          return history;
+        }
+        function capture(project2, title, note, next, at = (/* @__PURE__ */ new Date()).toISOString()) {
+          const history = project2.briefHistory || [];
+          validate(history);
+          const fields = Object.fromEntries(D3.fields.map(([key]) => [key, D3.resolvedField(project2, key)]));
+          const previous = history.at(-1), changed2 = D3.fields.filter(([key]) => fields[key] !== previous?.fields[key]).map(([key]) => key);
+          const item = { title: title.trim(), note: note.trim(), next: next.trim(), at, fields, dates: JSON.parse(JSON.stringify(project2.deadlines || [])), changed: changed2 };
+          const result = [...history, item];
+          validate(result);
+          return result;
+        }
+        function date(value) {
+          return new Date(value).toLocaleString("fr-BE", { timeZone: "Europe/Brussels" });
+        }
+        function datesHTML(dates) {
+          return dates?.length ? "<ul>" + dates.map((d) => "<li>" + esc(d.dueDate) + " \u2014 " + esc(d.kind) + " : " + esc(d.title) + (d.done ? " (termin\xE9)" : "") + (d.note ? " \xB7 " + esc(d.note) : "") + "</li>").join("") + "</ul>" : "<p>Aucune date encore annonc\xE9e ou renseign\xE9e.</p>";
+        }
+        function html(project2) {
+          const history = project2.briefHistory || [];
+          return "<section><h2>Mon cahier au fil de l\u2019ann\xE9e</h2><h3>Mes dates de projet actuelles</h3>" + datesHTML(project2.deadlines) + "<p>Les dates de projet sont saisies d\u2019apr\xE8s les annonces du professeur. Les dates de r\xE9vision ci-dessous indiquent quand une version du cahier a \xE9t\xE9 conserv\xE9e.</p>" + history.map((v, i2) => "<article><h3>Version " + (i2 + 1) + " \u2014 " + esc(v.title) + "</h3><p>" + esc(date(v.at)) + "</p><p><strong>Ce que j\u2019ai appris ou chang\xE9 :</strong><br>" + esc(v.note || "Non pr\xE9cis\xE9.") + "</p><p><strong>Ma prochaine action :</strong><br>" + esc(v.next || "\xC0 pr\xE9ciser.") + "</p><p>Rubriques enrichies : " + esc((v.changed || []).map((k) => D3.fields.find((f) => f[0] === k)?.[1] || k).join(" ; ") || "R\xE9flexion ou point de suivi sans changement de rubrique.") + "</p></article>").join("") + "</section>";
+        }
+        function versionDocument(project2, index) {
+          const v = project2.briefHistory[index];
+          return '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(v.title) + "</title><style>body{font:18px/1.7 system-ui;max-width:900px;margin:auto;padding:24px;color:#18334a}p{white-space:pre-wrap;overflow-wrap:anywhere}section{border-top:1px solid #c8d6e2;margin:25px 0}</style><h1>" + esc(project2.name) + " \u2014 " + esc(v.title) + "</h1><p>Version conserv\xE9e le " + esc(date(v.at)) + "</p><p>" + esc(v.note) + "</p><p>Prochaine action : " + esc(v.next) + "</p><h2>Dates connues lors de cette version</h2>" + datesHTML(v.dates) + D3.fields.map(([key, title]) => "<section><h2>" + esc(title) + "</h2><p>" + esc(v.fields[key] || "\xC0 pr\xE9ciser \xE0 cette \xE9tape.") + "</p></section>").join("") + "</html>";
+        }
+        return { validate, capture, html, datesHTML, versionDocument };
+      });
+      if (typeof document !== "undefined") {
+        document.querySelector("#suiteDialog")?.addEventListener("close", () => {
+          const dates = document.querySelector("#lifeDatesList");
+          if (dates && project) dates.innerHTML = BriefLife.datesHTML(project.deadlines);
+        });
+        window.installBriefLife = function() {
+          if (!project || document.querySelector("#briefLifeOpen")) return;
+          const bar = document.createElement("div");
+          bar.className = "toolbar";
+          bar.innerHTML = '<button id="briefLifeOpen">Mon cahier au fil de l\u2019ann\xE9e</button><button id="briefLifeDates">Noter les dates donn\xE9es par mon professeur</button>';
+          content.prepend(bar);
+          bar.querySelector("#briefLifeOpen").onclick = renderBriefLife;
+          bar.querySelector("#briefLifeDates").onclick = () => document.querySelector("#deadlineButton").click();
+        };
+        window.renderBriefLife = function() {
+          const owner = project;
+          if (!owner) return;
+          api("ideHide").catch(() => {
+          });
+          ideShowing = false;
+          const history = owner.briefHistory || [], draft = owner.briefReflection || { title: "", note: "", next: "" };
+          content.innerHTML = '<section class="first-heading"><span aria-hidden="true">\u{1F331}</span><div><h1>Mon cahier grandit avec mon projet</h1><p>Tu peux modifier toutes tes intentions pendant l\u2019ann\xE9e. Garde une version aux moments utiles, explique tes d\xE9cisions et choisis ta prochaine action.</p></div></section><div class="toolbar"><button id="lifeReturn">Continuer mon cahier guid\xE9</button><button id="lifeDetailed">\xC9toffer les rubriques d\xE9taill\xE9es</button><button id="lifeDates">Noter ou modifier une date annonc\xE9e</button></div><section class="panel"><h2>Mes dates de projet</h2><div id="lifeDatesList">' + BriefLife.datesHTML(owner.deadlines) + '</div><p>Aucune date butoir n\u2019est invent\xE9e. Recopie la date et la consigne donn\xE9es par ton professeur ; une date de r\xE9vision du cahier reste une information diff\xE9rente.</p></section><section class="panel"><h2>Ce que je peux pr\xE9ciser apr\xE8s un apprentissage</h2><div class="first-path">' + [["HTML", "maquettes", "Quels contenus et quelles pages ?"], ["CSS", "responsive", "Comment adapter la lecture aux \xE9crans ?"], ["JavaScript", "mecaniques", "Quelles actions et quelles r\xE9actions ?"], ["PHP / JSON", "donnees", "Que garder et comment le ranger ?"], ["Essais", "tests", "Qu\u2019ai-je test\xE9 et corrig\xE9 ?"]].map(([title, key, help]) => '<button data-life-field="' + key + '"><strong>' + title + "</strong><br>" + help + "</button>").join("") + '</div><p>Tu choisis la rubrique utile \xE0 ce que tu viens d\u2019apprendre. Une nouvelle notion ne rend pas ton premier brouillon faux : elle permet de le pr\xE9ciser.</p></section><section class="panel"><h2>Garder une version de mon cahier</h2><form id="lifeForm"><label>Nom du point d\u2019\xE9tape<input id="lifeTitle" maxlength="120" required placeholder="Exemple : mes premiers \xE9crans HTML" value="' + E(draft.title) + '"></label><label>Ce que j\u2019ai appris, pr\xE9cis\xE9 ou chang\xE9, et pourquoi<textarea id="lifeNote" rows="3" maxlength="3000">' + E(draft.note) + '</textarea></label><label>Ma prochaine petite action<textarea id="lifeNext" rows="2" maxlength="3000">' + E(draft.next) + '</textarea></label><button class="primary">Conserver cette version dat\xE9e</button></form><p id="lifeStatus" role="status">Le cahier courant reste modifiable. Une version conserv\xE9e garde ses r\xE9ponses et les dates connues \xE0 ce moment-l\xE0. Garde des versions aux \xE9tapes utiles plut\xF4t qu\u2019\xE0 chaque frappe.</p></section><section class="panel"><h2>Mon cheminement</h2><div id="lifeHistory">' + (history.length ? history.map((v, i2) => '<article class="life-version"><h3>' + E(v.title) + "</h3><p>" + E(new Date(v.at).toLocaleString("fr-BE", { timeZone: "Europe/Brussels" })) + "</p><p>" + E(v.note) + "</p><p>Prochaine action : " + E(v.next) + '</p><button data-life-version="' + i2 + '">Enregistrer cette version du cahier (HTML)</button></article>').reverse().join("") : "<p>Ta premi\xE8re version appara\xEEtra ici. Tu peux conserver ton id\xE9e de d\xE9part, puis revenir apr\xE8s un apprentissage, une relecture ou un retour du professeur.</p>") + '</div><button id="lifeExport">Enregistrer mon cahier actuel avec son suivi (HTML)</button></section>';
+          $("#lifeReturn").onclick = () => {
+            window.fullBriefMode = false;
+            navigate("brief");
+          };
+          $("#lifeDetailed").onclick = () => {
+            window.fullBriefMode = true;
+            navigate("brief");
+          };
+          $("#lifeDates").onclick = () => $("#deadlineButton").click();
+          content.querySelectorAll("[data-life-field]").forEach((button) => button.onclick = () => {
+            briefIndex = D.fields.findIndex((f) => f[0] === button.dataset.lifeField);
+            window.fullBriefMode = true;
+            navigate("brief");
+          });
+          for (const name of ["title", "note", "next"]) $("#life" + name[0].toUpperCase() + name.slice(1)).oninput = () => {
+            owner.briefReflection = { title: $("#lifeTitle").value, note: $("#lifeNote").value, next: $("#lifeNext").value };
+            changed();
+          };
+          $("#lifeForm").onsubmit = (event) => {
+            event.preventDefault();
+            try {
+              owner.briefHistory = BriefLife.capture(owner, $("#lifeTitle").value, $("#lifeNote").value, $("#lifeNext").value);
+              owner.briefReflection = { title: "", note: "", next: "" };
+              changed();
+              renderBriefLife();
+              $("#lifeStatus").textContent = "Version dat\xE9e conserv\xE9e. Tu peux continuer \xE0 enrichir ton cahier ; cette version restera consultable et exportable.";
+            } catch (error) {
+              $("#lifeStatus").textContent = error.message;
+            }
+          };
+          content.querySelectorAll("[data-life-version]").forEach((button) => button.onclick = () => safeExport("html", BriefLife.versionDocument(owner, Number(button.dataset.lifeVersion))));
+          $("#lifeExport").onclick = () => safeExport("html", reportHTML(owner));
+        };
+      }
+    }
+  });
+
+  // Sources/mockup-studio.js
+  var require_mockup_studio = __commonJS({
+    "Sources/mockup-studio.js"(exports, module) {
+      init_buffer_inject();
+      (function(root, factory) {
+        const api2 = factory();
+        if (typeof module === "object" && module.exports) module.exports = api2;
+        else root.MockupStudio = api2;
       })(typeof globalThis !== "undefined" ? globalThis : exports, function() {
         "use strict";
         const BLOCKS = ["titre", "media", "recit", "choix", "inventaire", "sauvegarde"];
@@ -1852,25 +2249,25 @@
         function safeImage(src) {
           return typeof src === "string" && src.length <= Math.ceil(MAX_IMAGE_BYTES * 4 / 3) + 100 && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(src);
         }
-        function firstImage(project) {
+        function firstImage(project2) {
           let result = null;
           function walk(node) {
             if (result || !node || typeof node !== "object") return;
             if (node.type === "image" && safeImage(node.attrs?.src)) result = { src: node.attrs.src, alt: String(node.attrs.alt || "") };
             for (const child of node.content || []) walk(child);
           }
-          walk(project.notebook?.doc);
+          walk(project2.notebook?.doc);
           return result;
         }
-        function sceneFor(project, kind, id) {
-          const scenes = project.scenes || [];
+        function sceneFor(project2, kind, id) {
+          const scenes = project2.scenes || [];
           return scenes.find((scene) => scene.id === id) || scenes.find((scene) => kind === "fin" ? scene.type === "fin" : kind === "accueil" ? scene.type === "debut" : scene.type !== "fin") || scenes[0] || { id: "", title: "Une sc\xE8ne \xE0 \xE9crire", text: "", choices: [] };
         }
-        function createScreen(project, kind, format) {
-          return { id: kind + "-" + format, kind, format, title: KINDS[kind] + " \u2014 " + FORMATS[format].toLowerCase(), sceneId: sceneFor(project, kind).id, order: [...BLOCKS], texts: {}, image: null, notes: "" };
+        function createScreen(project2, kind, format) {
+          return { id: kind + "-" + format, kind, format, title: KINDS[kind] + " \u2014 " + FORMATS[format].toLowerCase(), sceneId: sceneFor(project2, kind).id, order: [...BLOCKS], texts: {}, image: null, notes: "" };
         }
-        function create(project) {
-          return { version: 1, active: "accueil-mobile", screens: Object.keys(KINDS).flatMap((kind) => Object.keys(FORMATS).map((format) => createScreen(project, kind, format))) };
+        function create(project2) {
+          return { version: 1, active: "accueil-mobile", screens: Object.keys(KINDS).flatMap((kind) => Object.keys(FORMATS).map((format) => createScreen(project2, kind, format))) };
         }
         function validate(state) {
           if (!state || Array.isArray(state) || state.version !== 1 || typeof state.active !== "string" || !Array.isArray(state.screens) || state.screens.length < 1 || state.screens.length > 6) throw Error("Les maquettes ne sont pas dans un format reconnu.");
@@ -1886,10 +2283,10 @@
           if (!ids.has(state.active)) throw Error("La maquette s\xE9lectionn\xE9e est introuvable.");
           return clone(state);
         }
-        function normalize(project, state = project.mockups) {
-          if (state === void 0 || state === null) return create(project);
+        function normalize(project2, state = project2.mockups) {
+          if (state === void 0 || state === null) return create(project2);
           const result = validate(state);
-          for (const kind of Object.keys(KINDS)) for (const format of Object.keys(FORMATS)) if (!result.screens.some((screen) => screen.id === kind + "-" + format)) result.screens.push(createScreen(project, kind, format));
+          for (const kind of Object.keys(KINDS)) for (const format of Object.keys(FORMATS)) if (!result.screens.some((screen) => screen.id === kind + "-" + format)) result.screens.push(createScreen(project2, kind, format));
           return result;
         }
         function moveBlock(order, id, destination) {
@@ -1901,17 +2298,17 @@
           next.splice(target, 0, id);
           return next;
         }
-        function projectScreen(project, screen) {
-          const scene = sceneFor(project, screen.kind, screen.sceneId);
+        function projectScreen(project2, screen) {
+          const scene = sceneFor(project2, screen.kind, screen.sceneId);
           const defaults = {
-            titre: screen.kind === "accueil" ? project.name || "Mon aventure" : scene.title,
-            recit: screen.kind === "accueil" ? project.fields?.pitch || scene.text || "Pr\xE9sente le personnage, son but et le premier probl\xE8me." : scene.text || "\xC9cris ici le passage que le joueur d\xE9couvrira.",
+            titre: screen.kind === "accueil" ? project2.name || "Mon aventure" : scene.title,
+            recit: screen.kind === "accueil" ? project2.fields?.pitch || scene.text || "Pr\xE9sente le personnage, son but et le premier probl\xE8me." : scene.text || "\xC9cris ici le passage que le joueur d\xE9couvrira.",
             choix: screen.kind === "accueil" ? "Ton pr\xE9nom\nCommencer l\u2019aventure\nReprendre ma partie" : screen.kind === "fin" ? "Recommencer\nRetour \xE0 l\u2019accueil" : (scene.choices || []).map((choice) => choice.label || "Un choix \xE0 nommer").join("\n") || "Ajoute les choix dans ton logigramme.",
             inventaire: screen.kind === "accueil" ? "Une nouvelle aventure commence avec un sac vide." : screen.kind === "fin" ? "Montrer les objets conserv\xE9s et un court bilan du parcours." : "Le pr\xE9nom du joueur \xB7 les objets d\xE9j\xE0 obtenus",
             sauvegarde: screen.kind === "accueil" ? "Indiquer comment reprendre une partie." : screen.kind === "fin" ? "Retour \xE0 l\u2019accueil" : "Sauvegarder ma partie\nRetour \xE0 l\u2019accueil"
           };
           const text = Object.fromEntries(TEXT_KEYS.map((key) => [key, own(screen.texts, key) ? screen.texts[key] : String(defaults[key] || "")]));
-          return { id: screen.id, kind: screen.kind, format: screen.format, title: screen.title, sceneId: scene.id, order: [...screen.order], text, image: screen.image || (screen.kind === "accueil" ? firstImage(project) : null), notes: screen.notes };
+          return { id: screen.id, kind: screen.kind, format: screen.format, title: screen.title, sceneId: scene.id, order: [...screen.order], text, image: screen.image || (screen.kind === "accueil" ? firstImage(project2) : null), notes: screen.notes };
         }
         function excerpt(text, length = 1e3) {
           return text.length > length ? text.slice(0, length).trimEnd() + "\u2026" : text;
@@ -1924,8 +2321,8 @@
           if (key === "sauvegarde") return '<p class="mockup-preview-links">' + text.replace(/\n/g, "<br>") + "</p>";
           return "<p>" + text.replace(/\n/g, "<br>") + "</p>";
         }
-        function screenMarkup(project, screen) {
-          const data = projectScreen(project, screen);
+        function screenMarkup(project2, screen) {
+          const data = projectScreen(project2, screen);
           return '<div class="mockup-page" data-format="' + data.format + '" aria-label="Maquette ' + esc(KINDS[data.kind]) + " " + esc(FORMATS[data.format]) + '">' + data.order.map((key) => '<section class="mockup-preview-block" data-zone="' + key + '"><span class="mockup-zone-name">' + LABELS[key] + "</span>" + blockMarkup(data, key) + "</section>").join("") + "</div>";
         }
         function wrap(text, max2) {
@@ -1955,8 +2352,8 @@
           }
           return lines;
         }
-        function layout(project, screen) {
-          const data = projectScreen(project, screen), width = data.format === "mobile" ? 360 : 960, pad = 20, gap = 14, full = width - pad * 2, half = (full - gap) / 2;
+        function layout(project2, screen) {
+          const data = projectScreen(project2, screen), width = data.format === "mobile" ? 360 : 960, pad = 20, gap = 14, full = width - pad * 2, half = (full - gap) / 2;
           const entries2 = [];
           let y = 84, row = null;
           for (const key of data.order) {
@@ -1984,8 +2381,8 @@
           if (row) y = row.y + row.h + gap;
           return { data, width, height: y + 20, entries: entries2 };
         }
-        function exportSvg(project, screen) {
-          const drawing = layout(project, screen);
+        function exportSvg(project2, screen) {
+          const drawing = layout(project2, screen);
           const body = drawing.entries.map((entry) => {
             const { key, x: x2, y, w, h, lines, lineHeight, fontSize } = entry;
             let result = '<rect x="' + x2 + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" fill="white" stroke="#9ab1c5"/><text x="' + (x2 + 14) + '" y="' + (y + 23) + '" fill="#4c6579" font-size="12">' + LABELS[key] + "</text>";
@@ -1998,12 +2395,12 @@
           }).join("");
           return '<svg xmlns="http://www.w3.org/2000/svg" width="' + drawing.width + '" height="' + drawing.height + '" viewBox="0 0 ' + drawing.width + " " + drawing.height + '" role="img" aria-label="' + esc(drawing.data.title) + '"><title>' + esc(drawing.data.title) + '</title><rect width="100%" height="100%" fill="#eef3f8"/><g font-family="Segoe UI,Arial,sans-serif"><text x="20" y="30" font-size="18" font-weight="bold" fill="#18334a">' + esc(excerpt(drawing.data.title, 70)) + '</text><text x="20" y="55" font-size="13" fill="#4c6579">' + esc(KINDS[drawing.data.kind] + " \xB7 " + FORMATS[drawing.data.format] + " \xB7 " + drawing.width + " px") + "</text>" + body + "</g></svg>";
         }
-        function exportHTML(project) {
-          const state = normalize(project);
-          return '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maquettes \u2014 ' + esc(project.name) + '</title><style>body{font:16px/1.6 "Segoe UI",sans-serif;color:#18334a;background:#eef3f8;margin:2rem}main{max-width:1000px;margin:auto}article{margin:2rem 0;padding:1.5rem;background:white;border:1px solid #9ab1c5}img{max-width:100%;height:auto}.mockup-page{max-width:360px;background:#eef3f8;padding:16px}.mockup-page[data-format=wide]{max-width:960px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.mockup-preview-block{background:white;border:1px solid #9ab1c5;border-radius:8px;padding:14px;margin:12px 0;overflow-wrap:anywhere;min-width:0}.mockup-preview-block[data-zone=titre],.mockup-preview-block[data-zone=media]{grid-column:1/-1}.mockup-zone-name{font-size:12px;color:#4c6579}.mockup-preview-choice{border:1px solid #174d7a;padding:10px;margin:8px 0}.mockup-media-placeholder{background:#e5eef6;padding:20px;text-align:center}.notes{white-space:pre-wrap}@media(max-width:600px){body{margin:1rem}.mockup-page[data-format=wide]{grid-template-columns:1fr}article{padding:.8rem}}</style><main><h1>Les \xE9crans de ' + esc(project.name) + "</h1><p>Ces maquettes montrent l\u2019organisation pr\xE9vue. Les textes personnalis\xE9s appartiennent aux maquettes et ne remplacent pas les sc\xE8nes du r\xE9cit.</p>" + state.screens.map((screen) => "<article><h2>" + esc(screen.title) + "</h2><p>" + esc(KINDS[screen.kind] + " \xB7 " + FORMATS[screen.format]) + "</p>" + screenMarkup(project, screen) + '<h3>Mes d\xE9cisions</h3><p class="notes">' + esc(screen.notes || "Notes \xE0 compl\xE9ter.") + "</p></article>").join("") + "</main></html>";
+        function exportHTML(project2) {
+          const state = normalize(project2);
+          return '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maquettes \u2014 ' + esc(project2.name) + '</title><style>body{font:16px/1.6 "Segoe UI",sans-serif;color:#18334a;background:#eef3f8;margin:2rem}main{max-width:1000px;margin:auto}article{margin:2rem 0;padding:1.5rem;background:white;border:1px solid #9ab1c5}img{max-width:100%;height:auto}.mockup-page{max-width:360px;background:#eef3f8;padding:16px}.mockup-page[data-format=wide]{max-width:960px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.mockup-preview-block{background:white;border:1px solid #9ab1c5;border-radius:8px;padding:14px;margin:12px 0;overflow-wrap:anywhere;min-width:0}.mockup-preview-block[data-zone=titre],.mockup-preview-block[data-zone=media]{grid-column:1/-1}.mockup-zone-name{font-size:12px;color:#4c6579}.mockup-preview-choice{border:1px solid #174d7a;padding:10px;margin:8px 0}.mockup-media-placeholder{background:#e5eef6;padding:20px;text-align:center}.notes{white-space:pre-wrap}@media(max-width:600px){body{margin:1rem}.mockup-page[data-format=wide]{grid-template-columns:1fr}article{padding:.8rem}}</style><main><h1>Les \xE9crans de ' + esc(project2.name) + "</h1><p>Ces maquettes montrent l\u2019organisation pr\xE9vue. Les textes personnalis\xE9s appartiennent aux maquettes et ne remplacent pas les sc\xE8nes du r\xE9cit.</p>" + state.screens.map((screen) => "<article><h2>" + esc(screen.title) + "</h2><p>" + esc(KINDS[screen.kind] + " \xB7 " + FORMATS[screen.format]) + "</p>" + screenMarkup(project2, screen) + '<h3>Mes d\xE9cisions</h3><p class="notes">' + esc(screen.notes || "Notes \xE0 compl\xE9ter.") + "</p></article>").join("") + "</main></html>";
         }
-        async function pngBytes(project, screen) {
-          const drawing = layout(project, screen), scale = 2;
+        async function pngBytes(project2, screen) {
+          const drawing = layout(project2, screen), scale = 2;
           const canvas = document.createElement("canvas");
           canvas.width = drawing.width * scale;
           canvas.height = drawing.height * scale;
@@ -2055,8 +2452,8 @@
           if (!blob) throw Error("L\u2019image n\u2019a pas pu \xEAtre cr\xE9\xE9e. Essaie l\u2019export SVG.");
           return new Uint8Array(await blob.arrayBuffer());
         }
-        function fileName(project, screen, extension) {
-          const slug2 = String(project.name || "mon-projet").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70) || "mon-projet";
+        function fileName(project2, screen, extension) {
+          const slug2 = String(project2.name || "mon-projet").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70) || "mon-projet";
           return slug2 + "-maquette-" + screen.id + "." + extension;
         }
         async function deliver(options, file) {
@@ -2069,14 +2466,14 @@
           return file.name;
         }
         function render(options) {
-          const { project, container } = options;
-          if (!project || !container) throw Error("Choisis un dossier pour cr\xE9er tes maquettes.");
-          const wasEmpty = project.mockups === void 0, owner = String(++renderSerial);
+          const { project: project2, container } = options;
+          if (!project2 || !container) throw Error("Choisis un dossier pour cr\xE9er tes maquettes.");
+          const wasEmpty = project2.mockups === void 0, owner = String(++renderSerial);
           container.dataset.mockupStudioOwner = owner;
           const isCurrent = () => container.dataset.mockupStudioOwner === owner && !!container.querySelector(".mockup-studio");
-          let state = normalize(project), selected = "recit", dragging = null;
+          let state = normalize(project2), selected = "recit", dragging = null;
           function save() {
-            project.mockups = clone(state);
+            project2.mockups = clone(state);
             options.onChange?.();
           }
           function active() {
@@ -2090,20 +2487,20 @@
             }
           }
           function updatePreview() {
-            container.querySelector("#mockupPreview").innerHTML = screenMarkup(project, active());
+            container.querySelector("#mockupPreview").innerHTML = screenMarkup(project2, active());
           }
           function draw() {
-            const screen = active(), projection = projectScreen(project, screen);
-            container.innerHTML = '<div class="mockup-studio"><span class="pill">Pr\xE9parer les \xE9crans de ton aventure</span><h1>Compose l\u2019\xE9cran avant de le coder.</h1><p class="lead">Place ton r\xE9cit, tes images et les actions dans l\u2019ordre o\xF9 le joueur en a besoin. Tout se pr\xE9pare ici et reste dans ton dossier.</p><details class="mockup-definition"><summary><span>D48</span> \xB7 Qu\u2019est-ce qu\u2019une maquette ?</summary><p>Une maquette est un dessin d\u2019\xE9cran. Elle aide \xE0 organiser les titres, le r\xE9cit, les images et les actions avant de programmer leur fonctionnement.</p><p><strong>Q48.</strong> Quelle information et quelle action le joueur doit-il trouver en premier sur cet \xE9cran ?</p></details><ol class="mockup-route"><li>Choisis un \xE9cran.</li><li>Agence ses zones.</li><li>Explique puis emporte tes d\xE9cisions.</li></ol><div class="mockup-screen-tools"><div role="group" aria-label="\xC9cran \xE0 pr\xE9parer">' + Object.keys(KINDS).map((kind) => '<button type="button" data-mock-kind="' + kind + '" aria-pressed="' + (screen.kind === kind) + '" class="' + (screen.kind === kind ? "active" : "") + '">' + KINDS[kind] + "</button>").join("") + '</div><label>Format<select id="mockFormat"><option value="mobile" ' + (screen.format === "mobile" ? "selected" : "") + '>T\xE9l\xE9phone \xB7 360 pixels</option><option value="wide" ' + (screen.format === "wide" ? "selected" : "") + '>Ordinateur \xB7 960 pixels</option></select></label></div><div class="mockup-workspace"><section class="mockup-controls panel" aria-label="R\xE9glages de ma maquette"><h2>1. Choisir et agencer</h2><label>Nom de cette maquette<input id="mockTitle" maxlength="160" value="' + esc(screen.title) + '"></label><p class="field-help">Ce nom sert \xE0 retrouver ton dessin. Il ne change pas le titre de ton histoire.</p><label>Sc\xE8ne dont je reprends le contenu<select id="mockScene">' + (project.scenes || []).map((scene) => '<option value="' + esc(scene.id) + '" ' + (scene.id === projection.sceneId ? "selected" : "") + ">" + esc(scene.id + " \u2014 " + scene.title) + "</option>").join("") + '</select></label><p class="field-help">Les textes viennent de ton projet. Tu peux essayer une autre disposition sans changer le r\xE9cit.</p><h3>Mes zones, dans l\u2019ordre de lecture</h3><p class="field-help">Glisse une zone ou utilise Monter et Descendre. Sur une zone s\xE9lectionn\xE9e, Alt + \u2191 / \u2193 fonctionne aussi.</p><ol id="mockupZones" class="mockup-zones">' + screen.order.map((key, index) => '<li draggable="true" data-mock-zone="' + key + '" class="' + (key === selected ? "selected" : "") + '"><button type="button" class="mockup-zone-select" draggable="true" data-mock-edit="' + key + '" aria-pressed="' + (key === selected) + '"><span aria-hidden="true">\u283F</span> ' + LABELS[key] + '</button><div class="mockup-move"><button type="button" data-mock-up="' + key + '" aria-label="Monter ' + LABELS[key] + '" ' + (index === 0 ? "disabled" : "") + '>\u2191</button><button type="button" data-mock-down="' + key + '" aria-label="Descendre ' + LABELS[key] + '" ' + (index === screen.order.length - 1 ? "disabled" : "") + ">\u2193</button></div></li>").join("") + '</ol><div id="mockupBlockEditor"></div></section><section class="mockup-preview-area" aria-label="Pr\xE9visualisation de ma maquette"><div class="mockup-preview-head"><h2>2. Lire comme le joueur</h2><p>Un dessin pour pr\xE9parer la disposition. Les boutons du jeu seront programm\xE9s dans le studio.</p></div><div class="mockup-preview-scroll"><div id="mockupPreview">' + screenMarkup(project, screen) + '</div></div></section></div><section class="panel mockup-conclusion"><h2>3. Garder mes d\xE9cisions</h2><label>Mes d\xE9cisions et mes sources d\u2019images<textarea id="mockupNotes" rows="3" maxlength="10000" placeholder="Pourquoi cet ordre ? Que verra le joueur en premier ? Si tu ajoutes une image : auteur, source et licence.">' + esc(screen.notes) + '</textarea></label><div class="toolbar"><button type="button" class="primary" id="mockupPNG">Exporter cette maquette en PNG</button><button type="button" id="mockupSVG">Exporter en SVG</button><button type="button" id="mockupHTML">Exporter mes six \xE9crans en HTML</button><button type="button" id="mockBrief">D\xE9crire mes \xE9crans dans le cahier</button></div><p class="field-help">Tes six variantes sont enregistr\xE9es avec le dossier et le ZIP complet. Les exports sont utiles pour montrer tes \xE9crans dans une remise Teams.</p><p id="mockupStatus" role="status" aria-live="polite"></p></section></div>';
+            const screen = active(), projection = projectScreen(project2, screen);
+            container.innerHTML = '<div class="mockup-studio"><span class="pill">Pr\xE9parer les \xE9crans de ton aventure</span><h1>Compose l\u2019\xE9cran avant de le coder.</h1><p class="lead">Place ton r\xE9cit, tes images et les actions dans l\u2019ordre o\xF9 le joueur en a besoin. Tout se pr\xE9pare ici et reste dans ton dossier.</p><details class="mockup-definition"><summary><span>D48</span> \xB7 Qu\u2019est-ce qu\u2019une maquette ?</summary><p>Une maquette est un dessin d\u2019\xE9cran. Elle aide \xE0 organiser les titres, le r\xE9cit, les images et les actions avant de programmer leur fonctionnement.</p><p><strong>Q48.</strong> Quelle information et quelle action le joueur doit-il trouver en premier sur cet \xE9cran ?</p></details><ol class="mockup-route"><li>Choisis un \xE9cran.</li><li>Agence ses zones.</li><li>Explique puis emporte tes d\xE9cisions.</li></ol><div class="mockup-screen-tools"><div role="group" aria-label="\xC9cran \xE0 pr\xE9parer">' + Object.keys(KINDS).map((kind) => '<button type="button" data-mock-kind="' + kind + '" aria-pressed="' + (screen.kind === kind) + '" class="' + (screen.kind === kind ? "active" : "") + '">' + KINDS[kind] + "</button>").join("") + '</div><label>Format<select id="mockFormat"><option value="mobile" ' + (screen.format === "mobile" ? "selected" : "") + '>T\xE9l\xE9phone \xB7 360 pixels</option><option value="wide" ' + (screen.format === "wide" ? "selected" : "") + '>Ordinateur \xB7 960 pixels</option></select></label></div><div class="mockup-workspace"><section class="mockup-controls panel" aria-label="R\xE9glages de ma maquette"><h2>1. Choisir et agencer</h2><label>Nom de cette maquette<input id="mockTitle" maxlength="160" value="' + esc(screen.title) + '"></label><p class="field-help">Ce nom sert \xE0 retrouver ton dessin. Il ne change pas le titre de ton histoire.</p><label>Sc\xE8ne dont je reprends le contenu<select id="mockScene">' + (project2.scenes || []).map((scene) => '<option value="' + esc(scene.id) + '" ' + (scene.id === projection.sceneId ? "selected" : "") + ">" + esc(scene.id + " \u2014 " + scene.title) + "</option>").join("") + '</select></label><p class="field-help">Les textes viennent de ton projet. Tu peux essayer une autre disposition sans changer le r\xE9cit.</p><h3>Mes zones, dans l\u2019ordre de lecture</h3><p class="field-help">Glisse une zone ou utilise Monter et Descendre. Sur une zone s\xE9lectionn\xE9e, Alt + \u2191 / \u2193 fonctionne aussi.</p><ol id="mockupZones" class="mockup-zones">' + screen.order.map((key, index) => '<li draggable="true" data-mock-zone="' + key + '" class="' + (key === selected ? "selected" : "") + '"><button type="button" class="mockup-zone-select" draggable="true" data-mock-edit="' + key + '" aria-pressed="' + (key === selected) + '"><span aria-hidden="true">\u283F</span> ' + LABELS[key] + '</button><div class="mockup-move"><button type="button" data-mock-up="' + key + '" aria-label="Monter ' + LABELS[key] + '" ' + (index === 0 ? "disabled" : "") + '>\u2191</button><button type="button" data-mock-down="' + key + '" aria-label="Descendre ' + LABELS[key] + '" ' + (index === screen.order.length - 1 ? "disabled" : "") + ">\u2193</button></div></li>").join("") + '</ol><div id="mockupBlockEditor"></div></section><section class="mockup-preview-area" aria-label="Pr\xE9visualisation de ma maquette"><div class="mockup-preview-head"><h2>2. Lire comme le joueur</h2><p>Un dessin pour pr\xE9parer la disposition. Les boutons du jeu seront programm\xE9s dans le studio.</p></div><div class="mockup-preview-scroll"><div id="mockupPreview">' + screenMarkup(project2, screen) + '</div></div></section></div><section class="panel mockup-conclusion"><h2>3. Garder mes d\xE9cisions</h2><label>Mes d\xE9cisions et mes sources d\u2019images<textarea id="mockupNotes" rows="3" maxlength="10000" placeholder="Pourquoi cet ordre ? Que verra le joueur en premier ? Si tu ajoutes une image : auteur, source et licence.">' + esc(screen.notes) + '</textarea></label><div class="toolbar"><button type="button" class="primary" id="mockupPNG">Exporter cette maquette en PNG</button><button type="button" id="mockupSVG">Exporter en SVG</button><button type="button" id="mockupHTML">Exporter mes six \xE9crans en HTML</button><button type="button" id="mockBrief">D\xE9crire mes \xE9crans dans le cahier</button></div><p class="field-help">Tes six variantes sont enregistr\xE9es avec le dossier et le ZIP complet. Les exports sont utiles pour montrer tes \xE9crans dans une remise Teams.</p><p id="mockupStatus" role="status" aria-live="polite"></p></section></div>';
             installEvents();
             drawEditor();
           }
           function drawEditor() {
-            const screen = active(), data = projectScreen(project, screen), editor = container.querySelector("#mockupBlockEditor");
+            const screen = active(), data = projectScreen(project2, screen), editor = container.querySelector("#mockupBlockEditor");
             if (selected === "media") {
               editor.innerHTML = '<h3>Image et ambiance</h3><p class="field-help">Choisis une image utile au r\xE9cit. PNG, JPEG ou WebP, au maximum 4 Mo.</p><label>Ajouter une image<input type="file" id="mockupImage" accept="image/png,image/jpeg,image/webp"></label><button type="button" id="mockupUseNotebook">Utiliser l\u2019image du carnet</button><label>Description de l\u2019image<input id="mockupImageAlt" maxlength="1000" value="' + esc(data.image?.alt || "") + '" placeholder="Ce que cette image apporte au joueur"></label>';
               editor.querySelector("#mockupUseNotebook").onclick = () => {
-                const image = firstImage(project);
+                const image = firstImage(project2);
                 if (!image) {
                   status("Ajoute d\u2019abord une image PNG, JPEG ou WebP dans ton carnet, ou importe-la ici.");
                   return;
@@ -2266,14 +2663,14 @@
                 }
               };
             };
-            exportButton("#mockupPNG", async () => ({ name: fileName(project, active(), "png"), mime: "image/png", bytes: await pngBytes(project, active()) }));
-            exportButton("#mockupSVG", async () => ({ name: fileName(project, active(), "svg"), mime: "image/svg+xml", bytes: new TextEncoder().encode(exportSvg(project, active())) }));
-            exportButton("#mockupHTML", async () => ({ name: fileName(project, { id: "tous-les-ecrans" }, "html"), mime: "text/html", bytes: new TextEncoder().encode(exportHTML(project)) }));
+            exportButton("#mockupPNG", async () => ({ name: fileName(project2, active(), "png"), mime: "image/png", bytes: await pngBytes(project2, active()) }));
+            exportButton("#mockupSVG", async () => ({ name: fileName(project2, active(), "svg"), mime: "image/svg+xml", bytes: new TextEncoder().encode(exportSvg(project2, active())) }));
+            exportButton("#mockupHTML", async () => ({ name: fileName(project2, { id: "tous-les-ecrans" }, "html"), mime: "text/html", bytes: new TextEncoder().encode(exportHTML(project2)) }));
           }
-          project.mockups = clone(state);
+          project2.mockups = clone(state);
           draw();
           if (wasEmpty) options.onChange?.();
-          return { getState: () => clone(state), exportPng: () => pngBytes(project, active()), exportSvg: () => exportSvg(project, active()), destroy: () => {
+          return { getState: () => clone(state), exportPng: () => pngBytes(project2, active()), exportSvg: () => exportSvg(project2, active()), destroy: () => {
             if (container.dataset.mockupStudioOwner === owner) {
               container.innerHTML = "";
               delete container.dataset.mockupStudioOwner;
@@ -2285,14 +2682,14 @@
     }
   });
 
-  // ../Sources/rich-content.js
+  // Sources/rich-content.js
   var require_rich_content = __commonJS({
-    "../Sources/rich-content.js"(exports, module) {
+    "Sources/rich-content.js"(exports, module) {
       init_buffer_inject();
       (function(root, factory) {
-        const api = factory();
-        if (typeof module === "object") module.exports = api;
-        else root.RichContent = api;
+        const api2 = factory();
+        if (typeof module === "object") module.exports = api2;
+        else root.RichContent = api2;
       })(typeof globalThis !== "undefined" ? globalThis : exports, function() {
         const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
         const nodes = /* @__PURE__ */ new Set(["doc", "paragraph", "heading", "text", "bulletList", "orderedList", "listItem", "blockquote", "codeBlock", "hardBreak", "horizontalRule", "image"]);
@@ -2354,14 +2751,14 @@
     }
   });
 
-  // ../Sources/domain.js
+  // Sources/domain.js
   var require_domain = __commonJS({
-    "../Sources/domain.js"(exports, module) {
+    "Sources/domain.js"(exports, module) {
       init_buffer_inject();
       (function(root, factory) {
-        const api = factory();
-        if (typeof module === "object") module.exports = api;
-        else root.Heros = api;
+        const api2 = factory();
+        if (typeof module === "object") module.exports = api2;
+        else root.Heros = api2;
       })(typeof globalThis !== "undefined" ? globalThis : exports, function() {
         "use strict";
         const fields = [
@@ -2407,6 +2804,17 @@
           for (const k of ["lessons", "code", "checks"]) if (!p[k] || Array.isArray(p[k]) || typeof p[k] !== "object") throw Error("Progression invalide.");
           for (const v of Object.values(p.lessons)) if (!v || typeof v !== "object" || typeof v.note !== "string" || typeof v.done !== "boolean") throw Error("Le\xE7on invalide.");
           for (const v of Object.values(p.code)) if (typeof v !== "string" || v.length > 1e5) throw Error("Code invalide.");
+          if (p.learning !== void 0) {
+            if (!p.learning || typeof p.learning !== "object" || Array.isArray(p.learning) || Object.entries(p.learning).some(([k, v]) => !["html", "css", "js", "json", "php", "sql"].includes(k) || !v || typeof v.note !== "string" || v.note.length > 1e5 || typeof v.done !== "boolean")) throw Error("Preuves des apprentissages invalides.");
+          }
+          if (p.sceneIllustrations !== void 0) {
+            const I = typeof module === "object" ? require_story_data() : globalThis.StoryData;
+            I.validateIllustrations(p.sceneIllustrations);
+          }
+          if (p.briefHistory !== void 0) {
+            const L = typeof module === "object" ? require_brief_life() : globalThis.BriefLife;
+            L.validate(p.briefHistory);
+          }
           if (p.mockups !== void 0) {
             const M = typeof module === "object" ? require_mockup_studio() : globalThis.MockupStudio;
             M.validate(p.mockups);
@@ -2454,12 +2862,12 @@
           const endings = scenes.filter((s) => s.type === "fin");
           if (endings.length < 2) issues.push("Pr\xE9vois au moins deux fins distinctes pour le projet propos\xE9.");
           let canEnd = new Set(endings.map((s) => s.id));
-          let changed = true;
-          while (changed) {
-            changed = false;
+          let changed2 = true;
+          while (changed2) {
+            changed2 = false;
             for (const s of scenes) if (!canEnd.has(s.id) && s.choices.some((c) => canEnd.has(c.target))) {
               canEnd.add(s.id);
-              changed = true;
+              changed2 = true;
             }
           }
           for (const s of scenes) if (!canEnd.has(s.id)) issues.push(s.id + " : aucun chemin ne m\xE8ne \xE0 une fin (boucle ou impasse).");
@@ -2492,12 +2900,18 @@
           p.scenes = [{ id: "S1", type: "debut", title: "La temp\xEAte", text: "Le phare est \xE9teint. Tu dois guider les bateaux avant la nuit.", x: 50, y: 60, choices: [{ label: "Explorer la cabane", target: "S2", effect: "Prendre la cl\xE9" }, { label: "Courir au port", target: "F2", effect: "Partir sans rallumer le phare" }] }, { id: "S2", type: "decision", title: "La cl\xE9 du phare", text: "Tu trouves une cl\xE9. Oses-tu monter au phare ?", x: 390, y: 60, choices: [{ label: "Rallumer la lampe", target: "F1", effect: "Les bateaux sont sauv\xE9s" }, { label: "Revenir au port", target: "F2", effect: "La lumi\xE8re reste \xE9teinte" }] }, { id: "F1", type: "fin", title: "Une lumi\xE8re dans la nuit", text: "La lumi\xE8re guide les marins. Le port est sauv\xE9.", x: 740, y: 40, choices: [] }, { id: "F2", type: "fin", title: "Le d\xE9part", text: "Tu pr\xE9viens les habitants, mais les bateaux restent au large.", x: 740, y: 270, choices: [] }];
           return p;
         }
-        return { fields, blank, validate, audit, escape, example, exportFilename, importedName };
+        function resolvedField(p, key) {
+          const final = p.fields[key];
+          if (typeof final === "string" && final.trim()) return final;
+          const draft = p.guidedBrief?.[key];
+          return Array.isArray(draft) ? draft.slice(0, 3).filter((v) => typeof v === "string").map((v) => v.slice(0, 3e4).trim()).filter(Boolean).join("\n\n") : "";
+        }
+        return { fields, blank, validate, audit, escape, example, exportFilename, importedName, resolvedField };
       });
     }
   });
 
-  // node_modules/@noble/hashes/esm/utils.js
+  // Mobile/node_modules/@noble/hashes/esm/utils.js
   function isBytes(a) {
     return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array";
   }
@@ -2552,14 +2966,14 @@
   }
   var Hash;
   var init_utils = __esm({
-    "node_modules/@noble/hashes/esm/utils.js"() {
+    "Mobile/node_modules/@noble/hashes/esm/utils.js"() {
       init_buffer_inject();
       Hash = class {
       };
     }
   });
 
-  // node_modules/@noble/hashes/esm/_md.js
+  // Mobile/node_modules/@noble/hashes/esm/_md.js
   function setBigUint64(view, byteOffset, value, isLE) {
     if (typeof view.setBigUint64 === "function")
       return view.setBigUint64(byteOffset, value, isLE);
@@ -2580,7 +2994,7 @@
   }
   var HashMD, SHA256_IV;
   var init_md = __esm({
-    "node_modules/@noble/hashes/esm/_md.js"() {
+    "Mobile/node_modules/@noble/hashes/esm/_md.js"() {
       init_buffer_inject();
       init_utils();
       HashMD = class extends Hash {
@@ -2686,10 +3100,10 @@
     }
   });
 
-  // node_modules/@noble/hashes/esm/sha2.js
+  // Mobile/node_modules/@noble/hashes/esm/sha2.js
   var SHA256_K, SHA256_W, SHA256, sha256;
   var init_sha2 = __esm({
-    "node_modules/@noble/hashes/esm/sha2.js"() {
+    "Mobile/node_modules/@noble/hashes/esm/sha2.js"() {
       init_buffer_inject();
       init_md();
       init_utils();
@@ -2773,16 +3187,16 @@
           this.H = SHA256_IV[7] | 0;
         }
         get() {
-          const { A: A2, B, C, D: D2, E, F, G, H } = this;
-          return [A2, B, C, D2, E, F, G, H];
+          const { A: A2, B, C, D: D3, E: E2, F, G, H } = this;
+          return [A2, B, C, D3, E2, F, G, H];
         }
         // prettier-ignore
-        set(A2, B, C, D2, E, F, G, H) {
+        set(A2, B, C, D3, E2, F, G, H) {
           this.A = A2 | 0;
           this.B = B | 0;
           this.C = C | 0;
-          this.D = D2 | 0;
-          this.E = E | 0;
+          this.D = D3 | 0;
+          this.E = E2 | 0;
           this.F = F | 0;
           this.G = G | 0;
           this.H = H | 0;
@@ -2797,17 +3211,17 @@
             const s1 = rotr(W2, 17) ^ rotr(W2, 19) ^ W2 >>> 10;
             SHA256_W[i2] = s1 + SHA256_W[i2 - 7] + s0 + SHA256_W[i2 - 16] | 0;
           }
-          let { A: A2, B, C, D: D2, E, F, G, H } = this;
+          let { A: A2, B, C, D: D3, E: E2, F, G, H } = this;
           for (let i2 = 0; i2 < 64; i2++) {
-            const sigma1 = rotr(E, 6) ^ rotr(E, 11) ^ rotr(E, 25);
-            const T1 = H + sigma1 + Chi(E, F, G) + SHA256_K[i2] + SHA256_W[i2] | 0;
+            const sigma1 = rotr(E2, 6) ^ rotr(E2, 11) ^ rotr(E2, 25);
+            const T1 = H + sigma1 + Chi(E2, F, G) + SHA256_K[i2] + SHA256_W[i2] | 0;
             const sigma0 = rotr(A2, 2) ^ rotr(A2, 13) ^ rotr(A2, 22);
             const T2 = sigma0 + Maj(A2, B, C) | 0;
             H = G;
             G = F;
-            F = E;
-            E = D2 + T1 | 0;
-            D2 = C;
+            F = E2;
+            E2 = D3 + T1 | 0;
+            D3 = C;
             C = B;
             B = A2;
             A2 = T1 + T2 | 0;
@@ -2815,12 +3229,12 @@
           A2 = A2 + this.A | 0;
           B = B + this.B | 0;
           C = C + this.C | 0;
-          D2 = D2 + this.D | 0;
-          E = E + this.E | 0;
+          D3 = D3 + this.D | 0;
+          E2 = E2 + this.E | 0;
           F = F + this.F | 0;
           G = G + this.G | 0;
           H = H + this.H | 0;
-          this.set(A2, B, C, D2, E, F, G, H);
+          this.set(A2, B, C, D3, E2, F, G, H);
         }
         roundClean() {
           clean(SHA256_W);
@@ -2834,17 +3248,17 @@
     }
   });
 
-  // node_modules/@noble/hashes/esm/sha256.js
+  // Mobile/node_modules/@noble/hashes/esm/sha256.js
   var sha2562;
   var init_sha256 = __esm({
-    "node_modules/@noble/hashes/esm/sha256.js"() {
+    "Mobile/node_modules/@noble/hashes/esm/sha256.js"() {
       init_buffer_inject();
       init_sha2();
       sha2562 = sha256;
     }
   });
 
-  // src/crypto-shim.mjs
+  // Mobile/src/crypto-shim.mjs
   var crypto_shim_exports = {};
   __export(crypto_shim_exports, {
     createHash: () => createHash,
@@ -2863,7 +3277,7 @@
   }
   var import_buffer2, crypto_shim_default;
   var init_crypto_shim = __esm({
-    "src/crypto-shim.mjs"() {
+    "Mobile/src/crypto-shim.mjs"() {
       init_buffer_inject();
       init_sha256();
       import_buffer2 = __toESM(require_buffer(), 1);
@@ -2871,12 +3285,12 @@
     }
   });
 
-  // ../Sources/submission.cjs
+  // Sources/submission.cjs
   var require_submission = __commonJS({
-    "../Sources/submission.cjs"(exports, module) {
+    "Sources/submission.cjs"(exports, module) {
       "use strict";
       init_buffer_inject();
-      var D2 = require_domain();
+      var D3 = require_domain();
       var crypto2 = (init_crypto_shim(), __toCommonJS(crypto_shim_exports));
       function slug2(s) {
         return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 60);
@@ -2886,14 +3300,14 @@
         return Object.fromEntries(["prenom", "nom", "classe", "titre"].map((k) => [k, m[k].trim()]));
       }
       function missing(p) {
-        const result = D2.fields.filter(([k]) => !p.fields[k].trim()).map(([, t]) => "Rubrique \xE0 compl\xE9ter : " + t);
-        return result.concat(D2.audit(p.scenes));
+        const result = D3.fields.filter(([k]) => !p.fields[k].trim()).map(([, t]) => "Rubrique \xE0 compl\xE9ter : " + t);
+        return result.concat(D3.audit(p.scenes));
       }
       function documentHTML(title, body) {
-        return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>' + D2.escape(title) + '</title><style>body{font:17px/1.7 system-ui,sans-serif;max-width:1050px;margin:40px auto;padding:20px;color:#202338}h1,h2,h3{line-height:1.3}section{margin:26px 0;padding-top:18px;border-top:1px solid #ccd4e0}p{white-space:pre-wrap}svg{max-width:100%;height:auto}a{color:#3155d9}td,th{border-bottom:1px solid #ccd4e0;padding:12px;text-align:left}table{border-collapse:collapse;width:100%}@media print{nav{display:none}section{break-inside:avoid}}</style></head><body><nav><a href="00-OUVRIR-LA-REMISE.html">Retour au dossier de remise</a></nav><h1>' + D2.escape(title) + "</h1>" + body + "</body></html>";
+        return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>' + D3.escape(title) + '</title><style>body{font:17px/1.7 system-ui,sans-serif;max-width:1050px;margin:40px auto;padding:20px;color:#202338}h1,h2,h3{line-height:1.3}section{margin:26px 0;padding-top:18px;border-top:1px solid #ccd4e0}p{white-space:pre-wrap}svg{max-width:100%;height:auto}a{color:#3155d9}td,th{border-bottom:1px solid #ccd4e0;padding:12px;text-align:left}table{border-collapse:collapse;width:100%}@media print{nav{display:none}section{break-inside:avoid}}</style></head><body><nav><a href="00-OUVRIR-LA-REMISE.html">Retour au dossier de remise</a></nav><h1>' + D3.escape(title) + "</h1>" + body + "</body></html>";
       }
       function arcsHTML(p) {
-        const e = D2.escape, arcs = p.arcs || [];
+        const e = D3.escape, arcs = p.arcs || [];
         if (!arcs.length) return "<p>" + e(p.fields.arcs || "\xC0 compl\xE9ter.") + "</p>";
         const notes = (p.fields.arcs || "").split("Arcs structur\xE9s de mon projet")[0].trim();
         return (notes ? "<h3>Notes personnelles</h3><p>" + e(notes) + "</p>" : "") + "<h3>Arcs structur\xE9s actuels</h3>" + arcs.map((a, i2) => "<article><h3>Arc " + (i2 + 1) + " \u2014 " + e(a.titre || "\xC0 nommer") + "</h3>" + [["personnage", "Personnage ou qu\xEAte"], ["depart", "Situation de d\xE9part"], ["tension", "Tension et obstacles"], ["decision", "D\xE9cision d\xE9terminante"], ["resolution", "R\xE9solution et transformation"], ["scenes", "Sc\xE8nes concern\xE9es"]].map(([k, label]) => "<p><strong>" + label + " :</strong> " + e(a[k] || "\xC0 compl\xE9ter.") + "</p>").join("") + "</article>").join("");
@@ -2941,19 +3355,28 @@
         return import_buffer.Buffer.concat([...local, ...central, end]);
       }
       function build(p, m, svg, options = {}) {
-        p = D2.validate(p);
+        p = D3.validate(p);
+        p.fields = Object.fromEntries(D3.fields.map(([key]) => [key, D3.resolvedField(p, key)]));
         m = metadata(m);
         const issues = missing(p);
         if (issues.length && !options.partial) throw Error("Remise \xE0 compl\xE9ter : " + issues.join(" \xB7 "));
         if (typeof svg !== "string" || !svg.startsWith("<svg") || svg.length > 5e6) throw Error("Logigramme SVG invalide.");
-        const e = D2.escape, identity = "<p>" + e(m.prenom + " " + m.nom + " \xB7 " + m.classe) + "<br>" + e(m.titre) + "</p>";
+        const e = D3.escape, identity = "<p>" + e(m.prenom + " " + m.nom + " \xB7 " + m.classe) + "<br>" + e(m.titre) + "</p>";
         p.submission = m;
         const files = {};
         const names = ["01-Cahier-des-charges.html", "02-Scenario.html", "03-Arcs-narratifs.html", "04-Logigramme.svg", "05-Dossier-modifiable.json", "06-Recette.html"];
         if (p.notebook) names.push("08-Carnet-de-creation.html");
+        if (p.learning) {
+          names.push("11-Apprentissages-du-projet.html");
+          files["11-Apprentissages-du-projet.html"] = documentHTML("Mes apprentissages dans mon jeu", identity + Object.entries(p.learning).map(([key, v]) => "<section><h2>" + e(key.toUpperCase()) + "</h2><p>" + e(v.note) + "</p><p>" + (v.done ? "Test d\xE9clar\xE9 r\xE9alis\xE9 et expliqu\xE9 par l\u2019\xE9l\xE8ve." : "Travail en cours.") + "</p></section>").join(""));
+        }
+        if (p.briefHistory?.length || p.deadlines?.length) {
+          names.push("10-Suivi-du-cahier.html");
+          files["10-Suivi-du-cahier.html"] = documentHTML("Suivi du cahier \u2014 " + m.titre, identity + require_brief_life().html(p));
+        }
         if (p.mockups) names.push("09-Maquettes.html");
         files["00-OUVRIR-LA-REMISE.html"] = documentHTML("Remise \u2014 " + m.titre, identity + "<p>Format commun D\xE9clic Web, version 1. Extraire le ZIP avant d\u2019ouvrir ce dossier.</p><ol>" + names.map((n) => '<li><a href="' + n + '">' + n + "</a></li>").join("") + "</ol><p>Le fichier JSON p\xE9dagogique permet de r\xE9importer les r\xE9ponses, sc\xE8nes et essais du cours dans D\xE9clic Web. Les fichiers du studio sont ajout\xE9s au dossier 07-Projet lorsqu\u2019ils existent ; ouvre sa notice pour lancer le site. La vid\xE9o se remet s\xE9par\xE9ment selon le devoir Teams.</p><p>Pour reprendre tout le travail sur un autre poste, utilise \xAB Emporter tout mon projet ZIP \xBB. Pour remettre au professeur, utilise \xAB Pr\xE9parer ma remise ZIP \xBB.</p>");
-        files[names[0]] = documentHTML("Cahier des charges \u2014 " + m.titre, identity + D2.fields.map(([k, t]) => "<section><h2>" + e(t) + "</h2>" + (k === "arcs" ? arcsHTML(p) : "<p>" + e(p.fields[k] || "\xC0 compl\xE9ter.") + "</p>") + "</section>").join(""));
+        files[names[0]] = documentHTML("Cahier des charges \u2014 " + m.titre, identity + D3.fields.map(([k, t]) => "<section><h2>" + e(t) + "</h2>" + (k === "arcs" ? arcsHTML(p) : "<p>" + e(p.fields[k] || "\xC0 compl\xE9ter.") + "</p>") + "</section>").join(""));
         files[names[1]] = documentHTML("Sc\xE9nario \u2014 " + m.titre, identity + "<section><h2>R\xE9cit complet</h2><p>" + e(p.fields.scenario) + "</p></section>" + p.scenes.map((s) => "<section><h2>" + e(s.id + " \u2014 " + s.title) + "</h2><p>" + e(s.text) + "</p><ul>" + s.choices.map((c) => "<li>" + e(c.label) + " \u2192 " + e(c.target) + " \xB7 Effet pr\xE9vu : " + e(c.effect) + "</li>").join("") + "</ul></section>").join(""));
         files[names[2]] = documentHTML("Arcs narratifs \u2014 " + m.titre, identity + "<section><h2>\xC9volutions des personnages et qu\xEAtes</h2>" + arcsHTML(p) + "</section><section><h2>Choix et cons\xE9quences</h2><p>" + e(p.fields.consequences) + "</p></section><section><h2>Fins pr\xE9vues</h2><p>" + e(p.fields.fins) + "</p></section>");
         files[names[3]] = svg;
@@ -2975,13 +3398,13 @@
     }
   });
 
-  // node_modules/fflate/esm/browser.js
+  // Mobile/node_modules/fflate/esm/browser.js
   function inflateSync(data, opts) {
     return inflt(data, { i: 2 }, opts && opts.out, opts && opts.dictionary);
   }
   var u8, u16, i32, fleb, fdeb, clim, freb, _a, fl, revfl, _b, fd, revfd, rev, x, i, hMap, flt, i, i, i, i, fdt, i, flrm, fdrm, max, bits, bits16, shft, slc, ec, err, inflt, et, td, tds;
   var init_browser = __esm({
-    "node_modules/fflate/esm/browser.js"() {
+    "Mobile/node_modules/fflate/esm/browser.js"() {
       init_buffer_inject();
       u8 = Uint8Array;
       u16 = Uint16Array;
@@ -3340,7 +3763,7 @@
     }
   });
 
-  // src/zlib-shim.mjs
+  // Mobile/src/zlib-shim.mjs
   var zlib_shim_exports = {};
   __export(zlib_shim_exports, {
     inflateRawSync: () => inflateRawSync
@@ -3352,16 +3775,16 @@
   }
   var import_buffer3;
   var init_zlib_shim = __esm({
-    "src/zlib-shim.mjs"() {
+    "Mobile/src/zlib-shim.mjs"() {
       init_buffer_inject();
       init_browser();
       import_buffer3 = __toESM(require_buffer(), 1);
     }
   });
 
-  // ../Sources/archive.cjs
+  // Sources/archive.cjs
   var require_archive = __commonJS({
-    "../Sources/archive.cjs"(exports, module) {
+    "Sources/archive.cjs"(exports, module) {
       "use strict";
       init_buffer_inject();
       var zlib = (init_zlib_shim(), __toCommonJS(zlib_shim_exports));
@@ -3408,9 +3831,9 @@
     }
   });
 
-  // ../Sources/export-payload.cjs
+  // Sources/export-payload.cjs
   var require_export_payload = __commonJS({
-    "../Sources/export-payload.cjs"(exports, module) {
+    "Sources/export-payload.cjs"(exports, module) {
       "use strict";
       init_buffer_inject();
       var MAX_PROJECT_JSON_BYTES = 64 * 1024 * 1024;
@@ -3430,21 +3853,21 @@
     }
   });
 
-  // ../Sources/coherence.cjs
+  // Sources/coherence.cjs
   var require_coherence = __commonJS({
-    "../Sources/coherence.cjs"(exports, module) {
+    "Sources/coherence.cjs"(exports, module) {
       init_buffer_inject();
-      var D2 = require_domain();
-      function coherence(project, history) {
-        const notes = D2.audit(project.scenes).map((message) => ({ kind: "carte", message }));
+      var D3 = require_domain();
+      function coherence(project2, history) {
+        const notes = D3.audit(project2.scenes).map((message) => ({ kind: "carte", message }));
         if (!history || typeof history !== "object" || !history.scenes || typeof history.scenes !== "object") {
           notes.push({ kind: "information", message: "Ton JSON utilise un autre format que le mod\xE8le. V\xE9rifie et documente le lien entre tes donn\xE9es et tes sc\xE8nes." });
           return notes;
         }
-        const starts = project.scenes.filter((scene) => scene.type === "debut");
+        const starts = project2.scenes.filter((scene) => scene.type === "debut");
         if (starts.length === 1 && history.depart !== starts[0].id) notes.push({ kind: "ecart", message: "Le d\xE9part du JSON ne correspond pas au d\xE9but du logigramme." });
-        const map = new Map(project.scenes.map((scene) => [scene.id, scene]));
-        for (const scene of project.scenes) {
+        const map = new Map(project2.scenes.map((scene) => [scene.id, scene]));
+        for (const scene of project2.scenes) {
           const saved = history.scenes[scene.id];
           if (!saved) {
             notes.push({ kind: "ecart", message: scene.id + " existe dans la carte mais pas dans histoire.json." });
@@ -3469,7 +3892,7 @@
     }
   });
 
-  // src/browser-bridge.mjs
+  // Mobile/src/browser-bridge.mjs
   init_buffer_inject();
   var import_buffer4 = __toESM(require_buffer(), 1);
   var import_domain = __toESM(require_domain(), 1);
@@ -3478,7 +3901,7 @@
   var import_export_payload = __toESM(require_export_payload(), 1);
   var import_coherence = __toESM(require_coherence(), 1);
 
-  // src/storage.mjs
+  // Mobile/src/storage.mjs
   init_buffer_inject();
   var DB = "declic-web-local-v1";
   var opening;
@@ -3520,7 +3943,7 @@
     });
   }
 
-  // src/runtime-client.mjs
+  // Mobile/src/runtime-client.mjs
   init_buffer_inject();
   var LAB = /* @__PURE__ */ new Set(["php", "sql"]);
   function createRuntimeClient({
@@ -3587,7 +4010,7 @@
   var client = createRuntimeClient();
   var rpc = client.rpc;
 
-  // src/detached-editors.mjs
+  // Mobile/src/detached-editors.mjs
   init_buffer_inject();
   function detachedEditors({ rpc: rpc2, reload: reload2, emit: emit2, readProject }) {
     const windows = /* @__PURE__ */ new Map(), settings = /* @__PURE__ */ new Map(), pending = /* @__PURE__ */ new Map();
@@ -3771,7 +4194,7 @@
     return { methods, attach };
   }
 
-  // src/folder-import.mjs
+  // Mobile/src/folder-import.mjs
   init_buffer_inject();
   function relativeMediaName(file) {
     const name = file.webkitRelativePath || file.relativePath || file.name;
@@ -3820,13 +4243,13 @@
       collectFolderItems(items).then((files) => window.importDropFiles(files, folder)).catch((error) => {
         if (typeof window.toast === "function") window.toast(error.message);
         else {
-          const toast = document.querySelector("#toast");
-          if (toast) toast.textContent = error.message;
+          const toast2 = document.querySelector("#toast");
+          if (toast2) toast2.textContent = error.message;
         }
       });
     }, true);
-    const content = document.querySelector("#content");
-    if (!content) return;
+    const content2 = document.querySelector("#content");
+    if (!content2) return;
     const addButton = () => {
       if (document.querySelector("#ideImportFolder") || !document.querySelector("#ideFolder") || window.DeclicAndroid) return;
       const input = document.createElement("input");
@@ -3848,11 +4271,11 @@
       document.querySelector("#ideFolder").insertAdjacentElement("afterend", button);
       button.insertAdjacentElement("afterend", input);
     };
-    new MutationObserver(addButton).observe(content, { childList: true });
+    new MutationObserver(addButton).observe(content2, { childList: true });
     addButton();
   }
 
-  // src/browser-bridge.mjs
+  // Mobile/src/browser-bridge.mjs
   init_crypto_shim();
   var live = /* @__PURE__ */ new Map();
   var previews = /* @__PURE__ */ new Map();
@@ -3861,6 +4284,7 @@
   var embedded = null;
   var activePreview = null;
   var registration;
+  var labPreviewURL = null;
   var emit = (name, value) => {
     for (const fn of listeners.get(name) || []) fn(value);
   };
@@ -3927,17 +4351,17 @@
     const [file] = await choose();
     if (!file) return null;
     if (file.size > 512e6) throw Error("Fichier limit\xE9 \xE0 512 Mo.");
-    let project, files;
+    let project2, files;
     if (/\.zip$/i.test(file.name)) {
       files = import_archive.default.unzip(import_buffer4.Buffer.from(await file.arrayBuffer()));
       import_archive.default.checkManifest(files);
       if (!files["05-Dossier-modifiable.json"]) throw Error("Dossier modifiable absent de l\u2019archive.");
-      project = import_domain.default.validate(JSON.parse(files["05-Dossier-modifiable.json"].toString("utf8")));
+      project2 = import_domain.default.validate(JSON.parse(files["05-Dossier-modifiable.json"].toString("utf8")));
     } else {
       if (file.size > 64 * 1024 * 1024) throw Error("JSON limit\xE9 \xE0 64 Mo.");
-      project = import_domain.default.validate(JSON.parse(await file.text()));
+      project2 = import_domain.default.validate(JSON.parse(await file.text()));
     }
-    project.name = import_domain.default.importedName(project.name, (await entries("projects")).map(([, value]) => value.name));
+    project2.name = import_domain.default.importedName(project2.name, (await entries("projects")).map(([, value]) => value.name));
     const id = crypto.randomUUID();
     if (files) {
       const restored = [];
@@ -3951,8 +4375,8 @@
       }
       if (restored.length) await rpc("restoreFiles", id, restored);
     }
-    await put("projects", id, project);
-    return { id, project };
+    await put("projects", id, project2);
+    return { id, project: project2 };
   }
   async function serviceWorker() {
     if (!("serviceWorker" in navigator)) throw Error("Ce navigateur ne permet pas le serveur PHP hors ligne. Utilise une version r\xE9cente de Chrome, Edge ou Firefox.");
@@ -4047,42 +4471,42 @@
     },
     async create(name, example) {
       if (typeof name !== "string" || !name.trim() || name.length > 120) throw Error("Donne un nom de 1 \xE0 120 caract\xE8res.");
-      const project = example ? import_domain.default.example() : import_domain.default.blank();
-      project.name = name.trim();
+      const project2 = example ? import_domain.default.example() : import_domain.default.blank();
+      project2.name = name.trim();
       const id = crypto.randomUUID();
-      await put("projects", id, project);
+      await put("projects", id, project2);
       navigator.storage?.persist?.().catch(() => {
       });
-      return { id, project };
+      return { id, project: project2 };
     },
     async open(id) {
-      const project = await get("projects", projectId(id));
-      if (!project) throw Error("Dossier introuvable dans ce navigateur. Importe ton ZIP pour le reprendre ici.");
-      return import_domain.default.validate(project);
+      const project2 = await get("projects", projectId(id));
+      if (!project2) throw Error("Dossier introuvable dans ce navigateur. Importe ton ZIP pour le reprendre ici.");
+      return import_domain.default.validate(project2);
     },
-    async save(id, project) {
-      import_domain.default.validate(project);
-      await put("projects", projectId(id), project);
-      return project.updated;
+    async save(id, project2) {
+      import_domain.default.validate(project2);
+      await put("projects", projectId(id), project2);
+      return project2.updated;
     },
     import: importProject,
     async exportMockup(name, data, mime) {
       const file = (0, import_export_payload.mockupPayload)(name, data, mime);
       return download(file.name, file.bytes, file.mime);
     },
-    async export(project, kind, content, label) {
-      import_domain.default.validate(project);
+    async export(project2, kind, content2, label) {
+      import_domain.default.validate(project2);
       if (!["json", "html", "svg"].includes(kind)) throw Error("Format inconnu.");
-      return download(import_domain.default.exportFilename(project, kind, label), kind === "json" ? JSON.stringify(project, null, 2) : content, { json: "application/json", html: "text/html", svg: "image/svg+xml" }[kind]);
+      return download(import_domain.default.exportFilename(project2, kind, label), kind === "json" ? JSON.stringify(project2, null, 2) : content2, { json: "application/json", html: "text/html", svg: "image/svg+xml" }[kind]);
     },
-    async backup(project, id) {
-      import_domain.default.validate(project);
-      const files = { "05-Dossier-modifiable.json": JSON.stringify(project, null, 2), ...await workFiles(id) };
+    async backup(project2, id) {
+      import_domain.default.validate(project2);
+      const files = { "05-Dossier-modifiable.json": JSON.stringify(project2, null, 2), ...await workFiles(id) };
       files["MANIFESTE.json"] = manifest(files, "declic-web-sauvegarde");
-      return download(slug(project.name) + "-projet-complet.zip", import_submission.default.zip(files), "application/zip");
+      return download(slug(project2.name) + "-projet-complet.zip", import_submission.default.zip(files), "application/zip");
     },
-    async submission(project, metadata, svg, id, stage) {
-      const result = import_submission.default.build(project, metadata, svg, { partial: !!stage, stage });
+    async submission(project2, metadata, svg, id, stage) {
+      const result = import_submission.default.build(project2, metadata, svg, { partial: !!stage, stage });
       Object.assign(result.files, await workFiles(id));
       const meta = JSON.parse(result.files["MANIFESTE.json"]);
       result.files["MANIFESTE.json"] = manifest(result.files, "declic-web-remise", { etape: meta.etape, pointsACompleter: meta.pointsACompleter, eleve: meta.eleve });
@@ -4090,8 +4514,12 @@
     },
     async preview(html) {
       if (typeof html !== "string" || html.length > 2e5) throw Error("Aper\xE7u trop volumineux.");
-      const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
-      urls.add(url);
+      await serviceWorker();
+      const url = new URL("__lab/" + crypto.randomUUID() + ".html", document.baseURI).href, cache = await caches.open("declic-lab-previews");
+      if (labPreviewURL) await cache.delete(labPreviewURL);
+      await cache.put(url, new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; sandbox allow-scripts", "Cache-Control": "no-store" } }));
+      labPreviewURL = url;
+      document.querySelector("#preview")?.setAttribute("sandbox", "allow-scripts allow-same-origin");
       return url;
     },
     php: (code) => rpc("php", code),
@@ -4109,9 +4537,9 @@
       if (bytes.length < 1e3 || bytes[0] !== 26 || bytes[1] !== 69 || bytes[2] !== 223 || bytes[3] !== 163) throw Error("Le fichier vid\xE9o WebM est invalide.");
       return download(slug(title) + ".webm", bytes, "video/webm");
     },
-    async ideInit(id, project) {
+    async ideInit(id, project2) {
       await codeWindows.methods.ideEditorClose(id, "mutation");
-      return rpc("ideInit", id, project);
+      return rpc("ideInit", id, project2);
     },
     ideInitCRUD: (id) => rpc("ideInitCRUD", id),
     ideList: (id) => rpc("ideList", id),
@@ -4121,7 +4549,7 @@
       reload(id);
       return result;
     },
-    ...Object.fromEntries(["ideCreate", "ideRemove", "ideMkdir", "ideRename", "ideRestore", "ideSQL", "ideLogs"].map((method) => [method, (...args) => rpc(method, ...args)])),
+    ...Object.fromEntries(["ideImage", "ideCreate", "ideRemove", "ideMkdir", "ideRename", "ideRestore", "ideSQL", "ideLogs"].map((method) => [method, (...args) => rpc(method, ...args)])),
     async ideStart(id, root) {
       await serviceWorker();
       await rpc("ideList", id);
@@ -4203,7 +4631,7 @@
       for (const target of targets) if (list.some((item) => item.name === target)) throw Error(target + " existe d\xE9j\xE0. Conserve ou renomme cet \xE9l\xE9ment avant la migration.");
       const code = await rpc("ideRead", id, "public/index.php"), source = "$histoire = json_decode(file_get_contents('../histoire.json'), true);";
       if (code.split(source).length !== 2) throw Error("Le chargement JSON a \xE9t\xE9 personnalis\xE9. Compare ce passage avec le mod\xE8le avant la migration automatique. Aucun fichier n\u2019a \xE9t\xE9 remplac\xE9.");
-      const history = JSON.parse(await rpc("ideRead", id, "histoire.json")), quote = (value) => value == null ? "NULL" : "'" + String(value).replace(/'/g, "''") + "'", statements = ["BEGIN", "CREATE TABLE meta(cle TEXT PRIMARY KEY,valeur TEXT NOT NULL)", "CREATE TABLE scenes(id TEXT PRIMARY KEY,titre TEXT NOT NULL,texte TEXT NOT NULL,fin INTEGER NOT NULL)", "CREATE TABLE choix(id TEXT NOT NULL,scene_id TEXT NOT NULL,destination TEXT NOT NULL,label TEXT NOT NULL,besoin TEXT,ajout TEXT,effet TEXT,PRIMARY KEY(scene_id,id))", "CREATE TABLE objets(nom TEXT PRIMARY KEY)", `INSERT INTO meta VALUES('titre',${quote(history.titre)}),('depart',${quote(history.depart)})`];
+      const history = JSON.parse(await rpc("ideRead", id, "histoire.json")), quote = (value) => value == null ? "NULL" : "'" + String(value).replace(/'/g, "''") + "'", statements = ["BEGIN", "CREATE TABLE meta(cle TEXT PRIMARY KEY,valeur TEXT NOT NULL)", "CREATE TABLE scenes(id TEXT PRIMARY KEY,titre TEXT NOT NULL,texte TEXT NOT NULL,fin INTEGER NOT NULL)", "CREATE TABLE choix(id TEXT NOT NULL,scene_id TEXT NOT NULL,destination TEXT NOT NULL,label TEXT NOT NULL,besoin TEXT,ajout TEXT,effet TEXT,PRIMARY KEY(scene_id,id))", "CREATE TABLE objets(nom TEXT PRIMARY KEY)", "CREATE TABLE illustrations(scene_id TEXT PRIMARY KEY,src TEXT NOT NULL,alt TEXT NOT NULL)", `INSERT INTO meta VALUES('titre',${quote(history.titre)}),('depart',${quote(history.depart)})`];
       let count = 0;
       for (const [sceneId, scene] of Object.entries(history.scenes)) {
         statements.push("INSERT INTO scenes VALUES(" + [sceneId, scene.titre, scene.texte, scene.fin ? 1 : 0].map(quote).join(",") + ")");
@@ -4213,6 +4641,7 @@
           count++;
         }
       }
+      for (const [sceneId, scene] of Object.entries(history.scenes)) if (scene.illustration) statements.push("INSERT INTO illustrations VALUES(" + [sceneId, scene.illustration.src, scene.illustration.alt].map(quote).join(",") + ")");
       for (const object of history.objets || []) statements.push("INSERT INTO objets VALUES(" + quote(object) + ")");
       statements.push("COMMIT");
       await rpc("ideSQL", id, "histoire.sqlite", statements.join(";"));
@@ -4220,13 +4649,13 @@
       await rpc("restoreFiles", id, [["histoire-sql.php", encode(templates.migrationLoader)], ["public/jeu-sql.php", encode(code.replace(source, "$histoire = require '../histoire-sql.php';"))]]);
       return { database: "data/histoire.sqlite", scenes: Object.keys(history.scenes).length, choices: count };
     },
-    async coherence(id, project) {
+    async coherence(id, project2) {
       let history;
       try {
         history = JSON.parse(await rpc("ideRead", id, "histoire.json"));
       } catch {
       }
-      return import_coherence.default.coherence(project, history);
+      return import_coherence.default.coherence(project2, history);
     },
     async finishClose() {
       await codeWindows.methods.closeAll();
@@ -4242,7 +4671,7 @@
     }
   }]));
   for (const [name, event] of [["onClose", "closing"], ["onEditorFlush", "editor-flush"], ["onEditorClosed", "editor-closed"], ["onEditorSaveError", "editor-save-error"], ["onEditorOptions", "editor-options"]]) window.desktop[name] = on(event);
-  window.DeclicBrowser = { rpc, saveBlob, version: "1.0.1", getPreview: () => activePreview };
+  window.DeclicBrowser = { rpc, saveBlob, version: "1.2.1", getPreview: () => activePreview };
   navigator.serviceWorker?.addEventListener("message", async (event) => {
     if (event.data?.type !== "declic-php-request" || !event.ports[0]) return;
     try {

@@ -27,7 +27,7 @@
    const buttons=Object.fromEntries([...nav.querySelectorAll('[data-page]')].map(button=>[button.dataset.page,button]));
    for(const [key,button] of Object.entries(buttons))icon(button,key);
    const nodes=[];if(buttons.home)nodes.push(buttons.home);
-   for(const [title,keys] of [['Mon aventure',['brief','workshops','story','mockup']],['J’apprends et je crée',['course','guided','lab','ide']],['Je partage',['tests','teacher']]]){
+   for(const [title,keys] of [['Mon aventure',['brief','workshops','story','mockup']],['J’apprends et je crée',['course','learning','guided','lab','ide']],['Je partage',['tests','teacher']]]){
     const group=document.createElement('div');group.className='nav-tool-group';const label=document.createElement('div');label.className='nav-group-label';label.textContent=title;group.append(label);for(const key of keys)if(buttons[key])group.append(buttons[key]);nodes.push(group);
    }
    nav.replaceChildren(...nodes);nav.dataset.grouped='true';

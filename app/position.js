@@ -1,6 +1,6 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.DeclicPosition=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
 'use strict';
-const pages=new Set(['home','course','workshops','brief','story','lab','ide','mockup','tests','teacher','guided']);
+const pages=new Set(['home','course','workshops','brief','story','lab','ide','mockup','tests','teacher','guided','learning']);
 const tabs=new Set(['comprendre','exemples','entrainement','memo']);
 const identifier=/^[A-Za-z][A-Za-z0-9_-]{0,24}$/;
 function bounded(value,min,max,fallback=0){return typeof value==='number'&&Number.isFinite(value)?Math.max(min,Math.min(max,Math.trunc(value))):fallback;}

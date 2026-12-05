@@ -1,4 +1,4 @@
-const VERSION='mxa4p0ge',CACHE='declic-web-'+VERSION;
+const VERSION='mxapqrvt',CACHE='declic-web-'+VERSION;
 const BASE=new URL('./',self.location.href),PROJECT=new URL('__projects/',BASE).pathname;
 self.addEventListener('install',event=>event.waitUntil((async()=>{const list=await (await fetch(new URL('offline-assets.json',BASE))).json(),cache=await caches.open(CACHE);for(const name of list)await cache.add(new URL(name,BASE));await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('declic-web-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
@@ -38,4 +38,4 @@ async function projectRequest(request){
   return recoveryResponse(request);
  }finally{clearTimeout(timer);channel?.port1.close();channel?.port2.close();}
 }
-self.addEventListener('fetch',event=>{const url=new URL(event.request.url);if(url.origin!==BASE.origin)return;if(url.pathname.startsWith(PROJECT)){event.respondWith(projectRequest(event.request));return;}event.respondWith((async()=>{const cached=await caches.match(event.request,{ignoreSearch:true});if(cached)return cached;const response=await fetch(event.request);return response;})());});
+self.addEventListener('fetch',event=>{const url=new URL(event.request.url);if(url.origin!==BASE.origin)return;if(url.pathname.startsWith(new URL('__lab/',BASE).pathname)){event.respondWith((async()=>{const cache=await caches.open('declic-lab-previews');return await cache.match(event.request)||new Response('Relance cet essai depuis le laboratoire.',{status:404,headers:{'Content-Type':'text/plain; charset=utf-8'}});})());return;}if(url.pathname.startsWith(PROJECT)){event.respondWith(projectRequest(event.request));return;}event.respondWith((async()=>{const cached=await caches.match(event.request,{ignoreSearch:true});if(cached)return cached;const response=await fetch(event.request);return response;})());});

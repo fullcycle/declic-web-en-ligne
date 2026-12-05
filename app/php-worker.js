@@ -42,9 +42,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// node_modules/base64-js/index.js
+// Mobile/node_modules/base64-js/index.js
 var require_base64_js = __commonJS({
-  "node_modules/base64-js/index.js"(exports) {
+  "Mobile/node_modules/base64-js/index.js"(exports) {
     "use strict";
     init_buffer_inject();
     exports.byteLength = byteLength;
@@ -144,9 +144,9 @@ var require_base64_js = __commonJS({
   }
 });
 
-// node_modules/ieee754/index.js
+// Mobile/node_modules/ieee754/index.js
 var require_ieee754 = __commonJS({
-  "node_modules/ieee754/index.js"(exports) {
+  "Mobile/node_modules/ieee754/index.js"(exports) {
     init_buffer_inject();
     exports.read = function(buffer, offset, isLE, mLen, nBytes) {
       var e, m2;
@@ -228,9 +228,9 @@ var require_ieee754 = __commonJS({
   }
 });
 
-// node_modules/buffer/index.js
+// Mobile/node_modules/buffer/index.js
 var require_buffer = __commonJS({
-  "node_modules/buffer/index.js"(exports) {
+  "Mobile/node_modules/buffer/index.js"(exports) {
     "use strict";
     init_buffer_inject();
     var base642 = require_base64_js();
@@ -1821,17 +1821,62 @@ var require_buffer = __commonJS({
   }
 });
 
-// src/buffer-inject.mjs
+// Mobile/src/buffer-inject.mjs
 var import_buffer;
 var init_buffer_inject = __esm({
-  "src/buffer-inject.mjs"() {
+  "Mobile/src/buffer-inject.mjs"() {
     import_buffer = __toESM(require_buffer(), 1);
   }
 });
 
-// node_modules/ini/lib/ini.js
+// Sources/story-data.js
+var require_story_data = __commonJS({
+  "Sources/story-data.js"(exports, module) {
+    init_buffer_inject();
+    (function(root2, factory) {
+      const api = factory();
+      if (typeof module === "object") module.exports = api;
+      else root2.StoryData = api;
+    })(typeof globalThis !== "undefined" ? globalThis : exports, function() {
+      "use strict";
+      const imagePattern = /^data:image\/(png|jpeg|webp|gif);base64,[a-zA-Z0-9+/=]+$/;
+      function validateIllustrations(value) {
+        if (value === void 0) return;
+        if (!value || typeof value !== "object" || Array.isArray(value) || Object.keys(value).length > 200 || JSON.stringify(value).length > 8e6) throw Error("Illustrations de sc\xE8nes invalides ou trop volumineuses.");
+        for (const [id, image] of Object.entries(value)) if (!/^[A-Za-z][A-Za-z0-9_-]{0,24}$/.test(id) || !image || typeof image.src !== "string" || !imagePattern.test(image.src) || typeof image.alt !== "string" || image.alt.length > 1e3) throw Error("Illustration de sc\xE8ne invalide.");
+      }
+      function assetName(id, image) {
+        validateIllustrations({ [id]: image });
+        const type = image.src.slice(11, image.src.indexOf(";"));
+        return "public/media/illustration-" + id + "." + (type === "jpeg" ? "jpg" : type);
+      }
+      function assets(project) {
+        validateIllustrations(project.sceneIllustrations);
+        return Object.fromEntries(Object.entries(project.sceneIllustrations || {}).filter(([id]) => project.scenes.some((s) => s.id === id)).map(([id, image]) => [assetName(id, image), image]));
+      }
+      function toHistory(project) {
+        validateIllustrations(project.sceneIllustrations);
+        const rule = (choice) => Object.fromEntries(["ajout", "besoin"].filter((key) => choice[key]?.trim()).map((key) => [key, choice[key].trim()]));
+        const objets = [...new Set(project.scenes.flatMap((scene) => scene.choices.flatMap((choice) => Object.values(rule(choice)))))];
+        return { version: 1, titre: project.submission?.titre || project.name, depart: project.scenes.find((scene) => scene.type === "debut")?.id || project.scenes[0].id, objets, scenes: Object.fromEntries(project.scenes.map((scene) => [scene.id, { titre: scene.title, texte: scene.text, fin: scene.type === "fin", ...project.sceneIllustrations?.[scene.id] ? { illustration: { src: assetName(scene.id, project.sceneIllustrations[scene.id]).slice(7), alt: project.sceneIllustrations[scene.id].alt } } : {}, choix: Object.fromEntries(scene.choices.map((choice, index) => ["choix" + (index + 1), { label: choice.label, destination: choice.target, effetNarratif: choice.effect, ...rule(choice) }])) }])) };
+      }
+      function notebookImages(doc2) {
+        const images = [];
+        function visit(node) {
+          if (node?.type === "image" && imagePattern.test(node.attrs?.src || "")) images.push({ src: node.attrs.src, alt: String(node.attrs.alt || "Illustration de mon r\xE9cit").slice(0, 1e3) });
+          (node?.content || []).forEach(visit);
+        }
+        visit(doc2);
+        return images;
+      }
+      return { toHistory, validateIllustrations, notebookImages, assetName, assets };
+    });
+  }
+});
+
+// Mobile/node_modules/ini/lib/ini.js
 var require_ini = __commonJS({
-  "node_modules/ini/lib/ini.js"(exports, module) {
+  "Mobile/node_modules/ini/lib/ini.js"(exports, module) {
     init_buffer_inject();
     var { hasOwnProperty } = Object.prototype;
     var encode = (obj, opt = {}) => {
@@ -2042,13 +2087,25 @@ var require_ini = __commonJS({
   }
 });
 
-// src/php-worker.mjs
+// Mobile/src/php-worker.mjs
 init_buffer_inject();
 
-// node_modules/@php-wasm/universal/index.js
+// Mobile/src/runtime-redirect.mjs
+init_buffer_inject();
+function projectRedirect(value, info) {
+  const base = new URL(info.baseUrl), current = new URL(base.href.replace(/\/$/, "") + info.path), target = new URL(value, current);
+  if (target.origin !== base.origin) return value;
+  if (!target.pathname.startsWith(base.pathname)) target.pathname = base.pathname + target.pathname.replace(/^\//, "");
+  return target.href;
+}
+
+// Mobile/src/php-worker.mjs
+var import_story_data = __toESM(require_story_data(), 1);
+
+// Mobile/node_modules/@php-wasm/universal/index.js
 init_buffer_inject();
 
-// node_modules/@php-wasm/logger/index.js
+// Mobile/node_modules/@php-wasm/logger/index.js
 init_buffer_inject();
 var v = "playground-log";
 var d = (e, ...r) => {
@@ -2265,7 +2322,7 @@ var M = (e, r, t) => {
   return e = c(e), `[${p2}] ${t} ${r.name}: ${e}`;
 };
 
-// node_modules/@php-wasm/util/index.js
+// Mobile/node_modules/@php-wasm/util/index.js
 init_buffer_inject();
 var w2 = /* @__PURE__ */ Symbol("SleepFinished");
 function p(i) {
@@ -2547,10 +2604,10 @@ var A = /* @__PURE__ */ Symbol.for(
 );
 var d2 = 20 * 1024 * 1024;
 
-// node_modules/@php-wasm/universal/index.js
+// Mobile/node_modules/@php-wasm/universal/index.js
 var import_ini = __toESM(require_ini(), 1);
 
-// node_modules/@php-wasm/stream-compression/index.js
+// Mobile/node_modules/@php-wasm/stream-compression/index.js
 init_buffer_inject();
 function U(...e) {
   const r = new Uint8Array(
@@ -2687,7 +2744,7 @@ var z = 10 * 1024;
 var V = 1024 * 1024 * 1;
 var H = new v2({ concurrency: 10 });
 
-// node_modules/@php-wasm/universal/index.js
+// Mobile/node_modules/@php-wasm/universal/index.js
 var ve = (t) => {
   throw TypeError(t);
 };
@@ -9067,10 +9124,10 @@ var ProcessIdAllocator = class {
   }
 };
 
-// src/php-worker.mjs
+// Mobile/src/php-worker.mjs
 import { getPHPLoaderModule } from "./php-loader.mjs";
 
-// src/storage.mjs
+// Mobile/src/storage.mjs
 init_buffer_inject();
 var DB = "declic-web-local-v1";
 var opening;
@@ -9104,7 +9161,7 @@ async function put(store, key, value) {
   });
 }
 
-// src/php-worker.mjs
+// Mobile/src/php-worker.mjs
 var php;
 var booting;
 var templates;
@@ -9220,8 +9277,9 @@ async function init(id, project) {
   templates ??= await (await fetch(new URL("templates.json", self.location.href))).json();
   const rule = (choice) => Object.fromEntries(["ajout", "besoin"].filter((key) => typeof choice[key] === "string" && choice[key].trim()).map((key) => [key, choice[key].trim().slice(0, 120)]));
   const objets = [...new Set(project.scenes.flatMap((scene) => scene.choices.flatMap((choice) => Object.values(rule(choice)))))];
-  const history = { version: 1, titre: project.submission?.titre || project.name, depart: project.scenes.find((s) => s.type === "debut")?.id || project.scenes[0].id, objets, scenes: Object.fromEntries(project.scenes.map((s) => [s.id, { titre: s.title, texte: s.text, fin: s.type === "fin", choix: Object.fromEntries(s.choices.map((c4, i) => ["choix" + (i + 1), { label: c4.label, destination: c4.target, effetNarratif: c4.effect, ...rule(c4) }])) }])) };
+  const history = import_story_data.default.toHistory(project);
   for (const [name, code] of Object.entries(templates["exemple-simple"])) if (!exists(folder + "/" + name)) write(folder, name, name === "histoire.json" ? JSON.stringify(history, null, 2) : code);
+  for (const [name, image] of Object.entries(import_story_data.default.assets(project))) if (!exists(folder + "/" + name)) write(folder, name, Uint8Array.from(atob(image.src.split(",")[1]), (c4) => c4.charCodeAt(0)));
   php.mkdirTree(folder + "/data/sessions");
   await persist(id);
   return tree(id);
@@ -9363,7 +9421,7 @@ async function request(info) {
     response = error.response;
   }
   const headers = [];
-  for (const [name, values] of Object.entries(response.headers)) for (const value of values) if (name.toLowerCase() !== "set-cookie") headers.push([name, value]);
+  for (const [name, values] of Object.entries(response.headers)) for (const value of values) if (name.toLowerCase() !== "set-cookie") headers.push([name, name.toLowerCase() === "location" ? projectRedirect(value, info) : value]);
   logs.set(info.id, ((logs.get(info.id) || "") + "\n" + info.method + " " + info.path + " \u2192 " + response.httpStatusCode + (response.errors ? "\n" + response.errors : "")).slice(-5e4));
   await persist(info.id);
   await put("files", "cookies:" + info.id, [...cookies.get(info.id)]);
@@ -9406,6 +9464,12 @@ async function execute(method, args) {
       const bytes = php.readFileAsBuffer(file);
       if (bytes.length > 1e6) throw Error("Fichier texte limit\xE9 \xE0 1 Mo.");
       return decoder.decode(bytes);
+    }
+    case "ideImage": {
+      const target = import_story_data.default.assetName(name, value);
+      if (!exists(folder + "/" + target)) write(folder, target, Uint8Array.from(atob(value.src.split(",")[1]), (c4) => c4.charCodeAt(0)));
+      await persist(id);
+      return target;
     }
     case "ideWrite":
       if (typeof value !== "string" || encoder.encode(value).length > 1e6 || !/\.(html?|css|js|json|php|sql|txt|md|svg)$/i.test(name)) throw Error("Type ou taille de fichier non accept\xE9.");

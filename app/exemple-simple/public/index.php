@@ -65,13 +65,19 @@ $scene = $histoire['scenes'][$partie['scene']];
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($histoire['titre']) ?></title>
     <link rel="stylesheet" href="style.css">
+    <?php if (file_exists('mon-ecran.css')): ?><link rel="stylesheet" href="mon-ecran.css"><?php endif; ?>
 </head>
 <body>
-<header><p>Mon premier jeu PHP</p><h1><?= htmlspecialchars($histoire['titre']) ?></h1></header>
+<header><p>Mon premier jeu PHP</p><h1><?= htmlspecialchars($histoire['titre']) ?></h1>
+<?php if (file_exists('mon-ecran.js')): ?><button id="aideLecture" type="button" aria-pressed="false">Lecture confort</button><?php endif; ?>
+</header>
 <main>
     <article>
         <p>Scène <?= htmlspecialchars($partie['scene']) ?></p>
         <h2><?= htmlspecialchars($scene['titre']) ?></h2>
+        <?php if (!empty($scene['illustration'])): ?>
+        <figure><img style="max-width:100%;height:auto" src="<?= htmlspecialchars($scene['illustration']['src']) ?>" alt="<?= htmlspecialchars($scene['illustration']['alt']) ?>"></figure>
+        <?php endif; ?>
         <!-- htmlspecialchars affiche le texte ; nl2br garde ses retours à la ligne. -->
         <p><?= nl2br(htmlspecialchars($scene['texte'])) ?></p>
         <?php if ($scene['fin']): ?><p>Fin du parcours.</p><?php endif; ?>
@@ -101,5 +107,6 @@ $scene = $histoire['scenes'][$partie['scene']];
     </aside>
 </main>
 <footer>Version d’apprentissage locale : lis les quatre étapes du fichier index.php, puis personnalise ton jeu.</footer>
+<?php if (file_exists('mon-ecran.js')): ?><script src="mon-ecran.js"></script><?php endif; ?>
 </body>
 </html>

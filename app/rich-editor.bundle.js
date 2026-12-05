@@ -23931,7 +23931,14 @@ ${prefix}
     return { ...this.parent?.(), width: { default: "100%" } };
   } });
   function create(element, doc3, onUpdate) {
-    const editor = new Editor({ element, extensions: [src_default.configure({ link: false, underline: {} }), Illustration.configure({ allowBase64: true }), src_default3, src_default4.configure({ types: ["heading", "paragraph"] }), src_default5.configure({ placeholder: "Commence ton histoire. Qui est l\xE0 ? Quel \xE9v\xE9nement vient bouleverser sa journ\xE9e ?" }), Annotation], content: doc3 || { type: "doc", content: [{ type: "paragraph" }] }, editorProps: { attributes: { class: "writing-page", "aria-label": "Mon r\xE9cit illustr\xE9" }, handleDrop: (view, event, _slice, moved) => {
+    const editor = new Editor({ element, extensions: [src_default.configure({ link: false, underline: {} }), Illustration.configure({ allowBase64: true }), src_default3, src_default4.configure({ types: ["heading", "paragraph"] }), src_default5.configure({ placeholder: "Commence ton histoire. Qui est l\xE0 ? Quel \xE9v\xE9nement vient bouleverser sa journ\xE9e ?" }), Annotation], content: doc3 || { type: "doc", content: [{ type: "paragraph" }] }, editorProps: { handlePaste: (view, event) => {
+      const files = [...event.clipboardData?.files || []].filter((file) => /^image\/(png|jpeg|webp|gif)$/.test(file.type));
+      if (!files.length) return false;
+      event.preventDefault();
+      if (!editor.isEditable) return true;
+      insertImages(files, { editor, position: view.state.selection.from }).catch((error) => window.declicWritingError?.(error.message));
+      return true;
+    }, attributes: { class: "writing-page", "aria-label": "Mon r\xE9cit illustr\xE9" }, handleDrop: (view, event, _slice, moved) => {
       if (moved) return false;
       if (event.dataTransfer?.files?.length) {
         event.preventDefault();
